@@ -1107,6 +1107,161 @@
     }
 
     /* ==========================================================================
+       SIMULADO FOCOGEN (50 QUESTÕES)
+       ========================================================================== */
+    .sim-shell { max-width: 1080px; margin: 0 auto; }
+    .sim-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem;
+      margin-bottom: 1.15rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .sim-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 0.9rem;
+    }
+    .sim-exam-bar {
+      display: none;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+      padding: 0.75rem 0.9rem;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      margin-bottom: 0.85rem;
+    }
+    .sim-exam-bar.open { display: flex; }
+    .sim-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+      gap: 0.65rem;
+      margin-top: 0.85rem;
+    }
+    .sim-stat {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 0.6rem;
+      text-align: center;
+    }
+    .sim-stat-v { font-size: 1.15rem; font-weight: 800; color: var(--text-primary); }
+    .sim-stat-l { font-size: 0.68rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; }
+    .sim-q-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding-bottom: 0.75rem;
+      margin-bottom: 0.85rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .sim-q-stem {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 0.85rem;
+      line-height: 1.6;
+    }
+    .sim-q-svg {
+      background: var(--svg-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 0.6rem;
+      margin-bottom: 0.9rem;
+      overflow-x: auto;
+    }
+    .sim-q-svg svg { width: 100%; max-width: 520px; height: auto; display: block; margin: 0 auto; }
+    .sim-opts { display: flex; flex-direction: column; gap: 0.55rem; margin-bottom: 0.9rem; }
+    .sim-opt {
+      width: 100%;
+      min-height: 44px;
+      text-align: left;
+      padding: 0.72rem 0.95rem;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.89rem;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+      transition: all 0.16s ease;
+    }
+    .sim-opt:hover:not(:disabled) { border-color: var(--accent-cyan); background: var(--accent-cyan-soft); }
+    .sim-opt.selected { border-color: var(--accent-cyan); background: var(--accent-cyan-soft); font-weight: 700; }
+    .sim-opt.correct { border-color: var(--accent-emerald); background: var(--accent-emerald-soft); font-weight: 700; }
+    .sim-opt.wrong { border-color: var(--accent-rose); background: var(--accent-rose-soft); }
+    .sim-opt:disabled { cursor: default; }
+    .sim-opt-let {
+      width: 25px;
+      height: 25px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      font-size: 0.75rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .sim-nav-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 0.95rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+    .sim-map {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
+      gap: 0.38rem;
+      margin-top: 0.75rem;
+    }
+    .sim-m-btn {
+      min-height: 36px;
+      border-radius: 7px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.15s;
+    }
+    .sim-m-btn.cur { border-color: var(--accent-cyan); box-shadow: 0 0 0 2px var(--accent-cyan-soft); color: var(--accent-cyan); }
+    .sim-m-btn.ok { background: var(--accent-emerald-soft); border-color: var(--accent-emerald); color: var(--accent-emerald); }
+    .sim-m-btn.err { background: var(--accent-rose-soft); border-color: var(--accent-rose); color: var(--accent-rose); }
+    .sim-m-btn.sel { background: var(--accent-cyan-soft); border-color: var(--accent-cyan); color: var(--accent-cyan); }
+    .sim-m-btn.flg::after { content: '🚩'; position: absolute; top: -5px; right: -2px; font-size: 0.62rem; }
+    .sim-xray-row {
+      display: grid;
+      grid-template-columns: minmax(190px, 1.5fr) 1fr auto;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.55rem 0;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 0.83rem;
+    }
+    .sim-xray-row:last-child { border-bottom: none; }
+    @media (max-width: 600px) {
+      .sim-xray-row { grid-template-columns: 1fr; gap: 0.35rem; }
+    }
+
+    /* ==========================================================================
        MOBILE DRAWER E RESPONSIVIDADE
        ========================================================================== */
     .drawer-backdrop {
@@ -1191,7 +1346,7 @@
         <button class="tab-btn" data-tab="tab-atlas">🩺 Atlas das 10 Síndromes</button>
         <button class="tab-btn" data-tab="tab-lab">🧪 Laboratório Interativo</button>
         <button class="tab-btn" data-tab="tab-tabelas">📊 Tabelas & Exclusões</button>
-        <button class="tab-btn" data-tab="tab-simulado">📝 Simulado <span class="badge-soon">Em breve</span></button>
+        <button class="tab-btn" data-tab="tab-simulado">📝 Simulado 50 Q</button>
       </div>
     </nav>
   </header>
@@ -2138,28 +2293,90 @@
     </section>
 
     <!-- ======================================================================
-         ABA 5: SIMULADO (PLACEHOLDER — SEM QUESTÕES AINDA)
+         ABA 5: SIMULADO FOCOGEN (50 QUESTÕES PEDAGÓGICAS)
          ====================================================================== -->
     <section id="tab-simulado" class="tab-panel">
-      <div class="soon-box">
-        <div style="font-size:2.6rem; margin-bottom:0.5rem;">📝</div>
-        <span class="pill pill-violet" style="margin-bottom:0.75rem;">Próxima Etapa</span>
-        <h2 style="margin:0.4rem 0 0.75rem; font-size:1.5rem;">Simulado FocoGen — Em Breve</h2>
-        <p style="max-width:560px; margin:0 auto 1.5rem;">O banco de questões comentadas será adicionado na próxima etapa, 100% alinhado aos 4 decks de exercícios do Dr. Guilherme e respeitando todas as 9 exclusões da revisão final.</p>
-        <div class="grid-3" style="text-align:left;">
-          <div class="mini-card">
-            <h4>✅ Múltipla Escolha</h4>
-            <p style="font-size:0.83rem; margin:0;">Questões diretas de biologia molecular, epigenética, EIM e síndromes.</p>
+      <div class="sim-shell">
+        <!-- Painel Superior de Controle -->
+        <div class="sim-card">
+          <div class="sim-top-row">
+            <div>
+              <h2 class="block-title" style="font-size:1.3rem; margin-bottom:0.2rem;">📝 Simulado FocoGen MED (50 Questões)</h2>
+              <span style="font-size:0.8rem; color:var(--text-muted);">Padrão NBME • Alternativas curtas e simétricas • 25 Múltipla Escolha • 15 V ou F • 10 Casos &amp; Heredogramas</span>
+            </div>
+            <div class="btn-group" style="margin:0;">
+              <button id="sim-mode-treino" class="sim-btn active">🎓 Modo Treino Guiado</button>
+              <button id="sim-mode-prova" class="sim-btn">⏱️ Modo Prova Final</button>
+            </div>
           </div>
-          <div class="mini-card">
-            <h4>⚖️ V ou F com Justificativa</h4>
-            <p style="font-size:0.83rem; margin:0;">Treino no formato exato da prova (incluindo paternidade ABO/Rh e SPIKES).</p>
+
+          <!-- Barra Exclusiva do Modo Prova Final -->
+          <div id="sim-exam-bar" class="sim-exam-bar">
+            <strong style="font-size:0.82rem;">Tamanho da Prova:</strong>
+            <select id="sim-exam-qty" class="search-box" style="width:auto; margin:0; min-height:36px;">
+              <option value="20">20 Q</option>
+              <option value="30">30 Q</option>
+              <option value="50" selected>50 Q (Completa)</option>
+            </select>
+            <button id="sim-start-exam" class="sim-btn active" style="min-height:36px;">▶ Iniciar Prova</button>
+            <button id="sim-pause-btn" class="sim-btn" style="display:none; min-height:36px;">⏸ Pausar</button>
+            <span id="sim-timer" class="pill pill-amber" style="display:none; font-size:0.8rem;">⏱️ 00:00</span>
+            <button id="sim-finish-btn" class="sim-btn" style="display:none; min-height:36px; border-color:var(--accent-emerald); color:var(--accent-emerald);">✅ Finalizar e Corrigir Prova</button>
           </div>
-          <div class="mini-card">
-            <h4>🩺 Mini-Casos Clínicos</h4>
-            <p style="font-size:0.83rem; margin:0;">Identificação das 10 síndromes e análise de heredogramas.</p>
+
+          <!-- Filtros Principais (Modo Treino) -->
+          <div id="sim-filter-bar" class="btn-group">
+            <button class="sim-btn active" data-sf="all">Todas (50)</button>
+            <button class="sim-btn" data-sf="mc">Múltipla Escolha (25)</button>
+            <button class="sim-btn" data-sf="vf">V ou F (15)</button>
+            <button class="sim-btn" data-sf="caso">Casos &amp; Heredogramas (10)</button>
+            <button class="sim-btn" data-sf="err">Só Erradas</button>
+            <button class="sim-btn" data-sf="flg">Marcadas 🚩</button>
+          </div>
+
+          <!-- Filtro Secundário por Eixo Temático -->
+          <div id="sim-axis-bar" class="btn-group" style="margin-bottom:0.7rem;">
+            <button class="sim-btn active" data-ax="all" style="min-height:34px; font-size:0.78rem;">Todos os Eixos</button>
+            <button class="sim-btn" data-ax="mol" style="min-height:34px; font-size:0.78rem;">Bases &amp; Mendel</button>
+            <button class="sim-btn" data-ax="her" style="min-height:34px; font-size:0.78rem;">Heranças &amp; Mutações</button>
+            <button class="sim-btn" data-ax="cli" style="min-height:34px; font-size:0.78rem;">Síndromes &amp; EIM</button>
+            <button class="sim-btn" data-ax="novos" style="min-height:34px; font-size:0.78rem;">Temas Novos</button>
+          </div>
+
+          <!-- Ações de Embaralhamento, Visualização e Reset -->
+          <div class="btn-group" style="margin-bottom:0;">
+            <button id="sim-shuffle" class="sim-btn" style="min-height:36px;">🔀 Embaralhar Ordem</button>
+            <button id="sim-shuffle-opts" class="sim-btn" style="min-height:36px;">🎲 Embaralhar Alternativas</button>
+            <button id="sim-toggle-view" class="sim-btn" style="min-height:36px;">📋 Lista Completa</button>
+            <button id="sim-reset" class="sim-btn" style="min-height:36px; border-color:var(--accent-rose); color:var(--accent-rose);">🗑️ Zerar Simulado</button>
+          </div>
+
+          <div class="progress-track" style="margin-top:0.85rem;"><div id="sim-prog-fill" class="progress-fill"></div></div>
+          <div class="sim-stats">
+            <div class="sim-stat"><div id="sim-st-done" class="sim-stat-v">0/50</div><div class="sim-stat-l">Respondidas</div></div>
+            <div class="sim-stat"><div id="sim-st-ok" class="sim-stat-v" style="color:var(--accent-emerald);">0</div><div class="sim-stat-l">Acertos</div></div>
+            <div class="sim-stat"><div id="sim-st-err" class="sim-stat-v" style="color:var(--accent-rose);">0</div><div class="sim-stat-l">Erros</div></div>
+            <div class="sim-stat"><div id="sim-st-pct" class="sim-stat-v" style="color:var(--accent-cyan);">0%</div><div class="sim-stat-l">Aproveitamento</div></div>
           </div>
         </div>
+
+        <!-- Resultado do Modo Prova Final -->
+        <div id="sim-exam-result" class="callout callout-novo" style="display:none;"></div>
+
+        <!-- Palco da Questão Atual (ou Lista Completa) -->
+        <div id="sim-stage" class="sim-card"></div>
+
+        <!-- Mapa de Navegação Rápida -->
+        <details id="sim-map-wrap" class="sim-card" open>
+          <summary style="cursor:pointer; font-weight:800; font-size:0.9rem; color:var(--text-primary);">🗺️ Mapa de Questões (Clique para pular)</summary>
+          <div id="sim-map" class="sim-map"></div>
+        </details>
+
+        <!-- Raio-X de Desempenho por 4 Eixos -->
+        <details class="sim-card" open>
+          <summary style="cursor:pointer; font-weight:800; font-size:0.9rem; color:var(--text-primary);">📊 Raio-X de Desempenho por Eixo Temático</summary>
+          <div id="sim-xray" style="margin-top:0.65rem;"></div>
+        </details>
       </div>
     </section>
 
@@ -3373,9 +3590,650 @@
     });
     document.getElementById('atlas-search').addEventListener('input', renderAtlas);
 
+    /* ========================================================================
+       7. SIMULADO FOCOGEN (50 QUESTÕES PEDAGÓGICAS + MODO PROVA + RAIO-X)
+       ======================================================================== */
+    // Heredograma SVG 1 (Q49 — Mitocondrial, SEM rótulos ou genótipos)
+    const SIM_SVG_Q49 = `<svg viewBox="0 0 480 200" role="img" aria-label="Heredograma 1 de 3 gerações">
+      <text x="16" y="42" fill="var(--svg-muted)" font-size="12" font-weight="800">I</text>
+      <text x="16" y="106" fill="var(--svg-muted)" font-size="12" font-weight="800">II</text>
+      <text x="16" y="172" fill="var(--svg-muted)" font-size="12" font-weight="800">III</text>
+      <!-- Geração I: I-1 (M são) x I-2 (F afetada) -->
+      <line x1="204" y1="36" x2="276" y2="36" stroke="var(--border-strong)" stroke-width="2"/>
+      <line x1="240" y1="36" x2="240" y2="68" stroke="var(--border-strong)" stroke-width="2"/>
+      <line x1="130" y1="68" x2="340" y2="68" stroke="var(--border-strong)" stroke-width="2"/>
+      <line x1="130" y1="68" x2="130" y2="88" stroke="var(--border-strong)" stroke-width="2"/>
+      <line x1="240" y1="68" x2="240" y2="88" stroke="var(--border-strong)" stroke-width="2"/>
+      <line x1="340" y1="68" x2="340" y2="88" stroke="var(--border-strong)" stroke-width="2"/>
+      <rect x="176" y="22" width="28" height="28" rx="3" fill="var(--bg-card)" stroke="var(--svg-text)" stroke-width="2"/>
+      <circle cx="290" cy="36" r="14" fill="var(--accent-rose)" stroke="var(--accent-rose)" stroke-width="2"/>
+      <!-- Casamento II-0 (F sã) x II-1 (M afetado) -->
+      <line x1="74" y1="102" x2="116" y2="102" stroke="var(--border-strong)" stroke-width="2"/>
+      <line x1="95" y1="102" x2="95" y2="134" stroke="var(--border-strong)" stroke-width="2"/>
+      <line x1="65" y1="134" x2="125" y2="134" stroke="var(--border-strong)" stroke-width="2"/>
+      <line x1="65" y1="134" x2="65" y2="152" stroke="var(--border-strong)" stroke-width="2"/>
+      <line x1="125" y1="134" x2="125" y2="152" stroke="var(--border-strong)" stroke-width="2"/>
+      <!-- Casamento II-3 (F afetada) x II-4 (M são) -->
+      <line x1="354" y1="102" x2="396" y2="102" stroke="var(--border-strong)" stroke-width="2"/>
+      <line x1="375" y1="102" x2="375" y2="134" stroke="var(--border-strong)" stroke-width="2"/>
+      <line x1="340" y1="134" x2="410" y2="134" stroke="var(--border-strong)" stroke-width="2"/>
+      <line x1="340" y1="134" x2="340" y2="152" stroke="var(--border-strong)" stroke-width="2"/>
+      <line x1="410" y1="134" x2="410" y2="152" stroke="var(--border-strong)" stroke-width="2"/>
+      <!-- Indivíduos II -->
+      <circle cx="60" cy="102" r="14" fill="var(--bg-card)" stroke="var(--svg-text)" stroke-width="2"/>
+      <rect x="116" y="88" width="28" height="28" rx="3" fill="var(--accent-rose)" stroke="var(--accent-rose)" stroke-width="2"/>
+      <circle cx="240" cy="102" r="14" fill="var(--accent-rose)" stroke="var(--accent-rose)" stroke-width="2"/>
+      <circle cx="340" cy="102" r="14" fill="var(--accent-rose)" stroke="var(--accent-rose)" stroke-width="2"/>
+      <rect x="396" y="88" width="28" height="28" rx="3" fill="var(--bg-card)" stroke="var(--svg-text)" stroke-width="2"/>
+      <!-- Indivíduos III -->
+      <circle cx="65" cy="166" r="14" fill="var(--bg-card)" stroke="var(--svg-text)" stroke-width="2"/>
+      <rect x="111" y="152" width="28" height="28" rx="3" fill="var(--bg-card)" stroke="var(--svg-text)" stroke-width="2"/>
+      <circle cx="340" cy="166" r="14" fill="var(--accent-rose)" stroke="var(--accent-rose)" stroke-width="2"/>
+      <rect x="396" y="152" width="28" height="28" rx="3" fill="var(--accent-rose)" stroke="var(--accent-rose)" stroke-width="2"/>
+    </svg>`;
+
+    // Heredograma SVG 2 (Q50 — Autossômica Recessiva com consanguinidade =, SEM rótulos ou genótipos)
+    const SIM_SVG_Q50 = `<svg viewBox="0 0 480 200" role="img" aria-label="Heredograma 2 de 3 gerações">
+      <text x="16" y="42" fill="var(--svg-muted)" font-size="12" font-weight="800">I</text>
+      <text x="16" y="106" fill="var(--svg-muted)" font-size="12" font-weight="800">II</text>
+      <text x="16" y="172" fill="var(--svg-muted)" font-size="12" font-weight="800">III</text>
+      <!-- Geração I: I-1 (M são) x I-2 (F sã) -->
+      <line x1="204" y1="36" x2="276" y2="36" stroke="var(--border-strong)" stroke-width="2"/>
+      <line x1="240" y1="36" x2="240" y2="68" stroke="var(--border-strong)" stroke-width="2"/>
+      <line x1="120" y1="68" x2="205" y2="68" stroke="var(--border-strong)" stroke-width="2"/>
+      <line x1="120" y1="68" x2="120" y2="88" stroke="var(--border-strong)" stroke-width="2"/>
+      <line x1="205" y1="68" x2="205" y2="88" stroke="var(--border-strong)" stroke-width="2"/>
+      <rect x="176" y="22" width="28" height="28" rx="3" fill="var(--bg-card)" stroke="var(--svg-text)" stroke-width="2"/>
+      <circle cx="290" cy="36" r="14" fill="var(--bg-card)" stroke="var(--svg-text)" stroke-width="2"/>
+      <!-- União Consanguínea (linha dupla) II-2 x II-3 -->
+      <line x1="219" y1="99" x2="291" y2="99" stroke="var(--accent-amber)" stroke-width="2.2"/>
+      <line x1="219" y1="105" x2="291" y2="105" stroke="var(--accent-amber)" stroke-width="2.2"/>
+      <line x1="255" y1="105" x2="255" y2="134" stroke="var(--border-strong)" stroke-width="2"/>
+      <line x1="170" y1="134" x2="340" y2="134" stroke="var(--border-strong)" stroke-width="2"/>
+      <line x1="170" y1="134" x2="170" y2="152" stroke="var(--border-strong)" stroke-width="2"/>
+      <line x1="255" y1="134" x2="255" y2="152" stroke="var(--border-strong)" stroke-width="2"/>
+      <line x1="340" y1="134" x2="340" y2="152" stroke="var(--border-strong)" stroke-width="2"/>
+      <!-- Indivíduos II -->
+      <circle cx="120" cy="102" r="14" fill="var(--bg-card)" stroke="var(--svg-text)" stroke-width="2"/>
+      <rect x="191" y="88" width="28" height="28" rx="3" fill="var(--bg-card)" stroke="var(--svg-text)" stroke-width="2"/>
+      <circle cx="305" cy="102" r="14" fill="var(--bg-card)" stroke="var(--svg-text)" stroke-width="2"/>
+      <!-- Indivíduos III -->
+      <circle cx="170" cy="166" r="14" fill="var(--accent-rose)" stroke="var(--accent-rose)" stroke-width="2"/>
+      <rect x="241" y="152" width="28" height="28" rx="3" fill="var(--bg-card)" stroke="var(--svg-text)" stroke-width="2"/>
+      <rect x="326" y="152" width="28" height="28" rx="3" fill="var(--accent-rose)" stroke="var(--accent-rose)" stroke-width="2"/>
+    </svg>`;
+
+    const SIM_QUESTIONS = [
+      // ==================== 25 MÚLTIPLA ESCOLHA (fmt: 'mc') ====================
+      { id:1, num:1, fmt:"mc", axis:"mol", blockTarget:"bloco-1", bloom:"Conceito",
+        stem:"Na forquilha de replicação do DNA, qual enzima atua à frente da abertura aliviando o superenrolamento da dupla hélice?",
+        options:["Helicase","Topoisomerase (Girase)","RNA Primase","DNA Ligase"], answer:1,
+        feedback:"A Topoisomerase (Girase) alivia a força de torque à frente da forquilha, impedindo que a dupla hélice volte a se enrolar e fechar.",
+        trap:"Não confundir com a Helicase, que atua no vértice rompendo as pontes de hidrogênio." },
+      { id:2, num:2, fmt:"mc", axis:"mol", blockTarget:"bloco-1", bloom:"Conceito",
+        stem:"Qual é a função principal das proteínas RPA durante a replicação do DNA?",
+        options:["Romper pontes de hidrogênio entre bases","Sintetizar pequenos primers de RNA","Estabilizar e proteger as fitas simples","Unir os fragmentos de Okazaki"], answer:2,
+        feedback:"As proteínas RPA ligam-se às fitas simples recém-abertas, protegendo-as contra degradação e impedindo o reanelamento precoce.",
+        trap:"Romper pontes é da Helicase; criar primers é da RNA Primase; unir fragmentos é da DNA Ligase." },
+      { id:3, num:3, fmt:"mc", axis:"mol", blockTarget:"bloco-1", bloom:"Conceito",
+        stem:"Durante o splicing do pré-RNAm no núcleo, qual estrutura é removida pelo spliceossomo?",
+        options:["Íntrons","Éxons","Cap 5'","Cauda Poli-A"], answer:0,
+        feedback:"O spliceossomo remove os íntrons (regiões não codificantes) e une os éxons para formar o RNAm maduro.",
+        trap:"Éxons permanecem porque codificam a proteína; Cap 5' e Cauda Poli-A protegem as extremidades." },
+      { id:4, num:4, fmt:"mc", axis:"mol", blockTarget:"bloco-1", bloom:"Aplicação",
+        stem:"Em um cruzamento entre dois heterozigotos (Aa × Aa) com dominância incompleta, qual é a proporção fenotípica esperada?",
+        options:["3 : 1","1 : 2 : 1","2 : 1","1 : 1"], answer:1,
+        feedback:"Na dominância incompleta, o heterozigoto exibe fenótipo intermediário, fazendo a proporção fenotípica coincidir com a genotípica (1:2:1).",
+        trap:"A proporção 3:1 ocorre na dominância completa, não na incompleta." },
+      { id:5, num:5, fmt:"mc", axis:"mol", blockTarget:"bloco-1", bloom:"Aplicação",
+        stem:"Dois irmãos herdam a mesma mutação autossômica dominante, mas um tem sintomas leves e o outro graves. Esse fenômeno denomina-se:",
+        options:["Penetrância incompleta","Expressividade variável","Codominância","Hemizigose"], answer:1,
+        feedback:"Expressividade variável refere-se às diferenças de intensidade clínica entre indivíduos que carregam o mesmo genótipo.",
+        trap:"Penetrância incompleta é 'liga/desliga' (manifestar ou não a doença), não o grau de gravidade." },
+      { id:6, num:6, fmt:"mc", axis:"mol", blockTarget:"bloco-1", bloom:"Aplicação",
+        stem:"Um casal heterozigoto (Aa × Aa) para uma condição autossômica recessiva planeja um filho. Qual a probabilidade de nascer uma menina afetada (aa)?",
+        options:["1/2 (50%)","1/4 (25%)","3/8 (37,5%)","1/8 (12,5%)"], answer:3,
+        feedback:"Pela Regra do 'E', multiplicam-se os eventos independentes: ser menina (1/2) × ser afetada aa (1/4) = 1/8 (12,5%).",
+        trap:"Esquecer de multiplicar pela probabilidade do sexo (1/2) leva ao erro clássico de marcar 1/4." },
+      { id:7, num:7, fmt:"mc", axis:"mol", blockTarget:"bloco-2", bloom:"Conceito",
+        stem:"Na Anemia Falciforme, qual genótipo confere proteção seletiva contra formas graves de malária?",
+        options:["HbAA","HbAS","HbSS","β+β0"], answer:1,
+        feedback:"O heterozigoto (HbAS — traço falciforme) apresenta resistência aumentada contra a malária sem desenvolver a doença falciforme grave.",
+        trap:"HbSS causa a anemia falciforme clínica; HbAA é o homozigoto normal sem proteção." },
+      { id:8, num:8, fmt:"mc", axis:"mol", blockTarget:"bloco-2", bloom:"Conceito",
+        stem:"Qual combinação descreve corretamente o cromossomo e o mecanismo molecular típico da Talassemia Alfa?",
+        options:["Cromossomo 16; deleção gênica","Cromossomo 11; mutação pontual","Cromossomo 16; mutação pontual","Cromossomo 11; deleção gênica"], answer:0,
+        feedback:"A Talassemia Alfa envolve 4 genes no cromossomo 16 e ocorre predominantemente por deleção (cada gene perdido reduz 25% da produção).",
+        trap:"Cromossomo 11 com mutação pontual caracteriza a Talassemia Beta (2 genes)." },
+      { id:9, num:9, fmt:"mc", axis:"mol", blockTarget:"bloco-2", bloom:"Conceito",
+        stem:"Na Talassemia Beta, o alelo β+ (produção reduzida, mas presente) é exemplo clássico de qual tipo de mutação?",
+        options:["Silenciosa","Nonsense","Missense conservativa","Frameshift"], answer:2,
+        feedback:"O alelo β+ exemplifica a mutação missense conservativa, pois altera a proteína mantendo parte de sua função.",
+        trap:"Uma mutação nonsense interromperia a tradução, aproximando-se do alelo β0 (produção nula)." },
+      { id:10, num:10, fmt:"mc", axis:"mol", blockTarget:"bloco-2", bloom:"Raciocínio Clínico",
+        stem:"Qual achado laboratorial auxilia a diferenciar a Talassemia Menor da Anemia Ferropriva em um hemograma microcítico?",
+        options:["Ferritina sérica baixa","Ferritina normal ou alta","VCM muito aumentado","Ferro sérico indetectável"], answer:1,
+        feedback:"Na Talassemia Menor não há carência de ferro, portanto a ferritina encontra-se normal ou elevada (e a eletroforese mostra HbA2 > 3,5%).",
+        trap:"Ferritina baixa indica anemia ferropriva; suplementar ferro na talassemia piora o quadro." },
+      { id:11, num:11, fmt:"mc", axis:"her", blockTarget:"bloco-3", bloom:"Conceito",
+        stem:"Por possuir apenas uma cópia dos genes exclusivos do cromossomo X, o indivíduo do sexo masculino (XY) é classificado como:",
+        options:["Homozigoto dominante","Heterozigoto composto","Hemizigoto","Homoplásmico"], answer:2,
+        feedback:"O homem é hemizigoto para o cromossomo X: basta um único alelo recessivo mutado herdado da mãe para manifestar a doença.",
+        trap:"Homoplásmico refere-se à herança mitocondrial, não ao cromossomo X." },
+      { id:12, num:12, fmt:"mc", axis:"her", blockTarget:"bloco-3", bloom:"Conceito",
+        stem:"O que representa o Corpúsculo de Barr observado ao microscópio em células interfásicas femininas?",
+        options:["Cromossomo Y condensado","Cromossomo X inativado","DNA mitocondrial circular","Fragmento de translocação"], answer:1,
+        feedback:"O Corpúsculo de Barr é o cromossomo X inativado e condensado na interfase como resultado da Lionização.",
+        trap:"A inativação ocorre ao acaso (aleatoriamente) para compensação de dose em mulheres XX." },
+      { id:13, num:13, fmt:"mc", axis:"her", blockTarget:"bloco-4", bloom:"Conceito",
+        stem:"Qual mecanismo explica por que dois irmãos filhos da mesma mãe afetada por doença mitocondrial podem ter gravidades muito distintas?",
+        options:["Lionização aleatória","Imprinting genômico","Segregação replicativa","Codominância alélica"], answer:2,
+        feedback:"Na segregação replicativa (efeito gargalo), mitocôndrias normais e mutadas distribuem-se ao acaso, gerando cargas mutadas diferentes.",
+        trap:"Imprinting ocorre em genes nucleares (como Angelman); Lionização refere-se ao cromossomo X." },
+      { id:14, num:14, fmt:"mc", axis:"her", blockTarget:"bloco-5", bloom:"Aplicação",
+        stem:"A alta frequência de gêmeos monozigóticos discordantes para Diabetes Mellitus tipo 2 evidencia principalmente:",
+        options:["Herança mendeliana pura","Influência do meio ambiente","Herança holândrica ligada ao Y","Aneuploidia cromossômica"], answer:1,
+        feedback:"Como gêmeos monozigóticos têm o mesmo DNA, a discordância comprova o peso determinante dos fatores ambientais na herança multifatorial.",
+        trap:"Doenças mendelianas puras (ex: Anemia Falciforme) apresentam concordância em gêmeos MZ." },
+      { id:15, num:15, fmt:"mc", axis:"her", blockTarget:"bloco-5", bloom:"Conceito",
+        stem:"Na Fibrose Cística, qual é o papel desempenhado pelos genes MBL2 e TGFB1 em relação ao quadro clínico?",
+        options:["Causadores primários da penetrância","Genes modificadores de gravidade","Genes de imprinting materno","Marcadores de aneuploidia"], answer:1,
+        feedback:"Enquanto o gene CFTR define a penetrância (ter ou não a doença), MBL2 e TGFB1 atuam como genes modificadores da gravidade fenotípica.",
+        trap:"MBL2 e TGFB1 não causam Fibrose Cística sozinhos — apenas modulam fagocitose e fibrose." },
+      { id:16, num:16, fmt:"mc", axis:"her", blockTarget:"bloco-6", bloom:"Aplicação",
+        stem:"Uma substituição de base transforma um códon de aminoácido no códon UAG no meio do RNAm. Essa mutação é classificada como:",
+        options:["Silenciosa","Missense","Nonsense","Frameshift"], answer:2,
+        feedback:"UAG é um códon de parada (STOP); sua criação prematura caracteriza uma mutação Nonsense, gerando proteína truncada.",
+        trap:"Frameshift decorre de inserção ou deleção (não múltipla de 3), não de substituição simples." },
+      { id:17, num:17, fmt:"mc", axis:"her", blockTarget:"bloco-6", bloom:"Conceito",
+        stem:"Qual alteração cromossômica numérica modifica o lote completo (3n, 4n) e é a principal causa de aborto espontâneo?",
+        options:["Euploidia","Aneuploidia","Inversão","Translocação"], answer:0,
+        feedback:"Euploidias alteram o conjunto inteiro de cromossomos (triploidia 3n, tetraploidia 4n) e são a principal causa de abortamento espontâneo.",
+        trap:"Aneuploidias alteram cromossomos isolados (como Down 47,+21, Turner 45,X e Klinefelter 47,XXY)." },
+      { id:18, num:18, fmt:"mc", axis:"cli", blockTarget:"bloco-7", bloom:"Conceito",
+        stem:"Qual característica diferencia a Síndrome de Hunter (MPS II) da Síndrome de Hurler (MPS I)?",
+        options:["Autossômica recessiva com opacidade corneana","Ligada ao X sem opacidade corneana","Autossômica dominante sem acúmulo de GAGs","Ligada ao X com opacidade corneana"], answer:1,
+        feedback:"A Síndrome de Hunter (MPS II) tem herança ligada ao X e cursa SEM opacidade corneana, diferente de Hurler (AR e COM opacidade).",
+        trap:"Ambas são mucopolissacaridoses com acúmulo de GAGs; não inverta Hurler com Hunter." },
+      { id:19, num:19, fmt:"mc", axis:"cli", blockTarget:"bloco-8", bloom:"Raciocínio Clínico",
+        stem:"Um recém-nascido apresenta pé torto congênito por oligodrâmnio (compressão mecânica), com potencial genético intacto e boa resposta a órteses. Trata-se de:",
+        options:["Malformação","Deformidade","Disrupção","Aneuploidia"], answer:1,
+        feedback:"Deformidade decorre de força mecânica extrínseca sobre tecido geneticamente normal e costuma corrigir com órteses/fixação externa.",
+        trap:"Malformação é intrínseca (3ª–8ª semana); Disrupção é destrutiva (isquêmica ou infecciosa)." },
+      { id:20, num:20, fmt:"mc", axis:"novos", blockTarget:"bloco-9", bloom:"Conceito",
+        stem:"Na regulação epigenética, qual é o efeito da metilação de ilhas CpG na região promotora de um gene?",
+        options:["Silenciamento da transcrição","Ativação da transcrição","Remoção de íntrons","Substituição de bases"], answer:0,
+        feedback:"A adição de radicais metil (-CH₃) nas ilhas CpG do promotor bloqueia a leitura e silencia/desliga o gene.",
+        trap:"Quem ativa a leitura abrindo a cromatina é a acetilação de histonas." },
+      { id:21, num:21, fmt:"mc", axis:"novos", blockTarget:"bloco-9", bloom:"Conceito",
+        stem:"Como os microRNAs (miRNA) atuam no controle epigenético da expressão gênica?",
+        options:["Metilam o promotor nuclear","Acetilam os carretéis de histonas","Bloqueiam a tradução do RNAm","Induzem quebras no DNA"], answer:2,
+        feedback:"Os microRNAs ligam-se ao RNAm no citoplasma, impedindo sua tradução em proteína pelo ribossomo.",
+        trap:"Metilação e acetilação atuam no núcleo (DNA/histonas); miRNA age pós-transcricionalmente no citoplasma." },
+      { id:22, num:22, fmt:"mc", axis:"novos", blockTarget:"bloco-10", bloom:"Conceito",
+        stem:"Onde está localizado o gene SRY e qual via de diferenciação gonadal ele ativa?",
+        options:["Braço longo do X; via ovariana","Braço curto do Y; via testicular","Cromossomo 15; via testicular","Braço longo do Y; via ovariana"], answer:1,
+        feedback:"O gene SRY situa-se no braço curto do cromossomo Y (Yp11.32, abaixo de PAR1) e desencadeia a via ativa testicular.",
+        trap:"Na ausência de SRY, a gônada segue a via passiva (ovários)." },
+      { id:23, num:23, fmt:"mc", axis:"novos", blockTarget:"bloco-10", bloom:"Conceito",
+        stem:"Entre as técnicas de Reprodução Assistida abaixo, qual é classificada como procedimento In Vivo?",
+        options:["FIV clássica","ICSI","Inseminação Intrauterina (IIU)","Biópsia embrionária"], answer:2,
+        feedback:"Na IIU (assim como na Relação Sexual Programada), a fecundação ocorre dentro das trompas (In Vivo).",
+        trap:"FIV clássica e ICSI realizam a fecundação em laboratório (In Vitro)." },
+      { id:24, num:24, fmt:"mc", axis:"novos", blockTarget:"bloco-11", bloom:"Conceito",
+        stem:"Qual dos exames abaixo pertence ao grupo da Genética Molecular e não ao da Citogenética?",
+        options:["Cariótipo com Banda G","FISH","Microarray Cromossômico","PCR"], answer:3,
+        feedback:"PCR e NGS (Painéis e Exoma) analisam a sequência do DNA (Genética Molecular), enquanto Cariótipo, FISH e Microarray são da Citogenética.",
+        trap:"Microarray e FISH costumam confundir, mas ambos pertencem à Citogenética." },
+      { id:25, num:25, fmt:"mc", axis:"novos", blockTarget:"bloco-11", bloom:"Conceito",
+        stem:"Qual é o princípio ético fundamental que norteia a atuação médica no Assessoramento Genético?",
+        options:["Não diretividade","Paternalismo clínico","Diretividade preventiva","Rastreamento obrigatório"], answer:0,
+        feedback:"A não diretividade garante informação clara, neutra e empática, cabendo à família tomar sua própria decisão.",
+        trap:"O médico não deve impor escolhas reprodutivas ou diagnósticas à família." },
+
+      // ==================== 15 VERDADEIRO OU FALSO (fmt: 'vf') ====================
+      { id:26, num:26, fmt:"vf", axis:"mol", blockTarget:"bloco-1", bloom:"Aplicação",
+        stem:"Pais com fator Rh positivo podem gerar um filho com fator Rh negativo caso ambos sejam heterozigotos (Rr).",
+        options:["Verdadeiro","Falso"], answer:0,
+        feedback:"Verdadeiro. O Rh negativo (rr) é recessivo; no cruzamento Rr × Rr há 25% de chance de nascer uma criança Rh negativa.",
+        trap:"Pegadinha clássica: Rh positivo pode ser RR ou Rr." },
+      { id:27, num:27, fmt:"vf", axis:"mol", blockTarget:"bloco-1", bloom:"Conceito",
+        stem:"Na replicação do DNA, a fita atrasada (lagging) é sintetizada no sentido 3' → 5' pela DNA polimerase.",
+        options:["Verdadeiro","Falso"], answer:1,
+        feedback:"Falso. A DNA polimerase sintetiza DNA novo exclusivamente no sentido 5' → 3', inclusive em cada Fragmento de Okazaki.",
+        trap:"A fita atrasada cresce em direção oposta à abertura da forquilha, mas sua síntese química continua sendo 5' → 3'." },
+      { id:28, num:28, fmt:"vf", axis:"mol", blockTarget:"bloco-2", bloom:"Raciocínio Clínico",
+        stem:"Na Talassemia Menor, a reposição empírica de sulfato ferroso é a conduta de escolha por se tratar de anemia microcítica.",
+        options:["Verdadeiro","Falso"], answer:1,
+        feedback:"Falso. Na Talassemia Menor a ferritina é normal ou alta; administrar ferro não corrige a anemia e agrava a sobrecarga de ferro.",
+        trap:"Anemia microcítica não é sinônimo de carência de ferro!" },
+      { id:29, num:29, fmt:"vf", axis:"her", blockTarget:"bloco-3", bloom:"Aplicação",
+        stem:"Um homem com doença dominante ligada ao X transmite a condição para 100% de suas filhas e 0% de seus filhos homens.",
+        options:["Verdadeiro","Falso"], answer:0,
+        feedback:"Verdadeiro. O pai envia seu único cromossomo X (mutado) para todas as filhas e o cromossomo Y para todos os filhos homens.",
+        trap:"Em heranças ligadas ao X (dominantes ou recessivas), nunca ocorre transmissão pai → filho homem." },
+      { id:30, num:30, fmt:"vf", axis:"her", blockTarget:"bloco-4", bloom:"Conceito",
+        stem:"Na herança mitocondrial, a heteroplasmia garante manifestação clínica imediata independentemente da porcentagem de mitocôndrias mutadas.",
+        options:["Verdadeiro","Falso"], answer:1,
+        feedback:"Falso. A manifestação clínica só surge quando a carga de mitocôndrias mutadas ultrapassa o limiar (umbral) bioenergético do tecido.",
+        trap:"Abaixo do limiar (umbral), o indivíduo com heteroplasmia permanece assintomático." },
+      { id:31, num:31, fmt:"vf", axis:"her", blockTarget:"bloco-6", bloom:"Conceito",
+        stem:"Mutações somáticas podem originar neoplasias no indivíduo, mas não são transmitidas à descendência.",
+        options:["Verdadeiro","Falso"], answer:0,
+        feedback:"Verdadeiro. Apenas mutações germinativas (nos gametas) são herdadas pelos filhos; as somáticas restringem-se ao próprio indivíduo.",
+        trap:"Não confundir 'genético' com 'hereditário' — o câncer somático é genético, mas não hereditário." },
+      { id:32, num:32, fmt:"vf", axis:"cli", blockTarget:"bloco-7", bloom:"Conceito",
+        stem:"A Doença de McArdle é uma glicogenose predominantemente hepática marcada por hipoglicemia grave no jejum.",
+        options:["Verdadeiro","Falso"], answer:1,
+        feedback:"Falso. A glicogenose hepática com hipoglicemia grave no jejum é a Doença de Von Gierke; McArdle é muscular (dor e cãibras ao esforço).",
+        trap:"Troca clássica de pares: Von Gierke = Fígado; McArdle = Músculo." },
+      { id:33, num:33, fmt:"vf", axis:"cli", blockTarget:"bloco-8", bloom:"Conceito",
+        stem:"Bridas amnióticas e infecção congênita por Zika vírus são exemplos clássicos de disrupções.",
+        options:["Verdadeiro","Falso"], answer:0,
+        feedback:"Verdadeiro. Na disrupção, uma causa extrínseca isquêmica (bridas) ou infecciosa (Zika, Varicela) destrói tecido previamente normal.",
+        trap:"Disrupções são irreversíveis e ocorrem com potencial genético intacto." },
+      { id:34, num:34, fmt:"vf", axis:"novos", blockTarget:"bloco-9", bloom:"Conceito",
+        stem:"A acetilação de histonas compacta a cromatina e silencia a expressão gênica.",
+        options:["Verdadeiro","Falso"], answer:1,
+        feedback:"Falso. A acetilação de histonas afrouxa o DNA dos carretéis de histonas e ATIVA a leitura gênica.",
+        trap:"Quem silencia o gene é a metilação de ilhas CpG (e o miRNA na tradução)." },
+      { id:35, num:35, fmt:"vf", axis:"novos", blockTarget:"bloco-9", bloom:"Conceito",
+        stem:"A epigenética regula a expressão gênica sem alterar a sequência de bases nitrogenadas do DNA.",
+        options:["Verdadeiro","Falso"], answer:0,
+        feedback:"Verdadeiro. Essa é a definição central da epigenética: ligar ou desligar genes mantendo a sequência A-T-C-G intacta.",
+        trap:"Alteração na sequência de bases é mutação, não epigenética." },
+      { id:36, num:36, fmt:"vf", axis:"novos", blockTarget:"bloco-10", bloom:"Raciocínio Clínico",
+        stem:"Na Síndrome de Morris, a ausência de útero e trompas ocorre porque os testículos internos secretam hormônio antimülleriano (AMH) funcional.",
+        options:["Verdadeiro","Falso"], answer:0,
+        feedback:"Verdadeiro. Na Síndrome de Morris (46,XY), o AMH funciona normalmente e regride os ductos de Müller; apenas os receptores androgênicos são insensíveis.",
+        trap:"Por isso a paciente tem fenótipo externo feminino com vagina em fundo cego e sem útero." },
+      { id:37, num:37, fmt:"vf", axis:"novos", blockTarget:"bloco-10", bloom:"Conceito",
+        stem:"A astenozoospermia caracteriza-se pela ausência total de espermatozoides no ejaculado.",
+        options:["Verdadeiro","Falso"], answer:1,
+        feedback:"Falso. A ausência total de espermatozoides é a azoospermia; astenozoospermia refere-se à baixa mobilidade (alteração mais frequente).",
+        trap:"Azoo = ausência; Oligo = baixa concentração; Asteno = baixa mobilidade; Terato = morfologia." },
+      { id:38, num:38, fmt:"vf", axis:"novos", blockTarget:"bloco-11", bloom:"Conceito",
+        stem:"No protocolo SPIKES, a etapa 'P' (Perception) consiste em perguntar quanto de informação o paciente deseja receber.",
+        options:["Verdadeiro","Falso"], answer:1,
+        feedback:"Falso. Perguntar quanto detalhe o paciente deseja saber é a etapa 'I' (Invitation); 'P' (Perception) avalia o que o paciente já sabe sobre o caso.",
+        trap:"Dica do Dr. Guilherme: em V ou F de SPIKES, identifique qual é a letra certa trocada!" },
+      { id:39, num:39, fmt:"vf", axis:"novos", blockTarget:"bloco-11", bloom:"Conceito",
+        stem:"O FISH e o Microarray Cromossômico pertencem ao grupo de exames de Citogenética.",
+        options:["Verdadeiro","Falso"], answer:0,
+        feedback:"Verdadeiro. Citogenética engloba Cariótipo com Banda G, FISH e Microarray Cromossômico.",
+        trap:"Genética Molecular engloba PCR e NGS (Painéis Dirigidos e Exoma Completo)." },
+      { id:40, num:40, fmt:"vf", axis:"cli", blockTarget:"tab-atlas", bloom:"Conceito",
+        stem:"A Síndrome de Turner (45,X) representa a única monossomia autossômica compatível com a vida.",
+        options:["Verdadeiro","Falso"], answer:1,
+        feedback:"Falso. A Síndrome de Turner (45,X) é a única monossomia viável na espécie humana, porém envolve cromossomo SEXUAL, não autossômico.",
+        trap:"Pegadinha sutilíssima de uma única palavra ('autossômica' vs. 'sexual')!" },
+
+      // ==================== 10 MINI-CASOS CLÍNICOS & HEREDOGRAMAS (fmt: 'caso') ====================
+      { id:41, num:41, fmt:"caso", axis:"cli", blockTarget:"tab-atlas", bloom:"Raciocínio Clínico",
+        stem:"Menina de 11 anos apresenta baixa estatura, pescoço alado, tórax em escudo, implantação baixa de orelhas e sopro compatível com coarctação de aorta. Qual é o diagnóstico mais provável?",
+        options:["Síndrome de Turner","Síndrome de Klinefelter","Síndrome de Down","Síndrome de Marfan"], answer:0,
+        feedback:"Síndrome de Turner (45,X): baixa estatura (haploinsuficiência SHOX), pescoço alado (higromas císticos), tórax em escudo e risco de coarctação de aorta.",
+        trap:"Klinefelter (47,XXY) e Marfan cursam com alta estatura." },
+      { id:42, num:42, fmt:"caso", axis:"cli", blockTarget:"tab-atlas", bloom:"Raciocínio Clínico",
+        stem:"Criança de 3 anos exibe atraso neuromotor, fala ausente, marcha atáxica, crises epilépticas, paroxismos de riso frequentes e forte atração por água. Qual síndrome explica esse quadro?",
+        options:["Síndrome de Down","Síndrome de Angelman","Fenilcetonúria","Síndrome de Turner"], answer:1,
+        feedback:"Síndrome de Angelman (deleção materna de UBE3A no Cr. 15 — imprinting): ataxia 'marionete', epilepsia, fala ausente, riso frequente e atração por água.",
+        trap:"O diagnóstico molecular envolve teste de metilação, FISH ou Microarray." },
+      { id:43, num:43, fmt:"caso", axis:"cli", blockTarget:"tab-atlas", bloom:"Raciocínio Clínico",
+        stem:"Paciente de 42 anos inicia declínio progressivo e irreversível de memória e funções executivas, com histórico familiar vertical associado ao gene APP. Qual é o diagnóstico?",
+        options:["Doença de Huntington","Síndrome de Angelman","Alzheimer Precoce","Síndrome de Leigh"], answer:2,
+        feedback:"Alzheimer Precoce (autossômica dominante): mutação no gene APP (Cr. 21) levando ao acúmulo cortical de placas beta-amiloide.",
+        trap:"A localização do APP no cromossomo 21 explica a associação com a Síndrome de Down." },
+      { id:44, num:44, fmt:"caso", axis:"cli", blockTarget:"tab-atlas", bloom:"Raciocínio Clínico",
+        stem:"Recém-nascido tem Teste do Pezinho positivo para deficiência de fenilalanina hidroxilase (gene PAH). Qual orientação terapêutica é essencial para prevenir deficiência intelectual?",
+        options:["Suplementar biotina oral diariamente","Restringir fenilalanina e evitar aspartame","Repor vitaminas lipossolúveis A, D, E, K","Prescrever sulfato ferroso contínuo"], answer:1,
+        feedback:"Na Fenilcetonúria (PKU), a dieta restrita em fenilalanina (com proibição de aspartame) associada à suplementação de AA essenciais evita a desmielinização.",
+        trap:"Biotina oral é para Deficiência de Biotinidase; vitaminas A, D, E, K são para Fibrose Cística." },
+      { id:45, num:45, fmt:"caso", axis:"cli", blockTarget:"tab-atlas", bloom:"Raciocínio Clínico",
+        stem:"Jovem alto com escoliose, aracnodactilia, luxação superior do cristalino e dilatação da raiz aórtica. Qual proteína estrutural está defeituosa nessa síndrome?",
+        options:["Distrofina","Fibrilina-1","Canal CFTR","Beta-globina"], answer:1,
+        feedback:"Na Síndrome de Marfan (AD, gene FBN1 no Cr. 15), o defeito na fibrilina-1 causa hiperlaxidão do tecido conjuntivo e risco aórtico.",
+        trap:"Distrofina está ausente em Duchenne; CFTR está alterado na Fibrose Cística." },
+      { id:46, num:46, fmt:"caso", axis:"cli", blockTarget:"tab-atlas", bloom:"Raciocínio Clínico",
+        stem:"Menino de 4 anos apresenta quedas frequentes, pseudohipertrofia de panturrilhas e apoia as mãos nas coxas para se levantar. Qual exame inicial costuma estar muito elevado?",
+        options:["Ferritina sérica","Cloreto no suor","Creatinocinase (CK)","Amônia plasmática"], answer:2,
+        feedback:"Na Distrofia Muscular de Duchenne (ligada ao X, Sinal de Gowers), a necrose muscular eleva acentuadamente a Creatinocinase (CK).",
+        trap:"Cloreto no suor diagnostica Fibrose Cística; amônia eleva-se nos defeitos do Ciclo da Ureia." },
+      { id:47, num:47, fmt:"caso", axis:"cli", blockTarget:"tab-atlas", bloom:"Raciocínio Clínico",
+        stem:"Lactente detectado no Teste do Pezinho apresenta hipotonia, convulsões, dermatite e alopecia, com excelente resposta clínica à reposição oral de Vitamina B7. Trata-se de:",
+        options:["Fenilcetonúria","Fibrose Cística","Deficiência de Biotinidase","Síndrome de Hurler"], answer:2,
+        feedback:"A Deficiência de Biotinidase (AR, gene BTD no Cr. 3) impede a reciclagem da biotina (Vitamina B7) e tem ótimo prognóstico com reposição oral.",
+        trap:"A tríade dermatite + alopecia + resposta à Vitamina B7 aponta direto para Biotinidase." },
+      { id:48, num:48, fmt:"caso", axis:"cli", blockTarget:"tab-atlas", bloom:"Raciocínio Clínico",
+        stem:"Adolescente com cariótipo 47,XXY apresenta alta estatura, ginecomastia e testículos pequenos endurecidos. Por que ele desenvolve alta estatura mesmo ocorrendo lionização?",
+        options:["Ativação excessiva do gene SRY","Sobre-expressão de SHOX em PAR1/PAR2","Mutação dominante no gene FBN1","Aumento isolado de testosterona"], answer:1,
+        feedback:"Na Síndrome de Klinefelter (47,XXY), as regiões PAR1/PAR2 escapam da lionização, gerando 3 cópias ativas do gene SHOX (alta estatura).",
+        trap:"FBN1 causa alta estatura em Marfan, não em Klinefelter." },
+      { id:49, num:49, fmt:"caso", axis:"novos", blockTarget:"bloco-11", bloom:"Raciocínio Clínico",
+        svg:SIM_SVG_Q49,
+        stem:"Analise o heredograma de 3 gerações acima. Qual padrão de herança explica mais adequadamente a transmissão observada?",
+        options:["Autossômica Dominante","Autossômica Recessiva","Dominante Ligada ao X","Mitocondrial (ADNmt)"], answer:3,
+        feedback:"Herança Mitocondrial: a mãe afetada (I-2 e II-3) transmite para 100% dos filhos e filhas, enquanto o pai afetado (II-1) transmite para 0%.",
+        trap:"Na Dominante Ligada ao X, o pai afetado II-1 teria obrigatoriamente 100% das filhas afetadas — aqui sua filha é sã!" },
+      { id:50, num:50, fmt:"caso", axis:"novos", blockTarget:"bloco-11", bloom:"Raciocínio Clínico",
+        svg:SIM_SVG_Q50,
+        stem:"Analise o heredograma de 3 gerações acima (note a linha dupla na geração II). Qual padrão de herança é o mais provável?",
+        options:["Autossômica Recessiva","Autossômica Dominante","Recessiva Ligada ao X","Holândrica (Restrita ao Y)"], answer:0,
+        feedback:"Autossômica Recessiva: a condição pula gerações, há união consanguínea (=) entre pais sãos portadores e nascem filha e filho afetados.",
+        trap:"A presença de filha afetada (III-1) com pai são (II-2) descarta herança Recessiva Ligada ao X e Holândrica." }
+    ];
+
+    const SIM_STORE_KEY = 'fg_simulado_v2';
+    let simState = { ans: {}, flg: {} };
+    try { const sv = JSON.parse(localStorage.getItem(SIM_STORE_KEY)); if (sv) simState = { ans: sv.ans || {}, flg: sv.flg || {} }; } catch(e) {}
+    const saveSim = () => { try { localStorage.setItem(SIM_STORE_KEY, JSON.stringify(simState)); } catch(e) {} };
+
+    let simMode = 'treino';
+    let simFilt = 'all';
+    let simAxis = 'all';
+    let simListView = false;
+    let simList = SIM_QUESTIONS.map(q => q.id);
+    let simIdx = 0;
+    let simOptOrder = {}; // { qId: [origIdx0, origIdx1, ...] }
+
+    // Estado do Modo Prova Final
+    let exActive = false, exFinished = false, exAns = {}, exFlg = {}, exSec = 0, exInt = null, exPaused = false;
+
+    const getSimQ = (id) => SIM_QUESTIONS.find(q => q.id === id);
+    const fmtSimTime = (s) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+    const stopSimTimer = () => { if (exInt) { clearInterval(exInt); exInt = null; } };
+    function startSimTimer() {
+      stopSimTimer();
+      exInt = setInterval(() => {
+        if (!exPaused && exActive && !exFinished) {
+          exSec++;
+          document.getElementById('sim-timer').textContent = '⏱️ ' + fmtSimTime(exSec);
+        }
+      }, 1000);
+    }
+
+    function getOptIndices(q) {
+      if (q.fmt === 'vf') return [0, 1];
+      if (simOptOrder[q.id]) return simOptOrder[q.id];
+      return q.options.map((_, i) => i);
+    }
+
+    function applySimFilter() {
+      if (simMode === 'prova') return;
+      simList = SIM_QUESTIONS.filter(q => {
+        if (simAxis !== 'all' && q.axis !== simAxis) return false;
+        if (simFilt === 'mc') return q.fmt === 'mc';
+        if (simFilt === 'vf') return q.fmt === 'vf';
+        if (simFilt === 'caso') return q.fmt === 'caso';
+        if (simFilt === 'err') return simState.ans[q.id] !== undefined && simState.ans[q.id] !== q.answer;
+        if (simFilt === 'flg') return !!simState.flg[q.id];
+        return true;
+      }).map(q => q.id);
+      simIdx = 0;
+      renderSimAll();
+    }
+
+    function buildQuestionCardHTML(q, displayPos, totalCount, aMap, fMap, isListMode) {
+      const uA = aMap[q.id];
+      const showFb = (simMode === 'treino' && uA !== undefined) || (simMode === 'prova' && exFinished);
+      const typeLbl = q.fmt === 'mc' ? 'Múltipla Escolha' : q.fmt === 'vf' ? 'Verdadeiro ou Falso' : 'Caso / Heredograma';
+      const lets = q.fmt === 'vf' ? ['V', 'F'] : ['A', 'B', 'C', 'D'];
+      const order = getOptIndices(q);
+
+      const optsHtml = order.map((origIdx, dispIdx) => {
+        let cls = 'sim-opt';
+        if (showFb) {
+          if (origIdx === q.answer) cls += ' correct';
+          else if (origIdx === uA) cls += ' wrong';
+        } else if (origIdx === uA) {
+          cls += ' selected';
+        }
+        return `<button class="${cls}" data-qid="${q.id}" data-opt="${origIdx}" ${showFb ? 'disabled' : ''}>
+          <span class="sim-opt-let">${lets[dispIdx]}</span>
+          <span>${q.options[origIdx]}</span>
+        </button>`;
+      }).join('');
+
+      const revAction = q.blockTarget === 'tab-atlas'
+        ? `switchTab('tab-atlas')`
+        : `jumpToBlock('${q.blockTarget}')`;
+      const revLabel = q.blockTarget === 'tab-atlas'
+        ? '🩺 Revisar no Atlas'
+        : `📖 Revisar ${q.blockTarget.replace('bloco-', 'Bloco ')} na Trilha`;
+
+      const fbHtml = showFb ? `
+        <div class="callout ${uA === q.answer ? 'callout-novo' : 'callout-prova'}" style="margin-top:0.85rem;">
+          <div class="callout-title">${uA === undefined ? '⚪ Questão em branco' : (uA === q.answer ? '✅ Resposta Correta!' : '❌ Resposta Incorreta')}</div>
+          <p style="margin-bottom:0.45rem;"><strong>Explicação:</strong> ${q.feedback}</p>
+          <div class="rep-tip-box" style="margin:0 0 0.65rem;">⚠️ <strong>Onde mora a pegadinha:</strong> ${q.trap}</div>
+          <button class="sim-btn" onclick="${revAction}">${revLabel} →</button>
+        </div>` : '';
+
+      const navHtml = isListMode ? '' : `
+        <div class="sim-nav-row">
+          <button id="sim-prev" class="sim-btn" ${simIdx === 0 ? 'disabled' : ''}>← Anterior</button>
+          <span style="font-size:0.78rem; color:var(--text-muted); font-weight:700;">Q#${q.num}</span>
+          <button id="sim-next" class="sim-btn active" ${simIdx >= totalCount - 1 ? 'disabled' : ''}>Próxima →</button>
+        </div>`;
+
+      return `
+        <div class="${isListMode ? 'sim-card' : ''}" style="${isListMode ? 'margin-bottom:1rem;' : ''}">
+          <div class="sim-q-head">
+            <div style="display:flex; gap:0.4rem; align-items:center; flex-wrap:wrap;">
+              <strong>Questão ${displayPos} de ${totalCount}</strong>
+              <span class="pill pill-cyan">${typeLbl}</span>
+              <span class="pill pill-violet">${q.bloom}</span>
+            </div>
+            <button class="sim-btn sim-flg-action ${fMap[q.id] ? 'active' : ''}" data-qid="${q.id}" style="min-height:32px; padding:0.25rem 0.65rem;">
+              ${fMap[q.id] ? '🚩 Marcada' : '🚩 Marcar p/ Revisão'}
+            </button>
+          </div>
+          <div class="sim-q-stem">${q.stem}</div>
+          ${q.svg ? `<div class="sim-q-svg">${q.svg}</div>` : ''}
+          <div class="sim-opts">${optsHtml}</div>
+          ${fbHtml}
+          ${navHtml}
+        </div>`;
+    }
+
+    function renderSimAll() {
+      const aMap = simMode === 'prova' ? exAns : simState.ans;
+      const fMap = simMode === 'prova' ? exFlg : simState.flg;
+      const tot = simList.length || 1;
+      const reveal = (simMode === 'treino') || (simMode === 'prova' && exFinished);
+
+      let done = 0, ok = 0, err = 0;
+      simList.forEach(id => {
+        const a = aMap[id];
+        if (a !== undefined) {
+          done++;
+          if (a === getSimQ(id).answer) ok++; else err++;
+        }
+      });
+
+      document.getElementById('sim-prog-fill').style.width = Math.round((done / tot) * 100) + '%';
+      document.getElementById('sim-st-done').textContent = `${done}/${simList.length}`;
+      document.getElementById('sim-st-ok').textContent = reveal ? ok : '—';
+      document.getElementById('sim-st-err').textContent = reveal ? err : '—';
+      document.getElementById('sim-st-pct').textContent = reveal ? (done ? Math.round((ok / done) * 100) : 0) + '%' : 'Oculto';
+
+      // Palco da questão (1 por vez ou Lista Completa)
+      const stage = document.getElementById('sim-stage');
+      document.getElementById('sim-map-wrap').style.display = simListView ? 'none' : 'block';
+      stage.className = simListView ? '' : 'sim-card';
+
+      if (!simList.length) {
+        stage.className = 'sim-card';
+        stage.innerHTML = `<div style="text-align:center; padding:1.5rem;">
+          <p><strong>Nenhuma questão encontrada neste filtro.</strong></p>
+          <button class="sim-btn active" onclick="resetSimFilters()">Ver todas as 50 questões</button>
+        </div>`;
+      } else if (simListView) {
+        stage.innerHTML = simList.map((id, i) => buildQuestionCardHTML(getSimQ(id), i + 1, simList.length, aMap, fMap, true)).join('');
+      } else {
+        const q = getSimQ(simList[simIdx]);
+        stage.innerHTML = buildQuestionCardHTML(q, simIdx + 1, simList.length, aMap, fMap, false);
+        const prevBtn = document.getElementById('sim-prev');
+        const nextBtn = document.getElementById('sim-next');
+        if (prevBtn) prevBtn.onclick = () => { if (simIdx > 0) { simIdx--; renderSimAll(); } };
+        if (nextBtn) nextBtn.onclick = () => { if (simIdx < simList.length - 1) { simIdx++; renderSimAll(); } };
+      }
+
+      // Mapa clicável
+      document.getElementById('sim-map').innerHTML = simList.map((id, i) => {
+        const a = aMap[id];
+        let cls = 'sim-m-btn' + (i === simIdx ? ' cur' : '') + (fMap[id] ? ' flg' : '');
+        if (a !== undefined) cls += reveal ? (a === getSimQ(id).answer ? ' ok' : ' err') : ' sel';
+        return `<button class="${cls}" onclick="simIdx=${i}; renderSimAll();">${i + 1}</button>`;
+      }).join('');
+
+      // Raio-X por 4 Eixos
+      const axes = [
+        { k: 'mol', name: '1. Bases & Mendel (DNA, Splicing, ABO/Rh, Hemoglobinopatias)' },
+        { k: 'her', name: '2. Heranças & Mutações (X/Y, Mitocondrial, Multifatorial, Mutações)' },
+        { k: 'cli', name: '3. Síndromes & EIM (10 Síndromes, EIM & Dismorfologia)' },
+        { k: 'novos', name: '4. Temas Novos (Epigenética, Sexo/Reprod., Heredograma, Exames & SPIKES)' }
+      ];
+      document.getElementById('sim-xray').innerHTML = axes.map(ax => {
+        const qs = SIM_QUESTIONS.filter(q => q.axis === ax.k);
+        let d = 0, o = 0;
+        qs.forEach(q => {
+          if (aMap[q.id] !== undefined) {
+            d++;
+            if (aMap[q.id] === q.answer) o++;
+          }
+        });
+        const pct = (d && reveal) ? Math.round((o / d) * 100) : 0;
+        const col = !reveal || !d ? 'var(--border-strong)' : pct >= 80 ? 'var(--accent-emerald)' : pct >= 60 ? 'var(--accent-amber)' : 'var(--accent-rose)';
+        return `<div class="sim-xray-row">
+          <strong>${ax.name}</strong>
+          <div class="progress-track"><div style="height:100%; width:${pct}%; background:${col}; transition:width 0.3s;"></div></div>
+          <span style="font-weight:800; color:${col}; white-space:nowrap;">${reveal ? `${o}/${d} (${pct}%)` : `${d}/${qs.length} resp.`}</span>
+        </div>`;
+      }).join('');
+    }
+    window.renderSimAll = renderSimAll;
+    window.resetSimFilters = function() {
+      simFilt = 'all'; simAxis = 'all';
+      document.querySelectorAll('#sim-filter-bar button').forEach(x => x.classList.toggle('active', x.dataset.sf === 'all'));
+      document.querySelectorAll('#sim-axis-bar button').forEach(x => x.classList.toggle('active', x.dataset.ax === 'all'));
+      applySimFilter();
+    };
+
+    // Delegação de cliques nas opções e bandeira dentro do palco
+    document.getElementById('sim-stage').addEventListener('click', (e) => {
+      const optBtn = e.target.closest('.sim-opt');
+      if (optBtn && !optBtn.disabled) {
+        const qid = Number(optBtn.dataset.qid);
+        const val = Number(optBtn.dataset.opt);
+        if (simMode === 'prova') exAns[qid] = val;
+        else { simState.ans[qid] = val; saveSim(); }
+        renderSimAll();
+        return;
+      }
+      const flgBtn = e.target.closest('.sim-flg-action');
+      if (flgBtn) {
+        const qid = Number(flgBtn.dataset.qid);
+        if (simMode === 'prova') exFlg[qid] = !exFlg[qid];
+        else { simState.flg[qid] = !simState.flg[qid]; saveSim(); }
+        renderSimAll();
+      }
+    });
+
+    function startSimExam() {
+      const qty = Number(document.getElementById('sim-exam-qty').value);
+      simList = SIM_QUESTIONS.map(q => q.id).sort(() => Math.random() - 0.5).slice(0, qty);
+      simIdx = 0; exActive = true; exFinished = false; exAns = {}; exFlg = {}; exSec = 0; exPaused = false;
+      document.getElementById('sim-exam-result').style.display = 'none';
+      document.getElementById('sim-pause-btn').style.display = 'inline-flex';
+      document.getElementById('sim-pause-btn').textContent = '⏸ Pausar';
+      document.getElementById('sim-timer').style.display = 'inline-flex';
+      document.getElementById('sim-timer').textContent = '⏱️ 00:00';
+      document.getElementById('sim-finish-btn').style.display = 'inline-flex';
+      startSimTimer();
+      renderSimAll();
+    }
+
+    document.getElementById('sim-mode-treino').onclick = () => {
+      simMode = 'treino'; stopSimTimer();
+      document.getElementById('sim-mode-treino').classList.add('active');
+      document.getElementById('sim-mode-prova').classList.remove('active');
+      document.getElementById('sim-exam-bar').classList.remove('open');
+      document.getElementById('sim-filter-bar').style.display = 'flex';
+      document.getElementById('sim-axis-bar').style.display = 'flex';
+      document.getElementById('sim-exam-result').style.display = 'none';
+      applySimFilter();
+    };
+    document.getElementById('sim-mode-prova').onclick = () => {
+      simMode = 'prova';
+      document.getElementById('sim-mode-prova').classList.add('active');
+      document.getElementById('sim-mode-treino').classList.remove('active');
+      document.getElementById('sim-exam-bar').classList.add('open');
+      document.getElementById('sim-filter-bar').style.display = 'none';
+      document.getElementById('sim-axis-bar').style.display = 'none';
+      if (!exActive) startSimExam(); else renderSimAll();
+    };
+    document.getElementById('sim-start-exam').onclick = startSimExam;
+    document.getElementById('sim-pause-btn').onclick = function() {
+      exPaused = !exPaused;
+      this.textContent = exPaused ? '▶ Retomar' : '⏸ Pausar';
+    };
+    document.getElementById('sim-finish-btn').onclick = () => {
+      exFinished = true; stopSimTimer();
+      document.getElementById('sim-pause-btn').style.display = 'none';
+      document.getElementById('sim-finish-btn').style.display = 'none';
+      let ok = 0;
+      simList.forEach(id => { if (exAns[id] === getSimQ(id).answer) ok++; });
+      const pct = Math.round((ok / simList.length) * 100);
+      const nota = ((ok / simList.length) * 10).toFixed(1);
+      const res = document.getElementById('sim-exam-result');
+      res.style.display = 'block';
+      res.innerHTML = `<div class="callout-title">🎓 Prova Corrigida — Nota: ${nota} / 10,0 (${pct}%)</div>
+        <p style="margin:0;">Você acertou <strong>${ok} de ${simList.length}</strong> questões em <strong>${fmtSimTime(exSec)}</strong>. Navegue pelas questões abaixo para conferir as explicações, pegadinhas e o Raio-X por eixo!</p>`;
+      renderSimAll();
+    };
+    document.getElementById('sim-filter-bar').onclick = (e) => {
+      const b = e.target.closest('button'); if (!b) return;
+      document.querySelectorAll('#sim-filter-bar button').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      simFilt = b.dataset.sf;
+      applySimFilter();
+    };
+    document.getElementById('sim-axis-bar').onclick = (e) => {
+      const b = e.target.closest('button'); if (!b) return;
+      document.querySelectorAll('#sim-axis-bar button').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      simAxis = b.dataset.ax;
+      applySimFilter();
+    };
+    document.getElementById('sim-shuffle').onclick = () => {
+      simList = [...simList].sort(() => Math.random() - 0.5);
+      simIdx = 0;
+      renderSimAll();
+    };
+    document.getElementById('sim-shuffle-opts').onclick = () => {
+      SIM_QUESTIONS.forEach(q => {
+        if (q.fmt !== 'vf') {
+          simOptOrder[q.id] = q.options.map((_, i) => i).sort(() => Math.random() - 0.5);
+        }
+      });
+      renderSimAll();
+    };
+    document.getElementById('sim-toggle-view').onclick = function() {
+      simListView = !simListView;
+      this.textContent = simListView ? '📄 1 por vez' : '📋 Lista Completa';
+      this.classList.toggle('active', simListView);
+      renderSimAll();
+    };
+    document.getElementById('sim-reset').onclick = () => {
+      if (simMode === 'prova') startSimExam();
+      else { simState.ans = {}; simState.flg = {}; saveSim(); renderSimAll(); }
+    };
+
     // Inicialização final
     renderAtlas();
     updateProgressUI();
+    renderSimAll();
   </script>
 </body>
 </html>
