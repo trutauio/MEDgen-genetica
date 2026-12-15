@@ -1343,10 +1343,10 @@
     <nav class="nav-tabs-wrap" aria-label="Seções principais">
       <div class="nav-tabs">
         <button class="tab-btn active" data-tab="tab-trilha">🧬 Trilha Completa (Scroll)</button>
-        <button class="tab-btn" data-tab="tab-atlas">🩺 Atlas das 10 Síndromes</button>
+        <button class="tab-btn" data-tab="tab-atlas">🩺 Atlas das 11 Síndromes</button>
         <button class="tab-btn" data-tab="tab-lab">🧪 Laboratório Interativo</button>
         <button class="tab-btn" data-tab="tab-tabelas">📊 Tabelas & Exclusões</button>
-        <button class="tab-btn" data-tab="tab-simulado">📝 Simulado 50 Q</button>
+        <button class="tab-btn" data-tab="tab-simulado">📝 Simulado 52 Q</button>
       </div>
     </nav>
   </header>
@@ -1381,7 +1381,7 @@
               <span class="prog-pct">0%</span>
             </div>
             <div class="progress-track"><div class="progress-fill"></div></div>
-            <div style="font-size:0.72rem; color:var(--text-muted); margin-top:0.35rem;" class="prog-count">0 de 21 itens revisados</div>
+            <div style="font-size:0.72rem; color:var(--text-muted); margin-top:0.35rem;" class="prog-count">0 de 22 itens revisados</div>
           </div>
 
           <input type="search" id="trilha-search" class="search-box" placeholder="🔍 Filtrar bloco ou termo..." />
@@ -1653,6 +1653,16 @@
               <li><strong>Regras de Probabilidade:</strong> Regra do <strong>"E"</strong> (simultâneo → <span class="hl">MULTIPLICA</span>, ex: menino <code>1/2</code> × olho azul <code>1/4</code> = <code>1/8</code>) | Regra do <strong>"OU"</strong> (alternativo → <span class="hl">SOMA</span>).</li>
             </ul>
 
+            <div class="callout callout-prova">
+              <div class="callout-title">🚨 Reforço Oficial do Professor — Doença de Huntington (Penetrância 100%)</div>
+              <ul>
+                <li><strong>Exemplo-padrão de Penetrância Completa (100%):</strong> quem herda o alelo mutado desenvolve inevitavelmente a doença ("não há escapatória genética").</li>
+                <li><strong>Herança &amp; Gene:</strong> <span class="hl">Autossômica Dominante</span> (padrão vertical, 50% de risco por filho), gene <strong>HTT</strong> (proteína huntingtina) no braço curto do <strong>cromossomo 4 (<code>4p16.3</code>)</strong>, causada por <span class="hl">expansão de repetições de trinucleotídeos <code>CAG</code></span>.</li>
+                <li><strong>Fenômeno de Antecipação:</strong> as repetições <code>CAG</code> tendem a expandir de uma geração para a outra, fazendo a doença surgir <strong>mais cedo e mais grave</strong> nos descendentes.</li>
+                <li><strong>Clínica (início tardio, 30–50 anos):</strong> neurodegenerativa progressiva (atrofia do corpo estriado e córtex) com tríade: <span class="hl">coreia</span> (movimentos involuntários rápidos e "dançantes"), <strong>declínio cognitivo/demência</strong> e <strong>alterações psiquiátricas</strong> (depressão, irritabilidade).</li>
+              </ul>
+            </div>
+
             <div class="callout callout-anote">
               <div class="callout-title">📌 #AnotemIsso — Sistema ABO, Rh e Paternidade em V ou F</div>
               <p><strong>Doador Universal:</strong> <span class="hl">O negativo</span> | <strong>Receptor Universal:</strong> <span class="hl">AB positivo</span>. O <strong>Rh negativo (<code>rr</code>) é recessivo</strong>; o <strong>Rh positivo pode ser <code>RR</code> ou <code>Rr</code></strong> (pegadinha clássica: pais Rh+ podem ter filho Rh- se ambos forem heterozigotos <code>Rr</code>!). Na <strong>Eritroblastose Fetal</strong>, a mãe é Rh- e o feto é Rh+.</p>
@@ -1661,7 +1671,7 @@
             <!-- MINI SIMULADOR PUNNETT EMBUTIDO -->
             <div class="interactive-box">
               <div class="interactive-head">
-                <h4>🧮 Simulador Rápido — Quadro de Punnett & Probabilidade com Sexo</h4>
+                <h4>🧮 Simulador Rápido — Quadro de Punnett &amp; Probabilidade com Sexo</h4>
               </div>
               <div class="btn-group" id="punnett-mode-btns">
                 <button class="sim-btn active" data-pmode="comp">Dominância Completa (Aa × Aa)</button>
@@ -1678,10 +1688,11 @@
             <div class="block-header">
               <div>
                 <div class="block-num">Bloco 02 • Unidades 5 e 6</div>
-                <h2 class="block-title">Hemoglobinopatias: Anemia Falciforme e Talassemias Alfa & Beta</h2>
+                <h2 class="block-title">Hemoglobinopatias: Anemia Falciforme e Talassemias Alfa &amp; Beta</h2>
                 <div class="tag-row">
                   <span class="pill pill-rose">#DicaPraProva</span>
                   <span class="pill pill-amber">Eletroforese</span>
+                  <span class="pill pill-rose">Corpúsculos de Heinz</span>
                 </div>
               </div>
               <button class="btn-review" data-id="b2">✓ Marcar como revisado</button>
@@ -1698,6 +1709,17 @@
               <div class="callout-title">🎯 #DicaPraProva — Alelo β+ e Diagnóstico Diferencial com Anemia Ferropriva</div>
               <p>1) O alelo <strong>Beta+ (<code>β+</code>)</strong> é o exemplo clássico de mutação <span class="hl">missense conservativa</span> (a proteína muda, mas conserva parte da função).<br>
               2) <strong>Talassemia Menor vs. Anemia Ferropriva:</strong> ambas são microcíticas, MAS na Talassemia Menor a <span class="hl">Ferritina está NORMAL ou ALTA</span> (não falta ferro — suplementar ferro <strong>PIORA</strong> o quadro!). O exame padrão-ouro é a <strong>Eletroforese de Hemoglobina</strong> (na Beta menor aumenta HbA2 &gt; 3,5%).</p>
+            </div>
+
+            <div class="callout callout-prova">
+              <div class="callout-title">🚨 Reforço Oficial do Professor — Corpúsculos de Heinz e Hemoglobina H (Alfa-Talassemia)</div>
+              <ul>
+                <li><strong>O que são:</strong> precipitados ("resíduos"/<span class="es-term">desechos</span>) de <span class="hl">hemoglobina instável desnaturada</span> que se aderem à membrana interna das hemácias.</li>
+                <li><strong>Relação com a Hemoglobina (Alfa-Talassemia — 3 deleções):</strong> com falta de cadeias alfa, as cadeias beta em excesso formam tetrâmeros instáveis de <strong>HbH (β₄)</strong>, que apresentam <strong>efeito "mesquinho" (<span class="es-term">efecto tacaño</span>)</strong> (retêm o O₂ e não liberam aos tecidos) e <strong>alta instabilidade</strong>, decompondo-se e precipitando como <span class="hl">Corpúsculos de Heinz</span>.</li>
+                <li><strong>Consequência clínica:</strong> o <strong>baço</strong> reconhece e destrói precocemente essas hemácias → <span class="hl">anemia hemolítica</span>, <strong>icterícia</strong> e <strong>esplenomegalia</strong>.</li>
+                <li><strong>Exame / Coloração:</strong> visualizados como pontinhos intraeritrocitários na coloração com <span class="hl">azul de cresil brilhante</span> (<span class="es-term">tinción de cresilo brillante</span>). <em>(Também ocorrem na deficiência de G6PD por estresse oxidativo).</em></li>
+                <li><strong>Pegadinha clássica:</strong> não confundir <strong>Corpúsculo de Heinz</strong> (precipitado de hemoglobina na hemácia) com <strong>Corpúsculo de Barr</strong> (cromossomo X inativado no núcleo feminino).</li>
+              </ul>
             </div>
 
             <!-- SIMULADOR DE TALASSEMIA -->
@@ -1771,7 +1793,7 @@
                 <p>Na divisão celular (<em>efeito gargalo</em> / <span class="es-term">cuello de botella</span>), as mitocôndrias são distribuídas <strong>ao acaso</strong>, gerando gravidades distintas entre irmãos.</p>
               </div>
               <div class="mini-card">
-                <h4>3. Heteroplasmia & Umbral</h4>
+                <h4>3. Heteroplasmia &amp; Umbral</h4>
                 <p><strong>Homoplasmia:</strong> todas iguais. <strong>Heteroplasmia:</strong> mistura de normais e mutadas. A clínica só surge ao ultrapassar o <span class="hl">Limiar (Umbral)</span>.</p>
               </div>
             </div>
@@ -1875,25 +1897,54 @@
               <div>
                 <div class="block-num">Bloco 07 • Unidade 11</div>
                 <h2 class="block-title">Erros Inatos do Metabolismo (EIM)</h2>
-                <div class="tag-row"><span class="pill pill-rose">Hurler vs. Hunter</span><span class="pill pill-amber">AR vs. Ligada ao X</span></div>
+                <div class="tag-row">
+                  <span class="pill pill-rose">Hurler vs. Hunter</span>
+                  <span class="pill pill-amber">AR vs. Ligada ao X</span>
+                  <span class="pill pill-emerald">🛡️ Escudo Anti-Surpresa</span>
+                </div>
               </div>
               <button class="btn-review" data-id="b7">✓ Marcar como revisado</button>
             </div>
 
-            <p><strong>Padrões de Herança na Prova:</strong> <span class="hl">Autossômica Recessiva</span> (regra geral) e <span class="hl">Ligada ao X</span> (exceções: Hunter, OTC, Fabry, Adrenoleucodistrofia). <em>(Lembrete: Doença de Gaucher foi excluída pelo professor).</em></p>
+            <p><strong>Padrões de Herança na Prova:</strong> <span class="hl">Autossômica Recessiva</span> (regra geral) e <span class="hl">Ligada ao X</span> (exceções: Hunter, OTC, Fabry e Adrenoleucodistrofia). <em>(Lembrete: Doença de Gaucher foi excluída pelo professor).</em></p>
 
+            <!-- Fisiopatologia: Intervalo Livre & Substratos -->
+            <div class="grid-2">
+              <div class="mini-card">
+                <h4>⏳ Por que existe Intervalo Livre Assintomático (Grupo 1)?</h4>
+                <p style="margin:0;">Durante a gestação, a <span class="hl">placenta da mãe faz a "limpeza"</span> das substâncias tóxicas. O bebê nasce aparentemente saudável e só manifesta intoxicação horas ou dias depois, ao iniciar a amamentação/ingestão de proteínas.</p>
+              </div>
+              <div class="mini-card">
+                <h4>🔬 Substratos Difusíveis vs. Macromoléculas</h4>
+                <p style="margin:0;"><strong>Moléculas pequenas</strong> (PKU, amônia) difundem-se pelo sangue e lesam tecidos à distância de forma imprevisível; <strong>macromoléculas</strong> (GAGs, gangliósido GM2) ficam <span class="hl">presas dentro da organela (lisossomo)</span>, gerando acúmulo permanente e progressivo no próprio tecido.</p>
+              </div>
+            </div>
+
+            <!-- Os 3 Grupos Enriquecidos -->
             <div class="grid-3">
               <div class="mini-card">
-                <h4>Grupo 1: Moléculas Pequenas</h4>
-                <p><strong>Intoxicação</strong> após período assintomático inicial. Ex: <strong>Fenilcetonúria (PKU)</strong>, Ciclo da Ureia (amônia; OTC ligada ao X), Acidemias Orgânicas (<strong>Leucinose</strong> — odor de <em>maple syrup</em>).</p>
+                <h4>Grupo 1: Moléculas Pequenas (Intoxicação)</h4>
+                <ul style="margin-bottom:0; font-size:0.86rem;">
+                  <li><strong>Fenilcetonúria (PKU):</strong> gene <code>PAH</code> (Cr. 12), acúmulo de fenilalanina e fenilácidos → <span class="hl">odor de mofo/rato na urina</span>.</li>
+                  <li><strong>Ciclo da Ureia (= <span class="hl">Ciclo da Ornitina</span>!):</strong> falha em converter amônia (<code>NH₃</code>) em ureia → emergência laboratorial: <span class="hl">Hiperamonemia</span> (vômitos em jato, letargia, coma neonatal). Exceção ligada ao X: <strong>Deficiência de OTC</strong> (mais comum do ciclo; marcador = <span class="hl">ácido orótico</span>; mãe portadora com <strong>aversão a carne/proteínas</strong> e cefaleias).</li>
+                  <li><strong>Acidemias Orgânicas</strong> <em>(cortadas no aulão — menção rápida)</em>: <strong>Leucinose</strong> (urina com odor de <em>maple syrup</em> / açúcar queimado pela isoleucina).</li>
+                </ul>
               </div>
               <div class="mini-card">
-                <h4>Grupo 2: Deficiência Energética</h4>
-                <p><strong>Glicogenoses:</strong> <strong>Von Gierke</strong> (hepática — hipoglicemia grave no jejum + hepatomegalia) e <strong>McArdle</strong> (muscular — dor e cãibras ao esforço físico).</p>
+                <h4>Grupo 2: Deficiência Energética (Glicogenoses)</h4>
+                <ul style="margin-bottom:0; font-size:0.86rem;">
+                  <li><strong>Doença de Von Gierke (Tipo I — hepática):</strong> deficiência de <span class="hl">glicose-6-fosfatase</span> → no jejum provoca <strong>hipoglicemia grave + hiperlactatemia + hepatomegalia</strong>. Manejo: evitar jejum prolongado usando <span class="hl">amido de milho cru</span> (liberação lenta de glicose).</li>
+                  <li><strong>Doença de McArdle (Tipo V — muscular):</strong> o músculo não acessa o glicogênio estocado → <span class="hl">dor, fraqueza e cãibras</span> logo ao iniciar esforço físico.</li>
+                </ul>
               </div>
               <div class="mini-card">
-                <h4>Grupo 3: Moléculas Complexas</h4>
-                <p><strong>Depósito Lisossomal:</strong> <strong>Mucopolissacaridoses (MPS)</strong> com acúmulo de <span class="hl">GAGs</span> (traços faciais toscos), <strong>Tay-Sachs</strong> (mancha vermelho-cereja), Fabry e Adrenoleucodistrofia.</p>
+                <h4>Grupo 3: Moléculas Complexas (Lisossomo &amp; Peroxissomo)</h4>
+                <ul style="margin-bottom:0; font-size:0.86rem;">
+                  <li><strong>Mucopolissacaridoses (MPS):</strong> acúmulo de <span class="hl">GAGs</span> → traços faciais toscos, rigidez articular e válvulas cardíacas (Hurler vs. Hunter).</li>
+                  <li><strong>Doença de Tay-Sachs (AR):</strong> deficiência de <span class="hl">Hexosaminidase A</span> → acúmulo de <strong>gangliósido GM2</strong> nos neurônios → regressão neuropsicomotora, sobresalto exagerado a ruídos e <span class="hl">mancha vermelho-cereja na mácula</span>.</li>
+                  <li><strong>Doença de Fabry (Ligada ao X):</strong> única lipidose lisossomal ligada ao X → homem jovem com dor em queimação nas mãos/pés (<span class="hl">acroparestesia</span>), pouca transpiração (<strong>hipohidrose</strong>) e <strong>angioqueratomas</strong>.</li>
+                  <li><strong>Adrenoleucodistrofia — X-ALD ("Óleo de Lorenzo", Ligada ao X):</strong> defeito no <span class="hl">peroxissomo</span> → acúmulo de <span class="hl">Ácidos Graxos de Cadeia Muito Longa (AGCML / AGCM)</span> → destrói a mielina (perda de visão, audição e coordenação em meninos 4–10 anos) + <strong>insuficiência suprarrenal</strong> (escurecimento da pele). Tratamento: <strong>Transplante de Medula Óssea (TMO)</strong> precoce + corticoides + Óleo de Lorenzo em fases iniciais.</li>
+                </ul>
               </div>
             </div>
 
@@ -1901,6 +1952,51 @@
               <div class="callout-title">🎯 #PerguntaDeProva — Diferencial de Ouro: Hurler vs. Hunter</div>
               <p><strong>MPS I (Síndrome de Hurler):</strong> Autossômica Recessiva | <span class="hl">COM opacidade/turvidez corneana</span>.<br>
               <strong>MPS II (Síndrome de Hunter):</strong> <span class="hl">LIGADA AO X</span> (afeta meninos) | <span class="hl">SEM opacidade corneana</span>.</p>
+            </div>
+
+            <div class="callout callout-anote">
+              <div class="callout-title">⚠️ Pegadinha do Aulão — Glicogenose ≠ Mucopolissacaridose</div>
+              <p><strong>Glicogenose</strong> acumula <span class="hl">glicogênio</span> (Von Gierke / McArdle); <strong>Mucopolissacaridose</strong> acumula <span class="hl">GAGs</span> (Hurler / Hunter). E lembre-se: <strong>Ciclo da Ureia</strong> também é chamado de <span class="hl">Ciclo da Ornitina</span>, e <strong>Doença de Gaucher</strong> foi excluída pelo professor.</p>
+            </div>
+
+            <h3 class="sub-title">📋 Tabela Oficial dos Slides — Regra (AR) vs. Exceção (Ligada ao X)</h3>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Categoria de EIM</th>
+                    <th>Regra: Autossômica Recessiva (AR)</th>
+                    <th>Exceção: Ligada ao X</th>
+                    <th>Diferencial Rápido</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Ciclo da Ureia (Ornitina)</strong></td>
+                    <td>CPS1, Citrulinemia, Argininossuccínica</td>
+                    <td><strong>Deficiência de OTC</strong></td>
+                    <td><span class="hl">Hiperamonemia</span> + <strong>ácido orótico</strong>; mãe com aversão a carne</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Mucopolissacaridoses (GAGs)</strong></td>
+                    <td><strong>MPS I (Hurler)</strong>, Sanfilippo, Morquio</td>
+                    <td><strong>MPS II (Hunter)</strong></td>
+                    <td>Hurler = <span class="hl">córnea opaca</span>; Hunter = <span class="hl">córnea transparente</span> (meninos)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Depósito Lisossomal (Lipídios)</strong></td>
+                    <td><strong>Tay-Sachs</strong> (Hexosaminidase A)</td>
+                    <td><strong>Doença de Fabry</strong></td>
+                    <td>Dor em queimação mãos/pés (<strong>acroparestesia</strong>), hipohidrose e angioqueratomas</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Peroxissomo</strong></td>
+                    <td>—</td>
+                    <td><strong>Adrenoleucodistrofia (X-ALD)</strong></td>
+                    <td>Acúmulo de <span class="hl">AGCML</span> + desmielinização + escurecimento da pele (suprarrenal)</td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
           </article>
 
@@ -2171,12 +2267,12 @@
     </section>
 
     <!-- ======================================================================
-         ABA 2: ATLAS DAS 10 SÍNDROMES DE IMPORTÂNCIA CLÍNICA
+         ABA 2: ATLAS DAS 11 SÍNDROMES DE IMPORTÂNCIA CLÍNICA
          ====================================================================== -->
     <section id="tab-atlas" class="tab-panel">
       <div class="atlas-controls">
         <div class="btn-group" id="atlas-filters" style="margin:0;">
-          <button class="sim-btn active" data-cat="all">Todas (10)</button>
+          <button class="sim-btn active" data-cat="all">Todas (11)</button>
           <button class="sim-btn" data-cat="cromo">Cromossomopatias</button>
           <button class="sim-btn" data-cat="auto">Autossômicas</button>
           <button class="sim-btn" data-cat="x">Ligada ao X</button>
@@ -2248,7 +2344,7 @@
             <tbody>
               <tr><td><strong>Genes envolvidos</strong></td><td>4 genes</td><td>2 genes</td></tr>
               <tr><td><strong>Mecanismo</strong></td><td>Deleção (-25% por gene perdido)</td><td>Mutação pontual (3 alelos: β, β+, β0)</td></tr>
-              <tr><td><strong>Destaque de Prova</strong></td><td>3 del = HbH (β4) • 4 del = Hb de Bart (γ4)</td><td>β+ = <em>missense conservativa</em> • Ferritina normal/alta</td></tr>
+              <tr><td><strong>Destaque de Prova</strong></td><td>3 del = HbH (β4) • 4 del = Hb de Bart (γ4) • Corpúsculos de Heinz (azul de cresil brilhante)</td><td>β+ = <em>missense conservativa</em> • Ferritina normal/alta</td></tr>
             </tbody>
           </table>
         </div>
@@ -2289,11 +2385,23 @@
             </tbody>
           </table>
         </div>
+
+        <h3 class="sub-title">5. Radar Anti-Pegadinha (Reforço Oficial: Heinz &amp; Huntington)</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Pegadinha Clássica</th><th>Como NÃO Cair na Prova</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Corpúsculo de Heinz vs. Corpúsculo de Barr</strong></td><td><strong>Heinz:</strong> precipitado de hemoglobina instável (HbH) dentro da <strong>hemácia</strong> (hemólise esplênica; azul de cresil brilhante). <strong>Barr:</strong> cromossomo X inativado (lionização) no <strong>núcleo</strong> celular feminino.</td></tr>
+              <tr><td><strong>Doença de Huntington vs. Alzheimer Precoce</strong></td><td>Ambos são <strong>Autossômicos Dominantes</strong> e neurodegenerativos (30–60 anos). <strong>Huntington:</strong> gene <strong>HTT (Cr. 4)</strong>, repetições <strong>CAG</strong>, penetrância <strong>100%</strong>, antecipação e <strong>coreia</strong>. <strong>Alzheimer Precoce:</strong> gene <strong>APP (Cr. 21)</strong>, placas beta-amiloide, ligado a Down.</td></tr>
+              <tr><td><strong>Penetrância Completa vs. Incompleta</strong></td><td><strong>Huntington:</strong> penetrância <strong>completa (100%)</strong> — quem herda o alelo inevitavelmente manifesta. <strong>Polidactilia / Waardenburg:</strong> penetrância <strong>incompleta</strong> e expressividade variável.</td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </section>
 
     <!-- ======================================================================
-         ABA 5: SIMULADO FOCOGEN (50 QUESTÕES PEDAGÓGICAS)
+         ABA 5: SIMULADO FOCOGEN (52 QUESTÕES PEDAGÓGICAS)
          ====================================================================== -->
     <section id="tab-simulado" class="tab-panel">
       <div class="sim-shell">
@@ -2301,8 +2409,8 @@
         <div class="sim-card">
           <div class="sim-top-row">
             <div>
-              <h2 class="block-title" style="font-size:1.3rem; margin-bottom:0.2rem;">📝 Simulado FocoGen MED (50 Questões)</h2>
-              <span style="font-size:0.8rem; color:var(--text-muted);">Padrão NBME • Alternativas curtas e simétricas • 25 Múltipla Escolha • 15 V ou F • 10 Casos &amp; Heredogramas</span>
+              <h2 class="block-title" style="font-size:1.3rem; margin-bottom:0.2rem;">📝 Simulado FocoGen MED (52 Questões)</h2>
+              <span style="font-size:0.8rem; color:var(--text-muted);">Padrão NBME • Alternativas curtas e simétricas • 26 Múltipla Escolha • 15 V ou F • 11 Casos &amp; Heredogramas</span>
             </div>
             <div class="btn-group" style="margin:0;">
               <button id="sim-mode-treino" class="sim-btn active">🎓 Modo Treino Guiado</button>
@@ -2316,7 +2424,7 @@
             <select id="sim-exam-qty" class="search-box" style="width:auto; margin:0; min-height:36px;">
               <option value="20">20 Q</option>
               <option value="30">30 Q</option>
-              <option value="50" selected>50 Q (Completa)</option>
+              <option value="52" selected>52 Q (Completa)</option>
             </select>
             <button id="sim-start-exam" class="sim-btn active" style="min-height:36px;">▶ Iniciar Prova</button>
             <button id="sim-pause-btn" class="sim-btn" style="display:none; min-height:36px;">⏸ Pausar</button>
@@ -2326,10 +2434,10 @@
 
           <!-- Filtros Principais (Modo Treino) -->
           <div id="sim-filter-bar" class="btn-group">
-            <button class="sim-btn active" data-sf="all">Todas (50)</button>
-            <button class="sim-btn" data-sf="mc">Múltipla Escolha (25)</button>
+            <button class="sim-btn active" data-sf="all">Todas (52)</button>
+            <button class="sim-btn" data-sf="mc">Múltipla Escolha (26)</button>
             <button class="sim-btn" data-sf="vf">V ou F (15)</button>
-            <button class="sim-btn" data-sf="caso">Casos &amp; Heredogramas (10)</button>
+            <button class="sim-btn" data-sf="caso">Casos &amp; Heredogramas (11)</button>
             <button class="sim-btn" data-sf="err">Só Erradas</button>
             <button class="sim-btn" data-sf="flg">Marcadas 🚩</button>
           </div>
@@ -2353,7 +2461,7 @@
 
           <div class="progress-track" style="margin-top:0.85rem;"><div id="sim-prog-fill" class="progress-fill"></div></div>
           <div class="sim-stats">
-            <div class="sim-stat"><div id="sim-st-done" class="sim-stat-v">0/50</div><div class="sim-stat-l">Respondidas</div></div>
+            <div class="sim-stat"><div id="sim-st-done" class="sim-stat-v">0/52</div><div class="sim-stat-l">Respondidas</div></div>
             <div class="sim-stat"><div id="sim-st-ok" class="sim-stat-v" style="color:var(--accent-emerald);">0</div><div class="sim-stat-l">Acertos</div></div>
             <div class="sim-stat"><div id="sim-st-err" class="sim-stat-v" style="color:var(--accent-rose);">0</div><div class="sim-stat-l">Erros</div></div>
             <div class="sim-stat"><div id="sim-st-pct" class="sim-stat-v" style="color:var(--accent-cyan);">0%</div><div class="sim-stat-l">Aproveitamento</div></div>
@@ -2396,7 +2504,8 @@
       { id: "s7", name: "Distrofia Muscular de Duchenne", cat: "x", badge: "Recessiva Ligada ao X", gene: "Gene DMD (ausência de distrofina)", mech: "Microlesões na membrana muscular → entrada maciça de Ca²⁺ → necrose substituída por fibrose e gordura.", clin: "Início 3–5 anos em meninos, quedas, panturrilhas pseudohipertrofiadas, Sinal de Gowers (escala o próprio corpo para levantar).", dx: "CK (creatinocinase) muito elevada + teste molecular.", man: "Corticoides, fisioterapia, suporte cardiorrespiratório." },
       { id: "s8", name: "Deficiência de Biotinidase", cat: "eim", badge: "AR • EIM • Pezinho", gene: "Gene BTD (cromossomo 3)", mech: "Falha na reciclagem da biotina (Vitamina B7, cofator de carboxilases).", clin: "Hipotonia, atraso psicomotor, convulsões, dermatite, alopecia e dificuldade respiratória.", dx: "Teste do Pezinho.", man: "Biotina oral pela vida toda (prognóstico excelente se precoce!)." },
       { id: "s9", name: "Síndrome de Down", cat: "cromo", badge: "Trissomia 21", gene: "Trissomia livre do 21 (~95% não disjunção; ~4% translocação robertsoniana)", mech: "Cópia extra do cromossomo 21 (inclui gene APP → risco de Alzheimer precoce).", clin: "Hipotonia, fendas palpebrais oblíquas, prega epicântica, língua protrusa, prega palmar única, cardiopatias congênitas (50%).", dx: "Cariótipo com Banda G.", man: "Acompanhamento multidisciplinar e cardiológico precoce." },
-      { id: "s10", name: "Síndrome de Klinefelter", cat: "cromo", badge: "47,XXY • Aneuploidia", gene: "47,XXY (não disjunção meiótica)", mech: "Lionização não inativa PAR1/PAR2 → sobre-expressão do gene SHOX (alta estatura) + fibrose testicular.", clin: "Estatura alta, hipogonadismo, testículos pequenos e endurecidos, ginecomastia, dificuldade verbal/executiva leve.", dx: "Cariótipo (47,XXY).", man: "Reposição de testosterona na puberdade e tamoxifeno (ginecomastia)." }
+      { id: "s10", name: "Síndrome de Klinefelter", cat: "cromo", badge: "47,XXY • Aneuploidia", gene: "47,XXY (não disjunção meiótica)", mech: "Lionização não inativa PAR1/PAR2 → sobre-expressão do gene SHOX (alta estatura) + fibrose testicular.", clin: "Estatura alta, hipogonadismo, testículos pequenos e endurecidos, ginecomastia, dificuldade verbal/executiva leve.", dx: "Cariótipo (47,XXY).", man: "Reposição de testosterona na puberdade e tamoxifeno (ginecomastia)." },
+      { id: "s11", name: "Doença / Síndrome de Huntington", cat: "auto", badge: "AD • Penetrância 100% • Reforço", gene: "Gene HTT (cromossomo 4p16.3) — expansão de repetições CAG", mech: "Acúmulo tóxico de huntingtina mutada (poliglutamina) com atrofia do corpo estriado e córtex; fenômeno de antecipação entre gerações.", clin: "Início tardio (30–50 anos): coreia (movimentos involuntários rápidos/dançantes), demência progressiva e sintomas psiquiátricos (irritabilidade, depressão).", dx: "Teste molecular (PCR para contagem de repetições CAG no gene HTT) + clínica/neuroimagem.", man: "Sem cura; tratamento sintomático multidisciplinar e aconselhamento genético." }
     ];
 
     /* ========================================================================
@@ -2501,10 +2610,10 @@
     });
 
     /* ========================================================================
-       4. PROGRESSO DE REVISÃO (11 BLOCOS + 10 SÍNDROMES = 21 ITENS)
+       4. PROGRESSO DE REVISÃO (11 BLOCOS + 11 SÍNDROMES = 22 ITENS)
        ======================================================================== */
     function updateProgressUI() {
-      const total = 21;
+      const total = 22;
       const count = Object.values(reviewed).filter(Boolean).length;
       const pct = Math.round((count / total) * 100);
       document.querySelectorAll('.prog-pct').forEach(el => el.textContent = pct + '%');
@@ -2698,7 +2807,7 @@
       "<strong>100% de produção Alfa:</strong> Indivíduo Normal (0 deleções).",
       "<strong>75% de produção Alfa (1 deleção):</strong> Portador silencioso (assintomático).",
       "<strong>50% de produção Alfa (2 deleções):</strong> Traço Alfa-Talassêmico (anemia leve, ferritina normal).",
-      "<strong>25% de produção Alfa (3 deleções):</strong> Doença da <strong>Hemoglobina H (β₄)</strong> — esplenomegalia e icterícia.",
+      "<strong>25% de produção Alfa (3 deleções):</strong> Doença da <strong>Hemoglobina H (β₄)</strong> — efeito \"tacaño\" (retém O₂), precipitação em <strong>Corpúsculos de Heinz</strong> (azul de cresil brilhante), hemólise esplênica, esplenomegalia e icterícia.",
       "<strong>0% de produção Alfa (4 deleções):</strong> <strong>Hidropsia Fetal / Hemoglobina de Bart (γ₄)</strong> — incompatível com a vida."
     ];
     document.getElementById('alfa-slots').addEventListener('click', (e) => {
@@ -3920,7 +4029,17 @@
         stem:"Analise o heredograma de 3 gerações acima (note a linha dupla na geração II). Qual padrão de herança é o mais provável?",
         options:["Autossômica Recessiva","Autossômica Dominante","Recessiva Ligada ao X","Holândrica (Restrita ao Y)"], answer:0,
         feedback:"Autossômica Recessiva: a condição pula gerações, há união consanguínea (=) entre pais sãos portadores e nascem filha e filho afetados.",
-        trap:"A presença de filha afetada (III-1) com pai são (II-2) descarta herança Recessiva Ligada ao X e Holândrica." }
+        trap:"A presença de filha afetada (III-1) com pai são (II-2) descarta herança Recessiva Ligada ao X e Holândrica." },
+      { id:51, num:51, fmt:"mc", axis:"mol", blockTarget:"bloco-2", bloom:"Conceito",
+        stem:"Na Doença da Hemoglobina H (deleção de 3 genes alfa), o que representam os Corpúsculos de Heinz visualizados com azul de cresil brilhante?",
+        options:["Cromossomos X inativados no núcleo","Precipitados de HbH instável na hemácia","Depósitos de ferritina na beta-talassemia","Polímeros rígidos de HbS em foice"], answer:1,
+        feedback:"Corpúsculos de Heinz são precipitados de hemoglobina instável desnaturada (HbH — β₄) aderidos à membrana interna da hemácia, levando à hemólise esplênica.",
+        trap:"Não confundir Corpúsculo de Heinz (hemoglobina precipitada na hemácia) com Corpúsculo de Barr (cromossomo X inativado no núcleo)." },
+      { id:52, num:52, fmt:"caso", axis:"cli", blockTarget:"tab-atlas", bloom:"Raciocínio Clínico",
+        stem:"Paciente de 42 anos apresenta movimentos involuntários rápidos e irregulares (coreia), declínio cognitivo e irritabilidade progressiva; pai e avô tiveram quadro semelhante cada vez mais cedo. Qual é o diagnóstico e sua base genética?",
+        options:["Alzheimer Precoce — gene APP (Cr. 21)","Síndrome de Angelman — gene UBE3A (Cr. 15)","Doença de Huntington — gene HTT (Cr. 4, CAG)","Distrofia de Duchenne — gene DMD (Ligada ao X)"], answer:2,
+        feedback:"Doença de Huntington: autossômica dominante, penetrância completa (100%), expansão de repetições CAG no gene HTT (4p16.3), com fenômeno de antecipação e tríade coreia + demência + sintomas psiquiátricos.",
+        trap:"Alzheimer Precoce também é AD (30–60 anos), mas envolve o gene APP no Cr. 21 sem coreia nem expansão CAG." }
     ];
 
     const SIM_STORE_KEY = 'fg_simulado_v2';
@@ -4066,7 +4185,7 @@
         stage.className = 'sim-card';
         stage.innerHTML = `<div style="text-align:center; padding:1.5rem;">
           <p><strong>Nenhuma questão encontrada neste filtro.</strong></p>
-          <button class="sim-btn active" onclick="resetSimFilters()">Ver todas as 50 questões</button>
+          <button class="sim-btn active" onclick="resetSimFilters()">Ver todas as 52 questões</button>
         </div>`;
       } else if (simListView) {
         stage.innerHTML = simList.map((id, i) => buildQuestionCardHTML(getSimQ(id), i + 1, simList.length, aMap, fMap, true)).join('');
