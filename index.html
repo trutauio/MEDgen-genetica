@@ -1,0 +1,3381 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FocoGen MED — Genética Médica (Prova Final)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       VARIÁVEIS DE TEMA (DARK MODE PREDOMINANTE + LIGHT MODE)
+       ========================================================================== */
+    :root {
+      --font-scale: 100%;
+      --bg-body: #0b1120;
+      --bg-surface: #111827;
+      --bg-card: #162032;
+      --bg-elevated: #1e293b;
+      --bg-input: #0f172a;
+      --border-subtle: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(148, 163, 184, 0.3);
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+
+      --accent-cyan: #06b6d4;
+      --accent-cyan-soft: rgba(6, 182, 212, 0.14);
+      --accent-emerald: #10b981;
+      --accent-emerald-soft: rgba(16, 185, 129, 0.14);
+      --accent-amber: #f59e0b;
+      --accent-amber-soft: rgba(245, 158, 11, 0.14);
+      --accent-rose: #f43f5e;
+      --accent-rose-soft: rgba(244, 63, 94, 0.14);
+      --accent-violet: #8b5cf6;
+      --accent-violet-soft: rgba(139, 92, 246, 0.14);
+
+      --svg-bg: #0f172a;
+      --svg-text: #f1f5f9;
+      --svg-muted: #94a3b8;
+      --svg-pill-bg: #162032;
+      --svg-dna-top: #38bdf8;
+      --svg-dna-bot: #a78bfa;
+
+      --mark-bg: rgba(245, 158, 11, 0.24);
+      --mark-border: rgba(245, 158, 11, 0.55);
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --header-h: 64px;
+      --tabs-h: 52px;
+      --sidebar-w: 280px;
+    }
+
+    [data-theme="light"] {
+      --bg-body: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-card: #ffffff;
+      --bg-elevated: #f1f5f9;
+      --bg-input: #f8fafc;
+      --border-subtle: rgba(15, 23, 42, 0.1);
+      --border-strong: rgba(15, 23, 42, 0.2);
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+
+      --accent-cyan: #0891b2;
+      --accent-cyan-soft: rgba(8, 145, 178, 0.11);
+      --accent-emerald: #059669;
+      --accent-emerald-soft: rgba(5, 150, 105, 0.11);
+      --accent-amber: #d97706;
+      --accent-amber-soft: rgba(217, 119, 6, 0.12);
+      --accent-rose: #e11d48;
+      --accent-rose-soft: rgba(225, 29, 72, 0.1);
+      --accent-violet: #7c3aed;
+      --accent-violet-soft: rgba(124, 58, 237, 0.1);
+
+      --svg-bg: #f8fafc;
+      --svg-text: #0f172a;
+      --svg-muted: #475569;
+      --svg-pill-bg: #ffffff;
+      --svg-dna-top: #0284c7;
+      --svg-dna-bot: #7c3aed;
+
+      --mark-bg: rgba(250, 204, 21, 0.45);
+      --mark-border: rgba(202, 138, 4, 0.55);
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    /* ==========================================================================
+       RESET E BASE
+       ========================================================================== */
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      font-size: var(--font-scale);
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg-body);
+      color: var(--text-primary);
+      line-height: 1.65;
+      transition: background 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
+    }
+
+    /* Barra de Progresso de Leitura no topo */
+    #reading-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-cyan), var(--accent-emerald));
+      z-index: 1200;
+      transition: width 0.1s linear;
+    }
+
+    /* Marca-Texto */
+    .hl {
+      border-radius: 4px;
+      padding: 0 3px;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    body.highlights-on .hl {
+      background: var(--mark-bg);
+      border-bottom: 1.5px solid var(--mark-border);
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       CABEÇALHO FIXO E ABAS DE NAVEGAÇÃO
+       ========================================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-subtle);
+      backdrop-filter: blur(12px);
+    }
+
+    .topbar-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0.65rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-emerald));
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 1rem;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(6, 182, 212, 0.3);
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-ctrl {
+      min-height: 40px;
+      min-width: 40px;
+      padding: 0.35rem 0.65rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      transition: all 0.18s ease;
+    }
+
+    .btn-ctrl:hover {
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan);
+    }
+
+    .btn-ctrl.active {
+      background: var(--accent-cyan-soft);
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan);
+    }
+
+    .zoom-group {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: var(--bg-elevated);
+    }
+
+    .zoom-group button {
+      min-height: 40px;
+      min-width: 36px;
+      border: none;
+      background: transparent;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0 0.5rem;
+      transition: background 0.15s;
+    }
+
+    .zoom-group button:hover {
+      background: var(--accent-cyan-soft);
+      color: var(--accent-cyan);
+    }
+
+    .zoom-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      padding: 0 0.4rem;
+      font-weight: 600;
+      border-left: 1px solid var(--border-subtle);
+      border-right: 1px solid var(--border-subtle);
+    }
+
+    #btn-mobile-drawer {
+      display: none;
+    }
+
+    /* Abas principais */
+    .nav-tabs-wrap {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-tabs {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 1rem;
+      display: flex;
+      gap: 0.35rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-tabs::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      min-height: 46px;
+      padding: 0.6rem 1rem;
+      border: none;
+      border-bottom: 2.5px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover { color: var(--text-primary); }
+    .tab-btn.active {
+      color: var(--accent-cyan);
+      border-bottom-color: var(--accent-cyan);
+    }
+
+    .badge-soon {
+      font-size: 0.65rem;
+      padding: 0.12rem 0.45rem;
+      border-radius: 999px;
+      background: var(--accent-violet-soft);
+      color: var(--accent-violet);
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    /* ==========================================================================
+       LAYOUT PRINCIPAL (SIDEBAR + CONTEÚDO)
+       ========================================================================== */
+    .app-shell {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 1.25rem 1rem 4rem;
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .trilha-layout {
+      display: grid;
+      grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    /* Sidebar Desktop */
+    .sidebar {
+      position: sticky;
+      top: 124px;
+      max-height: calc(100vh - 140px);
+      overflow-y: auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .sidebar-title {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin: 0 0 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .progress-box {
+      background: var(--bg-elevated);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem;
+      margin-bottom: 0.9rem;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+
+    .progress-track {
+      height: 8px;
+      border-radius: 999px;
+      background: var(--bg-input);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-cyan), var(--accent-emerald));
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .search-box {
+      width: 100%;
+      min-height: 40px;
+      padding: 0.5rem 0.75rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-input);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.85rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .search-box:focus {
+      outline: none;
+      border-color: var(--accent-cyan);
+    }
+
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .toc-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+      padding: 0.5rem 0.65rem;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      font-weight: 500;
+      transition: all 0.15s ease;
+      border-left: 2.5px solid transparent;
+    }
+
+    .toc-link:hover {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+    }
+
+    .toc-link.active {
+      background: var(--accent-cyan-soft);
+      color: var(--accent-cyan);
+      border-left-color: var(--accent-cyan);
+      font-weight: 700;
+    }
+
+    .toc-check {
+      font-size: 0.78rem;
+      color: var(--accent-emerald);
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+    .toc-link.done .toc-check { opacity: 1; }
+
+    /* ==========================================================================
+       CARTÕES DE BLOCO, CALLOUTS E TIPOGRAFIA
+       ========================================================================== */
+    .block-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow-sm);
+      scroll-margin-top: 130px;
+    }
+
+    .block-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      padding-bottom: 1rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .block-num {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-cyan);
+      margin-bottom: 0.35rem;
+    }
+
+    .block-title {
+      margin: 0;
+      font-size: 1.45rem;
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.5rem;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+    }
+    .pill-cyan { background: var(--accent-cyan-soft); color: var(--accent-cyan); }
+    .pill-emerald { background: var(--accent-emerald-soft); color: var(--accent-emerald); }
+    .pill-amber { background: var(--accent-amber-soft); color: var(--accent-amber); }
+    .pill-rose { background: var(--accent-rose-soft); color: var(--accent-rose); }
+    .pill-violet { background: var(--accent-violet-soft); color: var(--accent-violet); }
+
+    .btn-review {
+      min-height: 40px;
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.2s ease;
+    }
+    .btn-review:hover {
+      border-color: var(--accent-emerald);
+      color: var(--accent-emerald);
+    }
+    .btn-review.done {
+      background: var(--accent-emerald-soft);
+      border-color: var(--accent-emerald);
+      color: var(--accent-emerald);
+    }
+
+    h3.sub-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin: 1.4rem 0 0.65rem;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    p { margin: 0 0 0.85rem; color: var(--text-secondary); }
+    ul, ol { margin: 0 0 1rem; padding-left: 1.35rem; color: var(--text-secondary); }
+    li { margin-bottom: 0.45rem; }
+    strong { color: var(--text-primary); }
+
+    .es-term {
+      font-style: italic;
+      color: var(--accent-cyan);
+      font-weight: 600;
+    }
+
+    /* Callouts */
+    .callout {
+      border-radius: var(--radius-md);
+      padding: 1rem 1.15rem;
+      margin: 1rem 0;
+      border-left: 4px solid;
+    }
+    .callout-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.35rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .callout p:last-child, .callout ul:last-child { margin-bottom: 0; }
+
+    .callout-prova {
+      background: var(--accent-rose-soft);
+      border-color: var(--accent-rose);
+    }
+    .callout-prova .callout-title { color: var(--accent-rose); }
+
+    .callout-anote {
+      background: var(--accent-amber-soft);
+      border-color: var(--accent-amber);
+    }
+    .callout-anote .callout-title { color: var(--accent-amber); }
+
+    .callout-novo {
+      background: var(--accent-emerald-soft);
+      border-color: var(--accent-emerald);
+    }
+    .callout-novo .callout-title { color: var(--accent-emerald); }
+
+    /* Banner Colapsável de Exclusões */
+    details.exclusions-banner {
+      background: var(--bg-card);
+      border: 1.5px solid var(--accent-rose);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+    details.exclusions-banner summary {
+      cursor: pointer;
+      font-weight: 800;
+      color: var(--accent-rose);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      list-style: none;
+      font-size: 0.98rem;
+    }
+    details.exclusions-banner summary::-webkit-details-marker { display: none; }
+    .exclusions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.65rem;
+      margin-top: 1rem;
+    }
+    .excl-item {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 0.65rem 0.8rem;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    /* Grids de 2 ou 3 colunas */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.9rem;
+      margin: 1rem 0;
+    }
+    .mini-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+    }
+    .mini-card h4 {
+      margin: 0 0 0.45rem;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+    }
+
+    /* ==========================================================================
+       DIAGRAMAS SVG INTERATIVOS E SIMULADORES
+       ========================================================================== */
+    .interactive-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 1.15rem;
+      margin: 1.25rem 0;
+    }
+
+    .interactive-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.9rem;
+    }
+
+    .interactive-head h4 {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--accent-cyan);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .svg-stage {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem;
+      overflow-x: auto;
+      margin-bottom: 0.85rem;
+    }
+
+    .svg-stage svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      max-height: 280px;
+    }
+
+    /* Estilos dedicados do Diagrama 1 (Forquilha de Replicação) */
+    .rep-stage {
+      background: var(--svg-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem;
+      margin-bottom: 0.9rem;
+      overflow-x: auto;
+    }
+    .rep-stage svg {
+      width: 100%;
+      min-width: 620px;
+      height: auto;
+      display: block;
+    }
+    .rep-step-group {
+      cursor: pointer;
+      transition: opacity 0.25s ease, filter 0.25s ease;
+    }
+    .rep-step-group.dimmed {
+      opacity: 0.26;
+    }
+    .rep-step-group.active {
+      opacity: 1;
+      filter: drop-shadow(0 0 8px rgba(6, 182, 212, 0.55));
+    }
+    .rep-playback {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.85rem;
+      padding: 0.55rem 0.75rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+    }
+    .rep-tip-box {
+      margin-top: 0.65rem;
+      padding: 0.65rem 0.85rem;
+      border-radius: var(--radius-sm);
+      background: var(--accent-amber-soft);
+      border-left: 3px solid var(--accent-amber);
+      font-size: 0.84rem;
+      color: var(--text-primary);
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .sim-btn {
+      min-height: 40px;
+      padding: 0.45rem 0.85rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .sim-btn:hover { border-color: var(--accent-cyan); color: var(--accent-cyan); }
+    .sim-btn.active {
+      background: var(--accent-cyan);
+      border-color: var(--accent-cyan);
+      color: #0b1120;
+      font-weight: 700;
+    }
+
+    .sim-output {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem 1rem;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    /* Punnett Table */
+    .punnett-table {
+      width: 100%;
+      max-width: 340px;
+      border-collapse: collapse;
+      margin: 0.75rem 0;
+      text-align: center;
+    }
+    .punnett-table th, .punnett-table td {
+      border: 1px solid var(--border-strong);
+      padding: 0.55rem;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .punnett-table th { background: var(--bg-input); color: var(--accent-cyan); }
+    .punnett-table td { background: var(--bg-card); }
+
+    /* Talassemia Gene Blocks */
+    .gene-slots {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin: 0.75rem 0;
+    }
+    .gene-slot {
+      min-width: 72px;
+      min-height: 54px;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--accent-emerald);
+      background: var(--accent-emerald-soft);
+      color: var(--accent-emerald);
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+    .gene-slot.deleted {
+      border-color: var(--accent-rose);
+      background: var(--accent-rose-soft);
+      color: var(--accent-rose);
+      text-decoration: line-through;
+      opacity: 0.85;
+    }
+
+    /* Slider Mitocondrial */
+    .range-slider {
+      width: 100%;
+      accent-color: var(--accent-cyan);
+      cursor: pointer;
+      margin: 0.5rem 0;
+    }
+
+    /* Epigenética Switches */
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.65rem 0.85rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      margin-bottom: 0.5rem;
+    }
+    .toggle-btn {
+      min-width: 96px;
+      min-height: 36px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-input);
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .toggle-btn.on-green { background: var(--accent-emerald-soft); border-color: var(--accent-emerald); color: var(--accent-emerald); }
+    .toggle-btn.on-red { background: var(--accent-rose-soft); border-color: var(--accent-rose); color: var(--accent-rose); }
+
+    /* SPIKES Flip Cards */
+    .spikes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 0.75rem;
+      margin-top: 0.75rem;
+    }
+    .spike-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.2s;
+    }
+    .spike-card:hover { transform: translateY(-2px); border-color: var(--accent-cyan); }
+    .spike-letter {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--accent-cyan);
+      line-height: 1;
+      margin-bottom: 0.35rem;
+    }
+    .spike-body.hidden-text {
+      filter: blur(6px);
+      user-select: none;
+      opacity: 0.45;
+    }
+
+    /* ==========================================================================
+       ESTILOS EXTRAS — DIAGRAMA INTERATIVO 8 (HEREDOGRAMAS SVG)
+       ========================================================================== */
+    .her-stage {
+      background: var(--svg-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 0.65rem;
+      margin-bottom: 0.75rem;
+      overflow-x: auto;
+    }
+    .her-stage svg {
+      width: 100%;
+      min-width: 600px;
+      height: auto;
+      display: block;
+    }
+    .her-node {
+      cursor: pointer;
+      transition: filter 0.2s ease, opacity 0.2s ease;
+    }
+    .her-node:hover {
+      filter: drop-shadow(0 0 7px rgba(6, 182, 212, 0.7));
+    }
+    .her-node.selected .her-ring {
+      opacity: 1;
+    }
+    .her-ring {
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+    .her-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem 1rem;
+      padding: 0.6rem 0.85rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      margin-bottom: 0.75rem;
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      align-items: center;
+    }
+    .her-leg-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-weight: 600;
+    }
+    .her-inspect {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--accent-cyan);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 0.95rem;
+      margin-bottom: 0.75rem;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+    .her-quiz-box {
+      display: none;
+      background: var(--bg-card);
+      border: 1.5px solid var(--accent-violet);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem 1rem;
+      margin-bottom: 0.85rem;
+    }
+    .her-quiz-box.open {
+      display: block;
+    }
+    .sim-btn.quiz-ok {
+      background: var(--accent-emerald-soft);
+      border-color: var(--accent-emerald);
+      color: var(--accent-emerald);
+      font-weight: 700;
+    }
+    .sim-btn.quiz-err {
+      background: var(--accent-rose-soft);
+      border-color: var(--accent-rose);
+      color: var(--accent-rose);
+      font-weight: 700;
+    }
+
+    /* Estilos extras para Diagramas 5 (Mutações) e 7 (Diferenciação Sexual) */
+    .mut-stage, .sry-stage {
+      background: var(--svg-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 0.7rem;
+      margin-bottom: 0.85rem;
+      overflow-x: auto;
+    }
+    .mut-stage svg {
+      width: 100%;
+      min-width: 640px;
+      height: auto;
+      display: block;
+    }
+    .sry-stage svg {
+      width: 100%;
+      min-width: 680px;
+      height: auto;
+      display: block;
+    }
+    .sry-col {
+      cursor: pointer;
+      transition: filter 0.2s ease, opacity 0.2s ease;
+    }
+    .sry-col:hover {
+      filter: drop-shadow(0 0 6px rgba(6, 182, 212, 0.5));
+    }
+    .sry-col.active .sry-col-frame {
+      stroke: var(--accent-cyan);
+      stroke-width: 2.2;
+      stroke-dasharray: none;
+    }
+
+    /* ==========================================================================
+       TABELAS RESPONSIVAS
+       ========================================================================== */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      margin: 1rem 0;
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 560px;
+      font-size: 0.86rem;
+    }
+    table.data-table th {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      text-align: left;
+      padding: 0.75rem 0.9rem;
+      font-weight: 700;
+      border-bottom: 1px solid var(--border-strong);
+    }
+    table.data-table td {
+      padding: 0.7rem 0.9rem;
+      border-bottom: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      vertical-align: top;
+    }
+    table.data-table tr:last-child td { border-bottom: none; }
+
+    /* ==========================================================================
+       ATLAS DAS 10 SÍNDROMES
+       ========================================================================== */
+    .atlas-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.25rem;
+    }
+    .syndrome-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.15rem;
+    }
+    .syndrome-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .syndrome-card h3 { margin: 0; font-size: 1.12rem; color: var(--text-primary); }
+    .syn-row { font-size: 0.86rem; color: var(--text-secondary); }
+    .syn-row strong { color: var(--text-primary); }
+
+    /* ==========================================================================
+       PLACEHOLDER SIMULADO
+       ========================================================================== */
+    .soon-box {
+      max-width: 780px;
+      margin: 2rem auto;
+      text-align: center;
+      background: var(--bg-card);
+      border: 1.5px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem 1.5rem;
+    }
+
+    /* ==========================================================================
+       MOBILE DRAWER E RESPONSIVIDADE
+       ========================================================================== */
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: 1300;
+    }
+    .drawer-backdrop.open { display: block; }
+
+    .mobile-drawer {
+      position: fixed;
+      top: 0;
+      left: -320px;
+      width: 290px;
+      max-width: 85vw;
+      height: 100vh;
+      background: var(--bg-surface);
+      z-index: 1400;
+      padding: 1rem;
+      overflow-y: auto;
+      transition: left 0.25s ease;
+      border-right: 1px solid var(--border-subtle);
+    }
+    .mobile-drawer.open { left: 0; }
+
+    @media (max-width: 960px) {
+      .trilha-layout { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+      #btn-mobile-drawer { display: inline-flex; }
+      .block-card { padding: 1.15rem; }
+      .block-title { font-size: 1.25rem; }
+    }
+
+    @media (max-width: 540px) {
+      .topbar-inner { padding: 0.55rem 0.75rem; }
+      .brand-text span { display: none; }
+      .syndrome-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body class="highlights-on">
+
+  <!-- Barra de progresso de leitura -->
+  <div id="reading-progress"></div>
+
+  <!-- Cabeçalho Fixo -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <button id="btn-mobile-drawer" class="btn-ctrl" aria-label="Abrir Índice">☰ Índice</button>
+        <div class="brand-logo">FG</div>
+        <div class="brand-text">
+          <h1>FocoGen MED</h1>
+          <span>Genética Médica • Prova Final (Dr. Guilherme)</span>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="zoom-group" role="group" aria-label="Tamanho da fonte">
+          <button id="zoom-out" title="Diminuir fonte">A-</button>
+          <span id="zoom-val" class="zoom-label">100%</span>
+          <button id="zoom-reset" title="Fonte padrão">A</button>
+          <button id="zoom-in" title="Aumentar fonte">A+</button>
+        </div>
+
+        <button id="btn-highlight" class="btn-ctrl active" title="Alternar Marca-Texto de palavras-chave">
+          🖍️ Marca-Texto
+        </button>
+
+        <button id="btn-theme" class="btn-ctrl" title="Alternar Modo Escuro / Claro">
+          ☀️ Claro
+        </button>
+      </div>
+    </div>
+
+    <!-- Abas de Navegação -->
+    <nav class="nav-tabs-wrap" aria-label="Seções principais">
+      <div class="nav-tabs">
+        <button class="tab-btn active" data-tab="tab-trilha">🧬 Trilha Completa (Scroll)</button>
+        <button class="tab-btn" data-tab="tab-atlas">🩺 Atlas das 10 Síndromes</button>
+        <button class="tab-btn" data-tab="tab-lab">🧪 Laboratório Interativo</button>
+        <button class="tab-btn" data-tab="tab-tabelas">📊 Tabelas & Exclusões</button>
+        <button class="tab-btn" data-tab="tab-simulado">📝 Simulado <span class="badge-soon">Em breve</span></button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Drawer (Índice) -->
+  <div id="drawer-backdrop" class="drawer-backdrop"></div>
+  <aside id="mobile-drawer" class="mobile-drawer" aria-label="Índice móvel">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.8rem;">
+      <strong style="font-size:0.95rem;">Índice Cronológico</strong>
+      <button id="close-drawer" class="btn-ctrl" style="min-height:34px;">✕</button>
+    </div>
+    <div class="progress-box">
+      <div class="progress-head"><span>Progresso Geral</span><span class="prog-pct">0%</span></div>
+      <div class="progress-track"><div class="progress-fill"></div></div>
+    </div>
+    <ul id="mobile-toc-list" class="toc-list"></ul>
+  </aside>
+
+  <!-- Conteúdo Principal -->
+  <main class="app-shell">
+
+    <!-- ======================================================================
+         ABA 1: TRILHA COMPLETA (SCROLL CRONOLÓGICO - 11 BLOCOS)
+         ====================================================================== -->
+    <section id="tab-trilha" class="tab-panel active">
+      <div class="trilha-layout">
+        <!-- Sidebar Fixa Desktop -->
+        <aside class="sidebar">
+          <div class="progress-box">
+            <div class="progress-head">
+              <span>Progresso de Estudo</span>
+              <span class="prog-pct">0%</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill"></div></div>
+            <div style="font-size:0.72rem; color:var(--text-muted); margin-top:0.35rem;" class="prog-count">0 de 21 itens revisados</div>
+          </div>
+
+          <input type="search" id="trilha-search" class="search-box" placeholder="🔍 Filtrar bloco ou termo..." />
+          <div class="sidebar-title"><span>11 Blocos da Final</span></div>
+          <ul id="desktop-toc-list" class="toc-list"></ul>
+        </aside>
+
+        <!-- Coluna de Leitura Cronológica -->
+        <div class="trilha-content">
+
+          <!-- Banner Colapsável: 9 Exclusões -->
+          <details class="exclusions-banner">
+            <summary>
+              <span>🚫 O Que NÃO Estudar — As 9 Exclusões Oficiais do Dr. Guilherme</span>
+              <span style="font-size:0.8rem; opacity:0.8;">(Clique para abrir/fechar)</span>
+            </summary>
+            <div class="exclusions-grid">
+              <div class="excl-item"><strong>1. Contas da 3ª Lei de Mendel:</strong> Sem cruzamento diíbrido de 16 combinações na prova.</div>
+              <div class="excl-item"><strong>2. Listas longas de traços:</strong> Não decorar listas extensas de traços dominantes/recessivos comuns.</div>
+              <div class="excl-item"><strong>3. Paternidade aberta ("Ratinho"):</strong> Não cai para montar do zero (⚠️ mas <strong>pode cair em V ou F</strong>!).</div>
+              <div class="excl-item"><strong>4. Doença de Gaucher (EIM):</strong> "Enfermidade de Gaucher esqueçam".</div>
+              <div class="excl-item"><strong>5. Nomes químicos dos GAGs:</strong> Não precisa decorar dermatam/heparam sulfato — basta a sigla <strong>GAGs</strong>.</div>
+              <div class="excl-item"><strong>6. Outras modificações de histonas:</strong> Focar apenas na <strong>acetilação das histonas</strong>.</div>
+              <div class="excl-item"><strong>7. Fome Holandesa:</strong> Citada apenas como ilustração histórica de epigenética.</div>
+              <div class="excl-item"><strong>8. Proteínas espermáticas:</strong> Não serão cobradas na Determinação Sexual.</div>
+              <div class="excl-item"><strong>9. Limitações técnicas dos exames:</strong> Basta dominar a divisão <strong>Citogenética vs. Molecular</strong> e citar os exames.</div>
+            </div>
+          </details>
+
+          <!-- ==================== BLOCO 1 ==================== -->
+          <article id="bloco-1" class="block-card" data-title="1. Bases, DNA, Splicing & Mendel">
+            <div class="block-header">
+              <div>
+                <div class="block-num">Bloco 01 • Unidades 1 a 4</div>
+                <h2 class="block-title">Conceitos Básicos, DNA, Replicação, Splicing e Leis de Mendel</h2>
+                <div class="tag-row">
+                  <span class="pill pill-cyan">Biologia Molecular</span>
+                  <span class="pill pill-amber">ABO & Rh</span>
+                  <span class="pill pill-rose">#DicaPraProva</span>
+                </div>
+              </div>
+              <button class="btn-review" data-id="b1">✓ Marcar como revisado</button>
+            </div>
+
+            <div class="grid-2">
+              <div class="mini-card">
+                <h4>🧬 Arquitetura do Genoma</h4>
+                <ul>
+                  <li><strong>Gene:</strong> unidade funcional da herança (sequência de bases traduzida em aminoácidos).</li>
+                  <li><strong>46 cromossomos humanos:</strong> 44 autossômicos + 2 sexuais (<code>XX</code> mulher / <code>XY</code> homem; X e Y só têm homologia nas regiões <span class="hl">PAR1 e PAR2</span>).</li>
+                  <li><strong>Anatomia:</strong> braço curto (<span class="hl">p</span>), braço longo (<span class="hl">q</span>), centrômero e telômeros.</li>
+                  <li><strong>Lócus</strong> (plural <span class="es-term">loci</span>): endereço físico exato do gene no cromossomo homólogo.</li>
+                  <li><strong>Alelos:</strong> variantes do gene (maiúscula = dominante; minúscula = recessivo).</li>
+                  <li><strong>Fenótipo:</strong> <span class="hl">Genótipo + Meio Ambiente</span>.</li>
+                </ul>
+              </div>
+              <div class="mini-card">
+                <h4>🧪 Estrutura do DNA & RNA</h4>
+                <ul>
+                  <li><strong>Nucleotídeo:</strong> Pentose + Grupo Fosfato + Base Nitrogenada.</li>
+                  <li><strong>Pareamento (Mnemônico da aula):</strong> <em>"Agnaldo Timóteo, Gal Costa"</em> → <span class="hl">A–T</span> e <span class="hl">G–C</span> unidos por pontes de hidrogênio.</li>
+                  <li><strong>No RNA:</strong> a Timina (T) é substituída pela <span class="hl">Uracila (U)</span>.</li>
+                  <li><strong>Fitas antiparalelas:</strong> uma corre no sentido <code>3' → 5'</code> e a complementar espelhada em <code>5' → 3'</code>.</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- DIAGRAMA SVG INTERATIVO 1: FORQUILHA DE REPLICAÇÃO -->
+            <div class="interactive-box">
+              <div class="interactive-head">
+                <h4>🔬 Diagrama Interativo 1 — Forquilha de Replicação do DNA</h4>
+                <span class="pill pill-cyan">Clique nos números ①–⑦ ou anime passo a passo</span>
+              </div>
+
+              <div class="rep-stage">
+                <svg id="rep-fork-svg" viewBox="0 0 920 430" width="100%" height="auto" role="img" aria-label="Diagrama interativo da Forquilha de Replicação do DNA">
+                  <defs>
+                    <marker id="arr-lead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-emerald)"/>
+                    </marker>
+                    <marker id="arr-lag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-cyan)"/>
+                    </marker>
+                    <marker id="arr-dir" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-muted)"/>
+                    </marker>
+                  </defs>
+
+                  <!-- ZONA SUPERIOR: Títulos e direção da abertura -->
+                  <rect x="42" y="22" width="235" height="28" rx="14" fill="var(--accent-emerald-soft)" stroke="var(--accent-emerald)" stroke-width="1.2"/>
+                  <text x="159" y="40" text-anchor="middle" fill="var(--accent-emerald)" font-size="12" font-weight="800">FITA LEADING (Contínua)</text>
+
+                  <line x1="520" y1="36" x2="735" y2="36" stroke="var(--svg-muted)" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arr-dir)"/>
+                  <text x="628" y="26" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5" font-weight="700">Abertura da forquilha →</text>
+
+                  <!-- ESTRUTURA BASE: FITAS MOLDE (sempre visíveis) -->
+                  <path d="M 55 115 L 575 115 L 625 195" fill="none" stroke="var(--svg-dna-top)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <text x="35" y="120" text-anchor="middle" fill="var(--svg-dna-top)" font-size="14" font-weight="900">3'</text>
+
+                  <path d="M 55 315 L 575 315 L 625 235" fill="none" stroke="var(--svg-dna-bot)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <text x="35" y="320" text-anchor="middle" fill="var(--svg-dna-bot)" font-size="14" font-weight="900">5'</text>
+
+                  <!-- Dupla Hélice fechada à direita -->
+                  <path d="M 625 195 Q 658 172, 690 215 T 755 215 T 820 215 T 880 198" fill="none" stroke="var(--svg-dna-top)" stroke-width="4.5" stroke-linecap="round"/>
+                  <path d="M 625 235 Q 658 258, 690 215 T 755 215 T 820 215 T 880 232" fill="none" stroke="var(--svg-dna-bot)" stroke-width="4.5" stroke-linecap="round"/>
+                  <line x1="658" y1="186" x2="658" y2="244" stroke="var(--svg-muted)" stroke-width="1.8" stroke-dasharray="3 3"/>
+                  <line x1="722" y1="194" x2="722" y2="236" stroke="var(--svg-muted)" stroke-width="1.8" stroke-dasharray="3 3"/>
+                  <line x1="788" y1="194" x2="788" y2="236" stroke="var(--svg-muted)" stroke-width="1.8" stroke-dasharray="3 3"/>
+                  <line x1="852" y1="194" x2="852" y2="236" stroke="var(--svg-muted)" stroke-width="1.8" stroke-dasharray="3 3"/>
+                  <text x="896" y="202" text-anchor="middle" fill="var(--svg-dna-top)" font-size="13" font-weight="900">5'</text>
+                  <text x="896" y="236" text-anchor="middle" fill="var(--svg-dna-bot)" font-size="13" font-weight="900">3'</text>
+
+                  <!-- PASSO 1: HELICASE -->
+                  <g class="rep-step-group" data-step="1">
+                    <polygon points="622,215 574,186 574,244" fill="var(--accent-rose-soft)" stroke="var(--accent-rose)" stroke-width="2.5" stroke-linejoin="round"/>
+                    <rect x="540" y="252" width="84" height="22" rx="11" fill="var(--svg-pill-bg)" stroke="var(--accent-rose)" stroke-width="1.5"/>
+                    <text x="582" y="267" text-anchor="middle" fill="var(--accent-rose)" font-size="11" font-weight="800">Helicase</text>
+                    <circle cx="595" cy="172" r="13" fill="var(--accent-rose)" stroke="var(--svg-bg)" stroke-width="2"/>
+                    <text x="595" y="176" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="900">1</text>
+                  </g>
+
+                  <!-- PASSO 2: TOPOISOMERASE / GIRASE -->
+                  <g class="rep-step-group" data-step="2">
+                    <rect x="744" y="185" width="42" height="60" rx="20" fill="var(--accent-amber-soft)" stroke="var(--accent-amber)" stroke-width="2.8"/>
+                    <rect x="702" y="254" width="126" height="22" rx="11" fill="var(--svg-pill-bg)" stroke="var(--accent-amber)" stroke-width="1.5"/>
+                    <text x="765" y="269" text-anchor="middle" fill="var(--accent-amber)" font-size="11" font-weight="800">Topoisomerase</text>
+                    <circle cx="765" cy="168" r="13" fill="var(--accent-amber)" stroke="var(--svg-bg)" stroke-width="2"/>
+                    <text x="765" y="172" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="900">2</text>
+                  </g>
+
+                  <!-- PASSO 3: PROTEÍNAS RPA -->
+                  <g class="rep-step-group" data-step="3">
+                    <circle cx="534" cy="100" r="7.5" fill="var(--accent-amber)" stroke="var(--svg-bg)" stroke-width="1.5"/>
+                    <circle cx="554" cy="100" r="7.5" fill="var(--accent-amber)" stroke="var(--svg-bg)" stroke-width="1.5"/>
+                    <circle cx="534" cy="330" r="7.5" fill="var(--accent-amber)" stroke="var(--svg-bg)" stroke-width="1.5"/>
+                    <rect x="506" y="64" width="76" height="22" rx="11" fill="var(--svg-pill-bg)" stroke="var(--accent-amber)" stroke-width="1.5"/>
+                    <text x="544" y="79" text-anchor="middle" fill="var(--accent-amber)" font-size="10.5" font-weight="800">Prot. RPA</text>
+                    <circle cx="502" cy="75" r="12" fill="var(--accent-amber)" stroke="var(--svg-bg)" stroke-width="2"/>
+                    <text x="502" y="79" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="900">3</text>
+                  </g>
+
+                  <!-- PASSO 4: FITA LEADING + DNA POLIMERASE -->
+                  <g class="rep-step-group" data-step="4">
+                    <line x1="72" y1="145" x2="478" y2="145" stroke="var(--accent-emerald)" stroke-width="5" stroke-linecap="round" marker-end="url(#arr-lead)"/>
+                    <text x="58" y="150" text-anchor="middle" fill="var(--accent-emerald)" font-size="12" font-weight="800">5'</text>
+                    <text x="275" y="168" text-anchor="middle" fill="var(--accent-emerald)" font-size="11" font-weight="700">Síntese contínua (5' → 3')</text>
+                    <rect x="444" y="129" width="84" height="32" rx="16" fill="var(--svg-pill-bg)" stroke="var(--accent-emerald)" stroke-width="2.5"/>
+                    <text x="486" y="149" text-anchor="middle" fill="var(--accent-emerald)" font-size="11" font-weight="800">DNA Pol</text>
+                    <circle cx="430" cy="145" r="13" fill="var(--accent-emerald)" stroke="var(--svg-bg)" stroke-width="2"/>
+                    <text x="430" y="149" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="900">4</text>
+                  </g>
+
+                  <!-- PASSO 5: RNA PRIMASE & PRIMERS -->
+                  <g class="rep-step-group" data-step="5">
+                    <rect x="480" y="279" width="28" height="12" rx="4" fill="var(--accent-rose)"/>
+                    <rect x="454" y="236" width="88" height="24" rx="12" fill="var(--svg-pill-bg)" stroke="var(--accent-rose)" stroke-width="2"/>
+                    <text x="498" y="252" text-anchor="middle" fill="var(--accent-rose)" font-size="10.5" font-weight="800">RNA Primase</text>
+                    <rect x="342" y="279" width="24" height="12" rx="4" fill="var(--accent-rose)"/>
+                    <circle cx="498" cy="220" r="13" fill="var(--accent-rose)" stroke="var(--svg-bg)" stroke-width="2"/>
+                    <text x="498" y="224" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="900">5</text>
+                  </g>
+
+                  <!-- PASSO 6: FITA LAGGING & FRAGMENTOS DE OKAZAKI -->
+                  <g class="rep-step-group" data-step="6">
+                    <line x1="478" y1="285" x2="412" y2="285" stroke="var(--accent-cyan)" stroke-width="5" stroke-linecap="round" marker-end="url(#arr-lag)"/>
+                    <rect x="374" y="269" width="54" height="30" rx="15" fill="var(--svg-pill-bg)" stroke="var(--accent-cyan)" stroke-width="2"/>
+                    <text x="401" y="288" text-anchor="middle" fill="var(--accent-cyan)" font-size="10" font-weight="800">Pol</text>
+                    <line x1="340" y1="285" x2="252" y2="285" stroke="var(--accent-cyan)" stroke-width="5" stroke-linecap="round" marker-end="url(#arr-lag)"/>
+                    <line x1="202" y1="285" x2="84" y2="285" stroke="var(--accent-cyan)" stroke-width="5" stroke-linecap="round" marker-end="url(#arr-lag)"/>
+                    <text x="68" y="290" text-anchor="middle" fill="var(--accent-cyan)" font-size="12" font-weight="800">3'</text>
+                    <text x="300" y="264" text-anchor="middle" fill="var(--accent-cyan)" font-size="11" font-weight="700">← Fragmentos de Okazaki (5' → 3')</text>
+                    <circle cx="300" cy="240" r="13" fill="var(--accent-cyan)" stroke="var(--svg-bg)" stroke-width="2"/>
+                    <text x="300" y="244" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="900">6</text>
+                  </g>
+
+                  <!-- PASSO 7: DNA LIGASE -->
+                  <g class="rep-step-group" data-step="7">
+                    <rect x="192" y="269" width="66" height="32" rx="16" fill="var(--svg-pill-bg)" stroke="var(--accent-violet)" stroke-width="2.5"/>
+                    <text x="225" y="289" text-anchor="middle" fill="var(--accent-violet)" font-size="11" font-weight="800">Ligase</text>
+                    <circle cx="225" cy="246" r="13" fill="var(--accent-violet)" stroke="var(--svg-bg)" stroke-width="2"/>
+                    <text x="225" y="250" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="900">7</text>
+                  </g>
+
+                  <!-- ZONA INFERIOR: Rótulo Lagging e Legenda -->
+                  <rect x="42" y="362" width="320" height="28" rx="14" fill="var(--accent-cyan-soft)" stroke="var(--accent-cyan)" stroke-width="1.2"/>
+                  <text x="202" y="380" text-anchor="middle" fill="var(--accent-cyan)" font-size="12" font-weight="800">FITA LAGGING (Atrasada — Okazaki)</text>
+
+                  <g font-size="11" font-weight="600" fill="var(--svg-muted)">
+                    <line x1="415" y1="376" x2="440" y2="376" stroke="var(--svg-dna-top)" stroke-width="4"/>
+                    <text x="447" y="380">Fita Molde</text>
+
+                    <line x1="528" y1="376" x2="553" y2="376" stroke="var(--accent-emerald)" stroke-width="4"/>
+                    <text x="560" y="380">Novo DNA</text>
+
+                    <rect x="640" y="370" width="22" height="11" rx="3" fill="var(--accent-rose)"/>
+                    <text x="669" y="380">Primer RNA</text>
+
+                    <rect x="758" y="368" width="24" height="15" rx="7" fill="var(--svg-pill-bg)" stroke="var(--accent-amber)" stroke-width="1.8"/>
+                    <text x="789" y="380">Enzimas</text>
+                  </g>
+                </svg>
+              </div>
+
+              <!-- Barra de navegação passo a passo -->
+              <div class="rep-playback">
+                <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+                  <button id="rep-prev" class="sim-btn">← Anterior</button>
+                  <button id="rep-play" class="sim-btn active">▶ Animar Passo a Passo</button>
+                  <button id="rep-next" class="sim-btn">Próximo →</button>
+                </div>
+                <span id="rep-counter" class="pill pill-cyan">Passo 1 de 7</span>
+              </div>
+
+              <!-- 7 Botões tipo pílula sincronizados -->
+              <div class="btn-group" id="rep-btns">
+                <button class="sim-btn active" data-step="1">① Helicase</button>
+                <button class="sim-btn" data-step="2">② Topoisomerase / Girase</button>
+                <button class="sim-btn" data-step="3">③ Proteínas RPA</button>
+                <button class="sim-btn" data-step="4">④ Leading + DNA Pol</button>
+                <button class="sim-btn" data-step="5">⑤ RNA Primase & Primers</button>
+                <button class="sim-btn" data-step="6">⑥ Lagging & Okazaki</button>
+                <button class="sim-btn" data-step="7">⑦ DNA Ligase</button>
+              </div>
+
+              <!-- Painel explicativo dinâmico -->
+              <div id="rep-desc" class="sim-output"></div>
+            </div>
+
+            <!-- DIAGRAMA SVG INTERATIVO 2: TRANSCRIÇÃO E SPLICING -->
+            <div class="interactive-box">
+              <div class="interactive-head">
+                <h4>✂️ Diagrama Interativo 2 — Transcrição, Splicing (Éxons vs. Íntrons) e Tradução</h4>
+                <button id="btn-run-splicing" class="sim-btn active">✂️ Executar Splicing</button>
+              </div>
+              <div class="svg-stage">
+                <svg viewBox="0 0 760 155" aria-label="Splicing de RNA">
+                  <text x="15" y="24" fill="var(--text-muted)" font-size="12" font-weight="700" id="splice-status-lbl">Pré-RNAm (ainda dentro do núcleo — contém Íntrons "intrusos"):</text>
+                  <rect x="20" y="55" width="60" height="40" rx="8" fill="var(--accent-amber-soft)" stroke="var(--accent-amber)" stroke-width="2"/>
+                  <text x="50" y="79" text-anchor="middle" fill="var(--accent-amber)" font-size="11" font-weight="800">CAP 5'</text>
+                  <rect id="ex1" x="90" y="55" width="110" height="40" rx="6" fill="var(--accent-emerald-soft)" stroke="var(--accent-emerald)" stroke-width="2.5"/>
+                  <text id="ex1-t" x="145" y="79" text-anchor="middle" fill="var(--accent-emerald)" font-size="12" font-weight="800">ÉXON 1</text>
+                  <g id="int1" style="transition:all .4s ease">
+                    <rect x="208" y="61" width="95" height="28" rx="4" fill="var(--accent-rose-soft)" stroke="var(--accent-rose)" stroke-dasharray="4 3" stroke-width="2"/>
+                    <text x="255" y="79" text-anchor="middle" fill="var(--accent-rose)" font-size="11" font-weight="700">ÍNTRON 1</text>
+                  </g>
+                  <rect id="ex2" x="311" y="55" width="110" height="40" rx="6" fill="var(--accent-emerald-soft)" stroke="var(--accent-emerald)" stroke-width="2.5" style="transition:all .4s ease"/>
+                  <text id="ex2-t" x="366" y="79" text-anchor="middle" fill="var(--accent-emerald)" font-size="12" font-weight="800" style="transition:all .4s ease">ÉXON 2</text>
+                  <g id="int2" style="transition:all .4s ease">
+                    <rect x="429" y="61" width="95" height="28" rx="4" fill="var(--accent-rose-soft)" stroke="var(--accent-rose)" stroke-dasharray="4 3" stroke-width="2"/>
+                    <text x="476" y="79" text-anchor="middle" fill="var(--accent-rose)" font-size="11" font-weight="700">ÍNTRON 2</text>
+                  </g>
+                  <rect id="ex3" x="532" y="55" width="110" height="40" rx="6" fill="var(--accent-emerald-soft)" stroke="var(--accent-emerald)" stroke-width="2.5" style="transition:all .4s ease"/>
+                  <text id="ex3-t" x="587" y="79" text-anchor="middle" fill="var(--accent-emerald)" font-size="12" font-weight="800" style="transition:all .4s ease">ÉXON 3</text>
+                  <rect id="polya" x="652" y="55" width="88" height="40" rx="8" fill="var(--accent-cyan-soft)" stroke="var(--accent-cyan)" stroke-width="2" style="transition:all .4s ease"/>
+                  <text id="polya-t" x="696" y="79" text-anchor="middle" fill="var(--accent-cyan)" font-size="11" font-weight="800" style="transition:all .4s ease">POLI-A 3'</text>
+
+                  <text x="15" y="135" fill="var(--text-secondary)" font-size="11.5" font-weight="600">👉 Regra de ouro: Éxons CODIFICAM (ficam) • Íntrons NÃO codificam (removidos pelo Spliceossomo) • Ribossomo lê de 3 em 3 bases (códons).</text>
+                </svg>
+              </div>
+            </div>
+
+            <h3 class="sub-title">📊 Leis de Mendel, Padrões de Dominância, ABO/Rh e Probabilidade</h3>
+            <ul>
+              <li><strong>1ª Lei de Mendel (Segregação):</strong> alelos se separam na formação dos gametas (<span class="hl">Meiose I</span>).</li>
+              <li><strong>Dominância Completa (<code>Aa × Aa</code>):</strong> Genótipo <span class="hl">1:2:1</span> (<code>AA, 2Aa, aa</code>) | Fenótipo <span class="hl">3:1</span>.</li>
+              <li><strong>Dominância Incompleta (<code>Aa × Aa</code>):</strong> Heterozigoto cria mistura intermediária (vermelho + branco = rosa). Genótipo <span class="hl">1:2:1</span> | Fenótipo <span class="hl">1:2:1</span>.</li>
+              <li><strong>Codominância:</strong> Ambos os alelos se expressam juntos e separados sem mistura (<strong>Sistema ABO:</strong> <code>I<sup>A</sup></code> e <code>I<sup>B</sup></code> codominantes entre si e dominantes sobre <code>i/0</code>; <strong>Sistema MN</strong>).</li>
+              <li><strong>Penetrância Incompleta vs. Expressividade Variável:</strong> <span class="hl">Penetrância</span> é "liga/desliga" (se manifesta ou não a doença); <span class="hl">Expressividade</span> é a intensidade/gravidade dos sintomas (ex: Marfan, polidactilia).</li>
+              <li><strong>Regras de Probabilidade:</strong> Regra do <strong>"E"</strong> (simultâneo → <span class="hl">MULTIPLICA</span>, ex: menino <code>1/2</code> × olho azul <code>1/4</code> = <code>1/8</code>) | Regra do <strong>"OU"</strong> (alternativo → <span class="hl">SOMA</span>).</li>
+            </ul>
+
+            <div class="callout callout-anote">
+              <div class="callout-title">📌 #AnotemIsso — Sistema ABO, Rh e Paternidade em V ou F</div>
+              <p><strong>Doador Universal:</strong> <span class="hl">O negativo</span> | <strong>Receptor Universal:</strong> <span class="hl">AB positivo</span>. O <strong>Rh negativo (<code>rr</code>) é recessivo</strong>; o <strong>Rh positivo pode ser <code>RR</code> ou <code>Rr</code></strong> (pegadinha clássica: pais Rh+ podem ter filho Rh- se ambos forem heterozigotos <code>Rr</code>!). Na <strong>Eritroblastose Fetal</strong>, a mãe é Rh- e o feto é Rh+.</p>
+            </div>
+
+            <!-- MINI SIMULADOR PUNNETT EMBUTIDO -->
+            <div class="interactive-box">
+              <div class="interactive-head">
+                <h4>🧮 Simulador Rápido — Quadro de Punnett & Probabilidade com Sexo</h4>
+              </div>
+              <div class="btn-group" id="punnett-mode-btns">
+                <button class="sim-btn active" data-pmode="comp">Dominância Completa (Aa × Aa)</button>
+                <button class="sim-btn" data-pmode="incomp">Dominância Incompleta (Aa × Aa)</button>
+                <button class="sim-btn" data-pmode="abo">Codominância ABO (Ai × Bi)</button>
+                <button class="sim-btn" data-pmode="rh">Fator Rh (Rr × Rr)</button>
+              </div>
+              <div id="punnett-render" class="sim-output"></div>
+            </div>
+          </article>
+
+          <!-- ==================== BLOCO 2 ==================== -->
+          <article id="bloco-2" class="block-card" data-title="2. Hemoglobinopatias (Falciforme & Talassemias)">
+            <div class="block-header">
+              <div>
+                <div class="block-num">Bloco 02 • Unidades 5 e 6</div>
+                <h2 class="block-title">Hemoglobinopatias: Anemia Falciforme e Talassemias Alfa & Beta</h2>
+                <div class="tag-row">
+                  <span class="pill pill-rose">#DicaPraProva</span>
+                  <span class="pill pill-amber">Eletroforese</span>
+                </div>
+              </div>
+              <button class="btn-review" data-id="b2">✓ Marcar como revisado</button>
+            </div>
+
+            <p>A hemoglobina é um tetrâmero proteico com 4 grupos heme (<strong>HbA</strong> = α<sub>2</sub>β<sub>2</sub> [96%]; <strong>HbF</strong> = α<sub>2</sub>γ<sub>2</sub>; <strong>HbA2</strong> = α<sub>2</sub>δ<sub>2</sub>).</p>
+            <ul>
+              <li><strong>Anemia Falciforme:</strong> Autossômica recessiva, <strong>cromossomo 11</strong>, mutação pontual (transversão <code>GAG → GTG</code>) na posição 6 da beta-globina trocando <span class="hl">Ácido Glutâmico por Valina (Glu6Val)</span>. No estado desoxigenado polimeriza em foice. O heterozigoto (<code>HbAS</code> — traço falciforme) confere <span class="hl">proteção contra Malária</span>.</li>
+              <li><strong>Talassemia Alfa (Cromossomo 16):</strong> <span class="hl">4 genes</span> envolvidos; mecanismo = <strong>DELEÇÃO</strong>. Cada gene perdido reduz <strong>25%</strong> da produção (3 deleções = Doença da HbH [β<sub>4</sub>]; 4 deleções = Hidropsia Fetal / Hb de Bart [γ<sub>4</sub>], incompatível com a vida).</li>
+              <li><strong>Talassemia Beta (Cromossomo 11):</strong> <span class="hl">2 genes</span> envolvidos; mecanismo = <strong>MUTAÇÃO PONTUAL</strong> com 3 alelos: <code>β</code> (normal), <code>β+</code> (produz menos) e <code>β0</code> (não produz nada).</li>
+            </ul>
+
+            <div class="callout callout-prova">
+              <div class="callout-title">🎯 #DicaPraProva — Alelo β+ e Diagnóstico Diferencial com Anemia Ferropriva</div>
+              <p>1) O alelo <strong>Beta+ (<code>β+</code>)</strong> é o exemplo clássico de mutação <span class="hl">missense conservativa</span> (a proteína muda, mas conserva parte da função).<br>
+              2) <strong>Talassemia Menor vs. Anemia Ferropriva:</strong> ambas são microcíticas, MAS na Talassemia Menor a <span class="hl">Ferritina está NORMAL ou ALTA</span> (não falta ferro — suplementar ferro <strong>PIORA</strong> o quadro!). O exame padrão-ouro é a <strong>Eletroforese de Hemoglobina</strong> (na Beta menor aumenta HbA2 &gt; 3,5%).</p>
+            </div>
+
+            <!-- SIMULADOR DE TALASSEMIA -->
+            <div class="interactive-box">
+              <div class="interactive-head">
+                <h4>🩸 Diagrama Interativo 3 — Simulador de Talassemias Alfa (4 genes) e Beta (3 alelos)</h4>
+              </div>
+              <div class="grid-2">
+                <div>
+                  <strong style="font-size:0.86rem;">Talassemia Alfa (Clique nos genes para deletar):</strong>
+                  <div class="gene-slots" id="alfa-slots">
+                    <button class="gene-slot" data-idx="0">α1<span style="font-size:0.7rem;">Ativo</span></button>
+                    <button class="gene-slot" data-idx="1">α2<span style="font-size:0.7rem;">Ativo</span></button>
+                    <button class="gene-slot" data-idx="2">α3<span style="font-size:0.7rem;">Ativo</span></button>
+                    <button class="gene-slot" data-idx="3">α4<span style="font-size:0.7rem;">Ativo</span></button>
+                  </div>
+                  <div id="alfa-out" class="sim-output"><strong>100% de produção Alfa:</strong> Indivíduo Normal (4 genes intactos).</div>
+                </div>
+                <div>
+                  <strong style="font-size:0.86rem;">Talassemia Beta (Escolha os 2 alelos do Cr. 11):</strong>
+                  <div class="btn-group" style="margin-top:0.75rem;" id="beta-presets">
+                    <button class="sim-btn active" data-b="n">β / β</button>
+                    <button class="sim-btn" data-b="min">β / β+ ou β / β0</button>
+                    <button class="sim-btn" data-b="int">β+ / β+</button>
+                    <button class="sim-btn" data-b="maj">β0 / β0</button>
+                  </div>
+                  <div id="beta-out" class="sim-output"><strong>β / β (Normal):</strong> Produção normal de cadeias beta-globina.</div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- ==================== BLOCO 3 ==================== -->
+          <article id="bloco-3" class="block-card" data-title="3. Herança Sexual (X, Y e Lionização)">
+            <div class="block-header">
+              <div>
+                <div class="block-num">Bloco 03 • Unidade 7</div>
+                <h2 class="block-title">Herança Sexual (Cromossomos X e Y, Lionização e Corpúsculo de Barr)</h2>
+                <div class="tag-row"><span class="pill pill-violet">Hemizigose</span><span class="pill pill-cyan">Corpúsculo de Barr</span></div>
+              </div>
+              <button class="btn-review" data-id="b3">✓ Marcar como revisado</button>
+            </div>
+
+            <ul>
+              <li><strong>Transmissão:</strong> O homem (<code>XY</code>) <strong>sempre recebe o X da mãe</strong> e o <strong>Y do pai</strong>. A mulher (<code>XX</code>) recebe um X de cada genitor.</li>
+              <li><strong>Hemizigoto:</strong> O homem possui apenas uma cópia do cromossomo X (<span class="hl">hemizigoto</span>). Por isso, se herdar um único alelo recessivo mutado da mãe, já manifesta a doença (ex: <em>Hemofilia A, Daltonismo, Distrofia de Duchenne, Síndrome de Hunter</em>). Na dominante ligada ao X, pai afetado transmite para <strong>100% das filhas e 0% dos filhos</strong>.</li>
+              <li><strong>Herança Holândrica (Restrita ao Y):</strong> Genes exclusivos do cromossomo Y; o pai transmite para <strong>100% dos filhos homens</strong>; está ligada à <span class="hl">fertilidade masculina</span>.</li>
+              <li><strong>Lionização e Corpúsculo de Barr:</strong> Nas mulheres (<code>XX</code>), um dos cromossomos X é inativado <strong>aleatoriamente (ao acaso)</strong> para compensação de dose — processo chamado <span class="hl">Lionização</span>. O cromossomo X condensado visível ao microscópio na interfase é o <span class="hl">Corpúsculo de Barr</span>.</li>
+            </ul>
+          </article>
+
+          <!-- ==================== BLOCO 4 ==================== -->
+          <article id="bloco-4" class="block-card" data-title="4. Herança Mitocondrial (ADNmt)">
+            <div class="block-header">
+              <div>
+                <div class="block-num">Bloco 04 • Unidade 8</div>
+                <h2 class="block-title">Herança Mitocondrial (ADNmt) e Efeito Limiar (Umbral)</h2>
+                <div class="tag-row"><span class="pill pill-rose">3 Pilares Obrigatórios</span><span class="pill pill-amber">Neuromuscular</span></div>
+              </div>
+              <button class="btn-review" data-id="b4">✓ Marcar como revisado</button>
+            </div>
+
+            <p>O DNA mitocondrial é <strong>circular</strong> (~0,005% do genoma), sem histonas e exposto a radicais livres (ROS) → taxa de mutação ~10x maior que o DNA nuclear.</p>
+            <div class="grid-3">
+              <div class="mini-card">
+                <h4>1. Herança Matrilinear</h4>
+                <p>Transmitida <span class="hl">100% pela mãe</span> para todos os filhos (homens e mulheres). Pai afetado tem risco praticamente <strong>nulo</strong> de transmitir.</p>
+              </div>
+              <div class="mini-card">
+                <h4>2. Segregação Replicativa</h4>
+                <p>Na divisão celular (<em>efeito gargalo</em> / <span class="es-term">cuello de botella</span>), as mitocôndrias são distribuídas <strong>ao acaso</strong>, gerando gravidades distintas entre irmãos.</p>
+              </div>
+              <div class="mini-card">
+                <h4>3. Heteroplasmia & Umbral</h4>
+                <p><strong>Homoplasmia:</strong> todas iguais. <strong>Heteroplasmia:</strong> mistura de normais e mutadas. A clínica só surge ao ultrapassar o <span class="hl">Limiar (Umbral)</span>.</p>
+              </div>
+            </div>
+            <p><strong>Tecidos mais afetados:</strong> <span class="hl">Neuromusculares</span> (neurônios e músculos consomem muito ATP). Exemplos: Neuropatia Óptica de Leber (LHON), Síndrome de Leigh, MELAS, surdez neurossensorial.</p>
+
+            <!-- DIAGRAMA SVG INTERATIVO 4: SIMULADOR MITOCONDRIAL -->
+            <div class="interactive-box">
+              <div class="interactive-head">
+                <h4>⚡ Diagrama Interativo 4 — Simulador de Heteroplasmia e Limiar (Umbral)</h4>
+                <span id="mito-pct-badge" class="pill pill-emerald">20% Mutadas</span>
+              </div>
+              <div class="svg-stage">
+                <svg id="mito-svg" viewBox="0 0 600 170" aria-label="Célula com mitocôndrias normais e mutadas">
+                  <ellipse cx="300" cy="85" rx="250" ry="72" fill="var(--bg-card)" stroke="var(--accent-cyan)" stroke-width="2.5"/>
+                  <circle cx="300" cy="85" r="28" fill="var(--accent-violet-soft)" stroke="var(--accent-violet)" stroke-width="2"/>
+                  <text x="300" y="89" text-anchor="middle" fill="var(--accent-violet)" font-size="11" font-weight="800">Núcleo</text>
+                  <g id="mito-organelles"></g>
+                </svg>
+              </div>
+              <label for="mito-slider" style="font-size:0.84rem; font-weight:700;">Arraste para alterar a carga de mitocôndrias mutadas (Limiar = 60%):</label>
+              <input type="range" id="mito-slider" class="range-slider" min="0" max="100" step="10" value="20" />
+              <div id="mito-out" class="sim-output"></div>
+            </div>
+          </article>
+
+          <!-- ==================== BLOCO 5 ==================== -->
+          <article id="bloco-5" class="block-card" data-title="5. Herança Complexa & Multifatorial">
+            <div class="block-header">
+              <div>
+                <div class="block-num">Bloco 05 • Unidade 9</div>
+                <h2 class="block-title">Herança Complexa, Multifatorial e Genes Modificadores</h2>
+                <div class="tag-row"><span class="pill pill-rose">#PerguntaDeProva</span><span class="pill pill-amber">Fibrose Cística</span></div>
+              </div>
+              <button class="btn-review" data-id="b5">✓ Marcar como revisado</button>
+            </div>
+
+            <div class="grid-2">
+              <div class="mini-card">
+                <h4>👯 Gêmeos Monozigóticos (MZ)</h4>
+                <ul>
+                  <li><strong>Concordantes</strong> (ambos têm a doença): típico de <span class="hl">doenças mendelianas puras</span> (ex: Anemia Falciforme).</li>
+                  <li><strong>Discordantes</strong> (um tem, o outro não): <span class="hl">#PerguntaDeProva</span> — prova o peso do ambiente nas <strong>doenças multifatoriais</strong> (ex: gêmeas idênticas onde a sedentária desenvolve DM2 precoce).</li>
+                </ul>
+              </div>
+              <div class="mini-card">
+                <h4>📏 Traços (<span class="es-term">Rasgos</span>)</h4>
+                <ul>
+                  <li><strong>Qualitativo:</strong> presença ou ausência (categórico — ex: ter ou não câncer).</li>
+                  <li><strong>Quantitativo:</strong> medida contínua com janela de normalidade (ex: pressão arterial, glicemia, altura, peso, IMC).</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="callout callout-anote">
+              <div class="callout-title">📌 #AnotemIsso — Fibrose Cística e Genes Modificadores (Caiu na prova anterior!)</div>
+              <p>O gene <strong>CFTR</strong> (cromossomo 7) define a <span class="hl">penetrância</span> (se o paciente tem ou não a doença — erro no canal de Cl⁻/Na⁺ gerando muco espesso). Porém, <strong>2 genes modificadores</strong> não causam a doença, mas alteram a <span class="hl">gravidade / fenótipo</span>: <strong>MBL2</strong> (fagocitose / sistema complemento) e <strong>TGFB1</strong> (cicatrização e fibrose pulmonar).</p>
+            </div>
+          </article>
+
+          <!-- ==================== BLOCO 6 ==================== -->
+          <article id="bloco-6" class="block-card" data-title="6. Mutações Gênicas & Cromossômicas">
+            <div class="block-header">
+              <div>
+                <div class="block-num">Bloco 06 • Unidade 10</div>
+                <h2 class="block-title">Mutações Gênicas (Pontuais) e Cromossômicas</h2>
+                <div class="tag-row"><span class="pill pill-cyan">4 Tipos & 4 Efeitos</span><span class="pill pill-rose">Euploidia vs Aneuploidia</span></div>
+              </div>
+              <button class="btn-review" data-id="b6">✓ Marcar como revisado</button>
+            </div>
+
+            <ul>
+              <li><strong>4 Tipos de alteração de base (Gênicas):</strong> <span class="hl">Transição</span> (purina↔purina ou pirimidina↔pirimidina), <span class="hl">Transversão</span> (purina↔pirimidina), <span class="hl">Inserção</span> e <span class="hl">Deleção</span>.</li>
+              <li><strong>Somáticas vs. Germinativas:</strong> Somáticas podem gerar neoplasias/câncer e <strong>NÃO</strong> se herdam; Germinativas são hereditárias.</li>
+              <li><strong>Mutações Cromossômicas Estruturais:</strong> Deleção, Duplicação, Inserção, Inversão e Translocação (ex: Translocação Robertsoniana em ~4% dos casos de Down).</li>
+              <li><strong>Mutações Cromossômicas Numéricas (Não disjunção meiótica):</strong> <span class="hl">Euploidias</span> (alteram lote inteiro: <code>3n, 4n</code> — principal causa de aborto espontâneo) vs. <span class="hl">Aneuploidias</span> (ganho/perda de cromossomo específico: Trissomia 21/Down, Klinefelter <code>47,XXY</code>, Turner <code>45,X</code> — única monossomia viável).</li>
+            </ul>
+
+            <!-- DIAGRAMA SVG INTERATIVO 5: 4 EFEITOS DAS MUTAÇÕES -->
+            <div class="interactive-box">
+              <div class="interactive-head">
+                <h4>🧬 Diagrama Interativo 5 — Os 4 Efeitos das Mutações Gênicas</h4>
+                <span class="pill pill-cyan">DNA (3'→5') → RNAm (5'→3') → Proteína</span>
+              </div>
+              <div class="btn-group" id="mut-btns">
+                <button class="sim-btn active" data-mut="norm">Referência (Normal)</button>
+                <button class="sim-btn" data-mut="silent">1. Silenciosa (Silent)</button>
+                <button class="sim-btn" data-mut="miss">2. Missense</button>
+                <button class="sim-btn" data-mut="non">3. Nonsense (STOP)</button>
+                <button class="sim-btn" data-mut="frame">4. Frameshift</button>
+              </div>
+              <div class="mut-stage">
+                <svg id="mut-svg" viewBox="0 0 820 265" width="100%" height="auto" role="img" aria-label="Diagrama interativo dos 4 efeitos das mutações gênicas"></svg>
+              </div>
+              <div id="mut-out" class="sim-output"></div>
+            </div>
+          </article>
+
+          <!-- ==================== BLOCO 7 ==================== -->
+          <article id="bloco-7" class="block-card" data-title="7. Erros Inatos do Metabolismo (EIM)">
+            <div class="block-header">
+              <div>
+                <div class="block-num">Bloco 07 • Unidade 11</div>
+                <h2 class="block-title">Erros Inatos do Metabolismo (EIM)</h2>
+                <div class="tag-row"><span class="pill pill-rose">Hurler vs. Hunter</span><span class="pill pill-amber">AR vs. Ligada ao X</span></div>
+              </div>
+              <button class="btn-review" data-id="b7">✓ Marcar como revisado</button>
+            </div>
+
+            <p><strong>Padrões de Herança na Prova:</strong> <span class="hl">Autossômica Recessiva</span> (regra geral) e <span class="hl">Ligada ao X</span> (exceções: Hunter, OTC, Fabry, Adrenoleucodistrofia). <em>(Lembrete: Doença de Gaucher foi excluída pelo professor).</em></p>
+
+            <div class="grid-3">
+              <div class="mini-card">
+                <h4>Grupo 1: Moléculas Pequenas</h4>
+                <p><strong>Intoxicação</strong> após período assintomático inicial. Ex: <strong>Fenilcetonúria (PKU)</strong>, Ciclo da Ureia (amônia; OTC ligada ao X), Acidemias Orgânicas (<strong>Leucinose</strong> — odor de <em>maple syrup</em>).</p>
+              </div>
+              <div class="mini-card">
+                <h4>Grupo 2: Deficiência Energética</h4>
+                <p><strong>Glicogenoses:</strong> <strong>Von Gierke</strong> (hepática — hipoglicemia grave no jejum + hepatomegalia) e <strong>McArdle</strong> (muscular — dor e cãibras ao esforço físico).</p>
+              </div>
+              <div class="mini-card">
+                <h4>Grupo 3: Moléculas Complexas</h4>
+                <p><strong>Depósito Lisossomal:</strong> <strong>Mucopolissacaridoses (MPS)</strong> com acúmulo de <span class="hl">GAGs</span> (traços faciais toscos), <strong>Tay-Sachs</strong> (mancha vermelho-cereja), Fabry e Adrenoleucodistrofia.</p>
+              </div>
+            </div>
+
+            <div class="callout callout-prova">
+              <div class="callout-title">🎯 #PerguntaDeProva — Diferencial de Ouro: Hurler vs. Hunter</div>
+              <p><strong>MPS I (Síndrome de Hurler):</strong> Autossômica Recessiva | <span class="hl">COM opacidade/turvidez corneana</span>.<br>
+              <strong>MPS II (Síndrome de Hunter):</strong> <span class="hl">LIGADA AO X</span> (afeta meninos) | <span class="hl">SEM opacidade corneana</span>.</p>
+            </div>
+          </article>
+
+          <!-- ==================== BLOCO 8 ==================== -->
+          <article id="bloco-8" class="block-card" data-title="8. Dismorfologia (Defeitos Congênitos)">
+            <div class="block-header">
+              <div>
+                <div class="block-num">Bloco 08 • Unidade 12</div>
+                <h2 class="block-title">Defeitos Congênitos (Dismorfologia)</h2>
+                <div class="tag-row"><span class="pill pill-cyan">Malformação • Deformidade • Disrupção</span></div>
+              </div>
+              <button class="btn-review" data-id="b8">✓ Marcar como revisado</button>
+            </div>
+
+            <p><strong>¡Ojo!</strong> <em>Congênito</em> significa presente ao nascimento — pode ter causa genética ou <strong>NÃO</strong>.</p>
+            <div class="grid-3">
+              <div class="mini-card" style="border-top:3px solid var(--accent-rose);">
+                <h4>1. Malformações</h4>
+                <p>Potencial genético <span class="hl">INTRÍNSECO alterado</span>. Ocorre na <strong>organogênese (3ª–8ª semana)</strong>. <strong>NÃO corrige</strong> com dispositivos externos.</p>
+                <p style="font-size:0.82rem;"><em>Ex:</em> Polidactilia, sindactilia.</p>
+              </div>
+              <div class="mini-card" style="border-top:3px solid var(--accent-emerald);">
+                <h4>2. Deformidades</h4>
+                <p>Potencial genético <strong>intacto</strong>. Causa <span class="hl">EXTRÍNSECA mecânica</span> (falta de espaço / oligodrâmnio). <strong>SIM, corrige</strong> pós-nascimento com órteses/fixação externa.</p>
+                <p style="font-size:0.82rem;"><em>Ex:</em> Pé torto (<span class="es-term">pie zambo</span>) com botinhas, plagiocefalia com capacete, arnês de Pavlik.</p>
+              </div>
+              <div class="mini-card" style="border-top:3px solid var(--accent-amber);">
+                <h4>3. Disrupções</h4>
+                <p>Potencial genético <strong>intacto</strong>. Causa <span class="hl">EXTRÍNSECA isquêmica ou infecciosa</span> destrói tecido normal já formado (irreversível).</p>
+                <p style="font-size:0.82rem;"><em>Ex:</em> <strong>Bridas amnióticas</strong>, <strong>Varicela</strong> e <strong>Zika vírus</strong> (microcefalia).</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- ==================== BLOCO 9 ==================== -->
+          <article id="bloco-9" class="block-card" data-title="9. Epigenética (#TemaNovo)">
+            <div class="block-header">
+              <div>
+                <div class="block-num">Bloco 09 • #TemaNovo da Prova Final</div>
+                <h2 class="block-title">Epigenética — Os 3 Mecanismos Cobrados</h2>
+                <div class="tag-row"><span class="pill pill-emerald">#TemaNovo</span><span class="pill pill-rose">#AnotemIsso</span></div>
+              </div>
+              <button class="btn-review" data-id="b9">✓ Marcar como revisado</button>
+            </div>
+
+            <div class="callout callout-novo">
+              <div class="callout-title">✨ Conceito-Chave</div>
+              <p>A epigenética explica como fatores externos (estilo de vida, dieta, traumas) ligam ou desligam genes <strong>SEM alterar a sequência de bases do DNA</strong>.</p>
+            </div>
+
+            <!-- DIAGRAMA SVG INTERATIVO 6: PAINEL EPIGENÉTICO -->
+            <div class="interactive-box">
+              <div class="interactive-head">
+                <h4>🎛️ Diagrama Interativo 6 — Painel Epigenético Liga/Desliga</h4>
+                <span id="epi-status-pill" class="pill pill-emerald">GENE ATIVO (Produzindo Proteína)</span>
+              </div>
+              <div class="switch-row">
+                <div>
+                  <strong>1. Metilação do DNA (Ilhas CpG no promotor)</strong>
+                  <div style="font-size:0.8rem; color:var(--text-muted);">Adiciona radical metil (-CH₃) → <strong>DESLIGA / SILENCIA</strong> o gene.</div>
+                </div>
+                <button id="sw-metil" class="toggle-btn">Desligado</button>
+              </div>
+              <div class="switch-row">
+                <div>
+                  <strong>2. Acetilação de Histonas (única cobrada!)</strong>
+                  <div style="font-size:0.8rem; color:var(--text-muted);">Solta o DNA dos carretéis de histonas → <strong>ATIVA</strong> a leitura.</div>
+                </div>
+                <button id="sw-acet" class="toggle-btn on-green">Ativada</button>
+              </div>
+              <div class="switch-row">
+                <div>
+                  <strong>3. Silenciamento por RNA (microRNAs / miRNA)</strong>
+                  <div style="font-size:0.8rem; color:var(--text-muted);">Ataca o RNAm no citoplasma → <strong>IMPEDE a tradução</strong> em proteína.</div>
+                </div>
+                <button id="sw-mirna" class="toggle-btn">Desligado</button>
+              </div>
+              <div id="epi-out" class="sim-output" style="margin-top:0.65rem;"></div>
+            </div>
+          </article>
+
+          <!-- ==================== BLOCO 10 ==================== -->
+          <article id="bloco-10" class="block-card" data-title="10. Determinação Sexual & Reprodução Assistida">
+            <div class="block-header">
+              <div>
+                <div class="block-num">Bloco 10 • Unidades 13 e 14</div>
+                <h2 class="block-title">Determinação Sexual, Diferenciação e Reprodução Assistida</h2>
+                <div class="tag-row"><span class="pill pill-rose">SRY & Estágio Indiferenciado</span><span class="pill pill-cyan">In Vivo vs In Vitro</span></div>
+              </div>
+              <button class="btn-review" data-id="b10">✓ Marcar como revisado</button>
+            </div>
+
+            <ul>
+              <li><strong>Determinação Genética:</strong> Definida pelo <span class="hl">gene SRY</span> no braço curto do cromossomo Y (<code>Yp11.32</code>), logo abaixo da região pseudoautossômica <strong>PAR1</strong>. <strong>Com SRY:</strong> Via Ativa (testículos). <strong>Sem SRY:</strong> Via Passiva (ovários).</li>
+              <li><strong>Estágio Indiferenciado (#PerguntaDeProva):</strong> Antes da diferenciação existem <strong>3 estruturas</strong>: 1. <span class="hl">Gônadas indiferenciadas (córtex + medula)</span>; 2. <span class="hl">Ductos de Müller</span> (feminino — <em>Müller = Mulher</em>); 3. <span class="hl">Ductos de Wolff</span> (masculino).</li>
+              <li><strong>Fase Hormonal:</strong> <strong>Testosterona</strong> desenvolve ductos de Wolff (genitália interna masculina); <strong>DHT</strong> forma genitália externa masculina; <strong>AMH (Antimülleriano)</strong> provoca regressão dos ductos de Müller.</li>
+              <li><strong>Síndrome de Morris (Insensibilidade aos Andrógenos):</strong> Cariótipo <code>46,XY</code> com SRY e testículos internos produzindo testosterona e AMH, mas receptores insensíveis → fenótipo externo feminino, vagina em fundo cego e sem útero/trompas.</li>
+            </ul>
+
+            <!-- DIAGRAMA INTERATIVO 7: SIMULADOR SRY -->
+            <div class="interactive-box">
+              <div class="interactive-head">
+                <h4>⚧️ Diagrama Interativo 7 — Simulador de Diferenciação Sexual</h4>
+                <span class="pill pill-cyan">Clique em qualquer coluna para dica de prova</span>
+              </div>
+              <div class="btn-group" id="sry-btns">
+                <button class="sim-btn active" data-sry="xy">46,XY Normal (SRY+)</button>
+                <button class="sim-btn" data-sry="xx">46,XX Normal (SRY-)</button>
+                <button class="sim-btn" data-sry="morris">Síndrome de Morris (46,XY Insensível)</button>
+              </div>
+              <div class="sry-stage">
+                <svg id="sry-svg" viewBox="0 0 880 315" width="100%" height="auto" role="img" aria-label="Fluxograma interativo de diferenciação sexual (SRY, gônadas, hormônios e estruturas finais)"></svg>
+              </div>
+              <div id="sry-out" class="sim-output"></div>
+            </div>
+
+            <h3 class="sub-title">🧫 Reprodução Assistida (Conceitos Cobrados)</h3>
+            <div class="grid-2">
+              <div class="mini-card">
+                <h4>Alterações Seminais (Sem decorar valores!)</h4>
+                <ul>
+                  <li><strong>Azoospermia:</strong> ausência de espermatozoides (<em>secretora</em> vs. <em>obstrutiva</em>).</li>
+                  <li><strong>Oligozoospermia:</strong> baixa concentração.</li>
+                  <li><strong>Astenozoospermia:</strong> baixa mobilidade (mais frequente).</li>
+                  <li><strong>Teratozoospermia:</strong> morfologia alterada.</li>
+                </ul>
+              </div>
+              <div class="mini-card">
+                <h4>In Vivo vs. In Vitro (#DicaPraProva)</h4>
+                <ul>
+                  <li><strong>In Vivo</strong> (fecundação nas trompas): <span class="hl">Relação Sexual Programada</span> e <span class="hl">IIU (Inseminação Intrauterina)</span>.</li>
+                  <li><strong>In Vitro</strong> (fecundação em laboratório): <span class="hl">FIV Clássica</span> e <span class="hl">ICSI</span> (Injeção Intracitoplasmática de 1 espermatozoide no óvulo).</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- ==================== BLOCO 11 ==================== -->
+          <article id="bloco-11" class="block-card" data-title="11. Assessoramento, Exames & SPIKES (#TemaNovo)">
+            <div class="block-header">
+              <div>
+                <div class="block-num">Bloco 11 • #TemaNovo da Prova Final</div>
+                <h2 class="block-title">Assessoramento Genético, Heredograma, Exames e Protocolo SPIKES</h2>
+                <div class="tag-row"><span class="pill pill-emerald">#TemaNovo</span><span class="pill pill-rose">#PerguntaDeProva</span></div>
+              </div>
+              <button class="btn-review" data-id="b11">✓ Marcar como revisado</button>
+            </div>
+
+            <p><strong>Princípio Ético:</strong> <span class="hl">Não diretividade</span> (informação neutra e empática; a família toma a decisão). O professor confirmou que <strong>haverá um heredograma na prova</strong> para analisar!</p>
+
+            <!-- DIAGRAMA INTERATIVO 8: DECODIFICADOR DE HEREDOGRAMA (ATUALIZADO COM 6 SVGs INTERATIVOS) -->
+            <div class="interactive-box">
+              <div class="interactive-head">
+                <h4>🌳 Diagrama Interativo 8 — Decodificador Rápido de Heredograma</h4>
+                <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+                  <button id="btn-her-geno" class="sim-btn">👁️ Ocultar Genótipos</button>
+                  <button id="btn-her-quiz" class="sim-btn">🎯 Modo Desafio</button>
+                </div>
+              </div>
+
+              <!-- 6 Botões de Padrões de Herança -->
+              <div class="btn-group" id="her-btns">
+                <button class="sim-btn active" data-her="ar">Autossômica Recessiva</button>
+                <button class="sim-btn" data-her="ad">Autossômica Dominante</button>
+                <button class="sim-btn" data-her="xr">Recessiva Ligada ao X</button>
+                <button class="sim-btn" data-her="xd">Dominante Ligada ao X</button>
+                <button class="sim-btn" data-her="mt">Mitocondrial</button>
+                <button class="sim-btn" data-her="yl">Holândrica (Y)</button>
+              </div>
+
+              <!-- Painel do Modo Desafio -->
+              <div id="her-quiz-box" class="her-quiz-box">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.65rem;">
+                  <strong style="color:var(--accent-violet); font-size:0.9rem;">🎯 Modo Desafio: Qual padrão de herança está representado abaixo?</strong>
+                  <button id="btn-her-next-quiz" class="sim-btn" style="min-height:34px;">🎲 Sortear Outro</button>
+                </div>
+                <div class="btn-group" id="her-quiz-opts" style="margin-bottom:0.55rem;"></div>
+                <div id="her-quiz-fb" style="font-size:0.84rem;"></div>
+              </div>
+
+              <!-- Palco SVG Interativo -->
+              <div class="her-stage">
+                <svg id="her-svg" viewBox="0 0 760 320" width="100%" height="auto" role="img" aria-label="Heredograma interativo de 3 gerações"></svg>
+              </div>
+
+              <!-- Legenda Visual Compacta dos Símbolos -->
+              <div class="her-legend" aria-label="Legenda dos símbolos de heredograma">
+                <span class="her-leg-item">
+                  <svg width="16" height="16" viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="14" fill="var(--bg-card)" stroke="var(--svg-text)" stroke-width="2"/></svg>
+                  Homem
+                </span>
+                <span class="her-leg-item">
+                  <svg width="16" height="16" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" fill="var(--bg-card)" stroke="var(--svg-text)" stroke-width="2"/></svg>
+                  Mulher
+                </span>
+                <span class="her-leg-item">
+                  <svg width="16" height="16" viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="14" fill="var(--accent-rose)" stroke="var(--accent-rose)" stroke-width="2"/></svg>
+                  Afetado(a)
+                </span>
+                <span class="her-leg-item">
+                  <svg width="16" height="16" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" fill="var(--bg-card)" stroke="var(--svg-text)" stroke-width="2"/><circle cx="10" cy="10" r="3" fill="var(--accent-amber)"/></svg>
+                  Portadora (X)
+                </span>
+                <span class="her-leg-item">
+                  <svg width="24" height="16" viewBox="0 0 28 20"><line x1="2" y1="8" x2="26" y2="8" stroke="var(--accent-amber)" stroke-width="2"/><line x1="2" y1="12" x2="26" y2="12" stroke="var(--accent-amber)" stroke-width="2"/></svg>
+                  Consanguínea (=)
+                </span>
+                <span class="her-leg-item">
+                  <svg width="18" height="16" viewBox="0 0 20 20"><line x1="3" y1="17" x2="15" y2="5" stroke="var(--accent-cyan)" stroke-width="2.2"/><polyline points="8,5 15,5 15,12" fill="none" stroke="var(--accent-cyan)" stroke-width="2.2"/></svg>
+                  Caso Índice (↗)
+                </span>
+                <span class="her-leg-item">
+                  <svg width="16" height="16" viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="14" fill="var(--bg-card)" stroke="var(--svg-text)" stroke-width="1.8"/><line x1="2" y1="18" x2="18" y2="2" stroke="var(--svg-muted)" stroke-width="2"/></svg>
+                  Falecido(a)
+                </span>
+              </div>
+
+              <!-- Painel de Inspeção do Indivíduo Clicado -->
+              <div id="her-inspect" class="her-inspect">
+                👆 <strong>Clique em qualquer indivíduo da árvore acima</strong> para inspecionar seu genótipo, fenótipo e a pista que ele entrega na prova.
+              </div>
+
+              <!-- Caixa Explicativa do Padrão -->
+              <div id="her-out" class="sim-output"></div>
+            </div>
+
+            <div class="callout callout-prova">
+              <div class="callout-title">🎯 #PerguntaDeProva Discursiva Provável — Citogenética vs. Genética Molecular</div>
+              <div class="grid-2" style="margin:0.5rem 0 0;">
+                <div>
+                  <strong>1. Citogenética (foco nos CROMOSSOMOS):</strong>
+                  <ul>
+                    <li><span class="hl">Cariótipo com Banda G</span></li>
+                    <li><span class="hl">FISH</span> (Hibridação Fluorescente <em>in situ</em>)</li>
+                    <li><span class="hl">Microarray</span> (Cromossômico)</li>
+                  </ul>
+                </div>
+                <div>
+                  <strong>2. Genética Molecular (foco na SEQUÊNCIA DO DNA):</strong>
+                  <ul>
+                    <li><span class="hl">PCR</span> (Reação em Cadeia da Polimerase)</li>
+                    <li><span class="hl">NGS</span> (Sequenciamento de Nova Geração: <strong>Painéis Dirigidos</strong> e <strong>Exoma Completo</strong>)</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- COMPONENTE INTERATIVO 9: TREINADOR SPIKES -->
+            <div class="interactive-box">
+              <div class="interactive-head">
+                <h4>💬 Componente Interativo 9 — Protocolo SPIKES (Clique nos cartões para testar)</h4>
+                <button id="btn-toggle-spikes" class="sim-btn">👁️ Ocultar Significados</button>
+              </div>
+              <p style="font-size:0.83rem; margin-bottom:0.6rem;"><strong>Dica de ouro para V ou F:</strong> Se o professor trocar a letra de uma etapa, basta corrigir indicando qual é a letra certa!</p>
+              <div class="spikes-grid" id="spikes-cards">
+                <div class="spike-card"><div class="spike-letter">S</div><strong>Setting (Ambiente)</strong><div class="spike-body">Sala privada ("Sala Lilás"), sem interrupções, celular no silencioso, sentar na mesma altura.</div></div>
+                <div class="spike-card"><div class="spike-letter">P</div><strong>Perception (Percepção)</strong><div class="spike-body">Avaliar o que o paciente/família já sabe ou entendeu sobre o caso.</div></div>
+                <div class="spike-card"><div class="spike-letter">I</div><strong>Invitation (Convite)</strong><div class="spike-body">Perguntar o quanto de detalhe o paciente deseja saber naquele momento.</div></div>
+                <div class="spike-card"><div class="spike-letter">K</div><strong>Knowledge (Conhecimento)</strong><div class="spike-body">Transmitir a notícia de forma clara, simples e sem jargões médicos pesados.</div></div>
+                <div class="spike-card"><div class="spike-letter">E</div><strong>Emotions (Emoções)</strong><div class="spike-body">Acolher a reação emocional com empatia, validar sentimentos e dar tempo.</div></div>
+                <div class="spike-card"><div class="spike-letter">S</div><strong>Strategy & Summary</strong><div class="spike-body">Nunca abandonar o paciente: traçar plano concreto, retorno e equipe multidisciplinar.</div></div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ABA 2: ATLAS DAS 10 SÍNDROMES DE IMPORTÂNCIA CLÍNICA
+         ====================================================================== -->
+    <section id="tab-atlas" class="tab-panel">
+      <div class="atlas-controls">
+        <div class="btn-group" id="atlas-filters" style="margin:0;">
+          <button class="sim-btn active" data-cat="all">Todas (10)</button>
+          <button class="sim-btn" data-cat="cromo">Cromossomopatias</button>
+          <button class="sim-btn" data-cat="auto">Autossômicas</button>
+          <button class="sim-btn" data-cat="x">Ligada ao X</button>
+          <button class="sim-btn" data-cat="eim">EIM / Pezinho</button>
+        </div>
+        <input type="search" id="atlas-search" class="search-box" style="max-width:280px; margin:0;" placeholder="🔍 Buscar síndrome ou sinal (ex: Gowers)..." />
+      </div>
+      <div id="syndrome-grid" class="syndrome-grid"></div>
+    </section>
+
+    <!-- ======================================================================
+         ABA 3: LABORATÓRIO INTERATIVO (HUB DE ACESSO RÁPIDO)
+         ====================================================================== -->
+    <section id="tab-lab" class="tab-panel">
+      <div class="block-card">
+        <h2 class="block-title" style="margin-bottom:0.4rem;">🧪 Laboratório Interativo FocoGen</h2>
+        <p>Acesse diretamente qualquer simulador da trilha para fixação ativa antes da prova:</p>
+        <div class="grid-3">
+          <div class="mini-card">
+            <h4>🧮 Quadro de Punnett & ABO/Rh</h4>
+            <p style="font-size:0.84rem;">Dominância completa, incompleta, ABO e Rh com proporções automáticas.</p>
+            <button class="sim-btn active" onclick="jumpToBlock('bloco-1')">Abrir no Bloco 1 →</button>
+          </div>
+          <div class="mini-card">
+            <h4>🩸 Talassemia Alfa & Beta</h4>
+            <p style="font-size:0.84rem;">Clique nos 4 genes Alfa para deletar e teste os alelos β, β+ e β0.</p>
+            <button class="sim-btn active" onclick="jumpToBlock('bloco-2')">Abrir no Bloco 2 →</button>
+          </div>
+          <div class="mini-card">
+            <h4>⚡ Umbral Mitocondrial</h4>
+            <p style="font-size:0.84rem;">Slider de heteroplasmia de 0% a 100% para visualizar o efeito limiar.</p>
+            <button class="sim-btn active" onclick="jumpToBlock('bloco-4')">Abrir no Bloco 4 →</button>
+          </div>
+          <div class="mini-card">
+            <h4>🧬 4 Efeitos das Mutações</h4>
+            <p style="font-size:0.84rem;">Compare Silenciosa, Missense, Nonsense e Frameshift no códon TTC/AAG.</p>
+            <button class="sim-btn active" onclick="jumpToBlock('bloco-6')">Abrir no Bloco 6 →</button>
+          </div>
+          <div class="mini-card">
+            <h4>🎛️ Painel Epigenético</h4>
+            <p style="font-size:0.84rem;">Interruptores de Metilação CpG, Acetilação de Histonas e miRNA.</p>
+            <button class="sim-btn active" onclick="jumpToBlock('bloco-9')">Abrir no Bloco 9 →</button>
+          </div>
+          <div class="mini-card">
+            <h4>⚧️ Diferenciação Sexual (SRY)</h4>
+            <p style="font-size:0.84rem;">Compare 46,XY, 46,XX e Síndrome de Morris (Müller, Wolff e DHT).</p>
+            <button class="sim-btn active" onclick="jumpToBlock('bloco-10')">Abrir no Bloco 10 →</button>
+          </div>
+          <div class="mini-card">
+            <h4>💬 Treinador SPIKES & Heredograma</h4>
+            <p style="font-size:0.84rem;">Decodificador de padrões de herança e cartões ocultáveis de SPIKES.</p>
+            <button class="sim-btn active" onclick="jumpToBlock('bloco-11')">Abrir no Bloco 11 →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ABA 4: TABELAS MAESTRAS & EXCLUSÕES
+         ====================================================================== -->
+    <section id="tab-tabelas" class="tab-panel">
+      <div class="block-card">
+        <h2 class="block-title">📊 Tabelas Maestras de Revisão Rápida</h2>
+
+        <h3 class="sub-title">1. Talassemia Alfa vs. Talassemia Beta</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Característica</th><th>Talassemia Alfa (Cr. 16)</th><th>Talassemia Beta (Cr. 11)</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Genes envolvidos</strong></td><td>4 genes</td><td>2 genes</td></tr>
+              <tr><td><strong>Mecanismo</strong></td><td>Deleção (-25% por gene perdido)</td><td>Mutação pontual (3 alelos: β, β+, β0)</td></tr>
+              <tr><td><strong>Destaque de Prova</strong></td><td>3 del = HbH (β4) • 4 del = Hb de Bart (γ4)</td><td>β+ = <em>missense conservativa</em> • Ferritina normal/alta</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="sub-title">2. Padrões de Herança Clássicos e Não-Clássicos</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Padrão</th><th>Transmissão / Pista no Heredograma</th><th>Exemplos da Aula</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Autossômica Dominante</strong></td><td>Todas as gerações (vertical), ambos os sexos</td><td>Marfan, Alzheimer Precoce, Huntington</td></tr>
+              <tr><td><strong>Autossômica Recessiva</strong></td><td>Pula gerações (horizontal), pais portadores sãos</td><td>PKU, Fibrose Cística, Falciforme, Hurler, Biotinidase</td></tr>
+              <tr><td><strong>Recessiva Ligada ao X</strong></td><td>Afeta quase só homens (hemizigotos); mãe portadora</td><td>Duchenne, Hunter, Hemofilia A, Fabry, OTC</td></tr>
+              <tr><td><strong>Holândrica (Y)</strong></td><td>Pai → 100% dos filhos homens</td><td>Fertilidade masculina</td></tr>
+              <tr><td><strong>Mitocondrial</strong></td><td>Mãe → 100% dos filhos; pai não transmite</td><td>LHON, Leigh, MELAS (neuromusculares)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="sub-title">3. Dismorfologia: Malformação vs. Deformidade vs. Disrupção</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Tipo</th><th>Potencial Genético</th><th>Causa / Momento</th><th>Corrige com Órtese?</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Malformação</strong></td><td>Intrínseco alterado</td><td>Organogênese (3ª–8ª sem.)</td><td>NÃO (ex: polidactilia)</td></tr>
+              <tr><td><strong>Deformidade</strong></td><td>Intacto</td><td>Extrínseca mecânica / compressão</td><td>SIM (botinhas, capacete, Pavlik)</td></tr>
+              <tr><td><strong>Disrupção</strong></td><td>Intacto</td><td>Extrínseca isquêmica/infecciosa</td><td>NÃO (bridas amnióticas, varicela, Zika)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="sub-title">4. Reprodução Assistida (In Vivo vs. In Vitro) & Exames (Citogenética vs. Molecular)</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Área</th><th>Grupo A</th><th>Grupo B</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Reprodução Assistida</strong></td><td><strong>In Vivo:</strong> Relação Programada, IIU</td><td><strong>In Vitro:</strong> FIV Clássica, ICSI</td></tr>
+              <tr><td><strong>Exames Genéticos</strong></td><td><strong>Citogenética (Cromossomos):</strong> Cariótipo Banda G, FISH, Microarray</td><td><strong>Molecular (Sequência DNA):</strong> PCR, NGS (Painéis e Exoma)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ABA 5: SIMULADO (PLACEHOLDER — SEM QUESTÕES AINDA)
+         ====================================================================== -->
+    <section id="tab-simulado" class="tab-panel">
+      <div class="soon-box">
+        <div style="font-size:2.6rem; margin-bottom:0.5rem;">📝</div>
+        <span class="pill pill-violet" style="margin-bottom:0.75rem;">Próxima Etapa</span>
+        <h2 style="margin:0.4rem 0 0.75rem; font-size:1.5rem;">Simulado FocoGen — Em Breve</h2>
+        <p style="max-width:560px; margin:0 auto 1.5rem;">O banco de questões comentadas será adicionado na próxima etapa, 100% alinhado aos 4 decks de exercícios do Dr. Guilherme e respeitando todas as 9 exclusões da revisão final.</p>
+        <div class="grid-3" style="text-align:left;">
+          <div class="mini-card">
+            <h4>✅ Múltipla Escolha</h4>
+            <p style="font-size:0.83rem; margin:0;">Questões diretas de biologia molecular, epigenética, EIM e síndromes.</p>
+          </div>
+          <div class="mini-card">
+            <h4>⚖️ V ou F com Justificativa</h4>
+            <p style="font-size:0.83rem; margin:0;">Treino no formato exato da prova (incluindo paternidade ABO/Rh e SPIKES).</p>
+          </div>
+          <div class="mini-card">
+            <h4>🩺 Mini-Casos Clínicos</h4>
+            <p style="font-size:0.83rem; margin:0;">Identificação das 10 síndromes e análise de heredogramas.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /* ========================================================================
+       1. DADOS DAS 10 SÍNDROMES DE IMPORTÂNCIA CLÍNICA
+       ======================================================================== */
+    const SYNDROMES = [
+      { id: "s1", name: "Síndrome de Turner", cat: "cromo", badge: "45,X • Monossomia", gene: "45,X (única monossomia viável; não disjunção meiótica)", mech: "Dessincronia vascular-linfática → higromas císticos; haploinsuficiência do gene SHOX.", clin: "Pescoço alado (cuello palmeado), tórax em escudo, baixa estatura, implantação baixa de orelhas/cabelo, disgenesia gonadal, risco de coarctação de aorta.", dx: "Cariótipo (45,X) • Translucência nucal no pré-natal.", man: "GH, reposição estrogênica, vigilância cardiovascular." },
+      { id: "s2", name: "Síndrome de Angelman", cat: "cromo", badge: "Cr. 15 • Imprinting", gene: "Deleção materna do gene UBE3A (cromossomo 15)", mech: "Imprinting genômico (perda da expressão materna ativa de UBE3A no cérebro).", clin: "Atraso neuromotor, fala ausente/mínima, ataxia ('marionete'), epilepsia (80%), paroxismos de riso e sorriso frequente, atração por água/brilho, insônia.", dx: "Teste de metilação / FISH / Microarray.", man: "Sintomático (antiepilépticos, fisioterapia, fonoaudiologia)." },
+      { id: "s3", name: "Alzheimer Precoce", cat: "auto", badge: "Autossômica Dominante", gene: "Gene APP (cromossomo 21 — associado à Síndrome de Down)", mech: "Sobre-expressão/acúmulo de placas beta-amiloide no córtex cerebral.", clin: "Início precoce (30–60 anos), deterioração progressiva e irreversível da memória, linguagem e funções executivas.", dx: "Clínico + neuroimagem + painel genético.", man: "Suporte multidisciplinar e manejo sintomático." },
+      { id: "s4", name: "Fenilcetonúria (PKU)", cat: "eim", badge: "AR • EIM Grupo 1", gene: "Gene PAH (cromossomo 12)", mech: "Deficiência de fenilalanina hidroxilase → não converte fenilalanina em tirosina → desmielinização + déficit de dopamina/serotonina.", clin: "Deficiência intelectual grave se não tratada, convulsões, odor característico de mofo/rato na urina.", dx: "Teste do Pezinho (prueba del talón).", man: "Dieta restrita em fenilalanina (SEM aspartame!) + suplementação de AA essenciais." },
+      { id: "s5", name: "Fibrose Cística", cat: "auto", badge: "AR • Cr. 7", gene: "CFTR (penetrância) + modificadores MBL2 e TGFB1 (gravidade)", mech: "Canal de Cl⁻/Na⁺ defeituoso → secreções espessas/viscosas em vias aéreas e pâncreas.", clin: "Infecções respiratórias recorrentes, insuficiência pancreática (esteatorreia e má absorção de vitaminas A, D, E, K).", dx: "Teste do Suor (Cl/Na elevado) e Teste do Pezinho.", man: "Fisioterapia respiratória, mucolíticos, broncodilatadores, reposição vitamínica." },
+      { id: "s6", name: "Síndrome de Marfan", cat: "auto", badge: "AD • Colagenose", gene: "Gene FBN1 (cromossomo 15 — fibrilina-1)", mech: "Hiperlaxidão do tecido conjuntivo por defeito na fibrilina-1.", clin: "Alta estatura, membros longos, escoliose, Ectopia Lentis (cristalino para cima/fora), aracnodactilia, Sinais de Walker-Murdoch (punho) e Steinberg (polegar), dilatação da raiz aórtica.", dx: "Critérios clínicos + ecocardiograma.", man: "Evitar esforço intenso, betabloqueadores (proteção aórtica)." },
+      { id: "s7", name: "Distrofia Muscular de Duchenne", cat: "x", badge: "Recessiva Ligada ao X", gene: "Gene DMD (ausência de distrofina)", mech: "Microlesões na membrana muscular → entrada maciça de Ca²⁺ → necrose substituída por fibrose e gordura.", clin: "Início 3–5 anos em meninos, quedas, panturrilhas pseudohipertrofiadas, Sinal de Gowers (escala o próprio corpo para levantar).", dx: "CK (creatinocinase) muito elevada + teste molecular.", man: "Corticoides, fisioterapia, suporte cardiorrespiratório." },
+      { id: "s8", name: "Deficiência de Biotinidase", cat: "eim", badge: "AR • EIM • Pezinho", gene: "Gene BTD (cromossomo 3)", mech: "Falha na reciclagem da biotina (Vitamina B7, cofator de carboxilases).", clin: "Hipotonia, atraso psicomotor, convulsões, dermatite, alopecia e dificuldade respiratória.", dx: "Teste do Pezinho.", man: "Biotina oral pela vida toda (prognóstico excelente se precoce!)." },
+      { id: "s9", name: "Síndrome de Down", cat: "cromo", badge: "Trissomia 21", gene: "Trissomia livre do 21 (~95% não disjunção; ~4% translocação robertsoniana)", mech: "Cópia extra do cromossomo 21 (inclui gene APP → risco de Alzheimer precoce).", clin: "Hipotonia, fendas palpebrais oblíquas, prega epicântica, língua protrusa, prega palmar única, cardiopatias congênitas (50%).", dx: "Cariótipo com Banda G.", man: "Acompanhamento multidisciplinar e cardiológico precoce." },
+      { id: "s10", name: "Síndrome de Klinefelter", cat: "cromo", badge: "47,XXY • Aneuploidia", gene: "47,XXY (não disjunção meiótica)", mech: "Lionização não inativa PAR1/PAR2 → sobre-expressão do gene SHOX (alta estatura) + fibrose testicular.", clin: "Estatura alta, hipogonadismo, testículos pequenos e endurecidos, ginecomastia, dificuldade verbal/executiva leve.", dx: "Cariótipo (47,XXY).", man: "Reposição de testosterona na puberdade e tamoxifeno (ginecomastia)." }
+    ];
+
+    /* ========================================================================
+       2. ESTADO PERSISTENTE (TEMA, ZOOM, MARCA-TEXTO, PROGRESSO)
+       ======================================================================== */
+    let fontScale = parseInt(localStorage.getItem('fg_zoom') || '100', 10);
+    let reviewed = JSON.parse(localStorage.getItem('fg_reviewed') || '{}');
+
+    function applyZoom(val) {
+      fontScale = Math.max(85, Math.min(135, val));
+      document.documentElement.style.setProperty('--font-scale', fontScale + '%');
+      document.getElementById('zoom-val').textContent = fontScale + '%';
+      localStorage.setItem('fg_zoom', fontScale);
+    }
+    applyZoom(fontScale);
+
+    document.getElementById('zoom-in').onclick = () => applyZoom(fontScale + 5);
+    document.getElementById('zoom-out').onclick = () => applyZoom(fontScale - 5);
+    document.getElementById('zoom-reset').onclick = () => applyZoom(100);
+
+    // Tema Escuro / Claro
+    const savedTheme = localStorage.getItem('fg_theme') || 'dark';
+    function setTheme(t) {
+      document.documentElement.setAttribute('data-theme', t);
+      document.getElementById('btn-theme').textContent = t === 'dark' ? '☀️ Claro' : '🌙 Escuro';
+      localStorage.setItem('fg_theme', t);
+    }
+    setTheme(savedTheme);
+    document.getElementById('btn-theme').onclick = () => {
+      const cur = document.documentElement.getAttribute('data-theme');
+      setTheme(cur === 'dark' ? 'light' : 'dark');
+    };
+
+    // Marca-Texto
+    const btnHl = document.getElementById('btn-highlight');
+    btnHl.onclick = () => {
+      document.body.classList.toggle('highlights-on');
+      btnHl.classList.toggle('active');
+    };
+
+    // Abas Principais
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === tabId));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.onclick = () => switchTab(btn.dataset.tab);
+    });
+
+    window.jumpToBlock = function(blockId) {
+      switchTab('tab-trilha');
+      setTimeout(() => {
+        const el = document.getElementById(blockId);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 120);
+    };
+
+    /* ========================================================================
+       3. ÍNDICE CRONOLÓGICO (DESKTOP + MOBILE DRAWER) E SCROLLSPY
+       ======================================================================== */
+    const blocks = Array.from(document.querySelectorAll('.block-card[id^="bloco-"]'));
+    const deskToc = document.getElementById('desktop-toc-list');
+    const mobToc = document.getElementById('mobile-toc-list');
+
+    blocks.forEach((b, idx) => {
+      const id = b.id;
+      const revId = 'b' + (idx + 1);
+      const html = `<li><a href="#${id}" class="toc-link" data-target="${id}" data-rev="${revId}"><span>${b.dataset.title}</span><span class="toc-check">✓</span></a></li>`;
+      deskToc.insertAdjacentHTML('beforeend', html);
+      mobToc.insertAdjacentHTML('beforeend', html);
+    });
+
+    // Mobile Drawer
+    const drawer = document.getElementById('mobile-drawer');
+    const backdrop = document.getElementById('drawer-backdrop');
+    function closeDrawer() { drawer.classList.remove('open'); backdrop.classList.remove('open'); }
+    document.getElementById('btn-mobile-drawer').onclick = () => { drawer.classList.add('open'); backdrop.classList.add('open'); };
+    document.getElementById('close-drawer').onclick = closeDrawer;
+    backdrop.onclick = closeDrawer;
+    mobToc.addEventListener('click', (e) => { if (e.target.closest('a')) { switchTab('tab-trilha'); closeDrawer(); } });
+
+    // Busca na Trilha
+    document.getElementById('trilha-search').addEventListener('input', (e) => {
+      const q = e.target.value.toLowerCase().trim();
+      blocks.forEach(b => {
+        b.style.display = (!q || b.textContent.toLowerCase().includes(q)) ? 'block' : 'none';
+      });
+    });
+
+    // Scrollspy + Barra de Progresso de Leitura
+    window.addEventListener('scroll', () => {
+      const docH = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docH > 0 ? Math.min(100, (window.scrollY / docH) * 100) : 0;
+      document.getElementById('reading-progress').style.width = pct + '%';
+
+      let currentId = blocks[0]?.id;
+      for (const b of blocks) {
+        if (b.getBoundingClientRect().top <= 180) currentId = b.id;
+      }
+      document.querySelectorAll('.toc-link').forEach(a => a.classList.toggle('active', a.dataset.target === currentId));
+    });
+
+    /* ========================================================================
+       4. PROGRESSO DE REVISÃO (11 BLOCOS + 10 SÍNDROMES = 21 ITENS)
+       ======================================================================== */
+    function updateProgressUI() {
+      const total = 21;
+      const count = Object.values(reviewed).filter(Boolean).length;
+      const pct = Math.round((count / total) * 100);
+      document.querySelectorAll('.prog-pct').forEach(el => el.textContent = pct + '%');
+      document.querySelectorAll('.progress-fill').forEach(el => el.style.width = pct + '%');
+      document.querySelectorAll('.prog-count').forEach(el => el.textContent = `${count} de ${total} itens revisados`);
+
+      document.querySelectorAll('.btn-review').forEach(btn => {
+        const isDone = !!reviewed[btn.dataset.id];
+        btn.classList.toggle('done', isDone);
+        btn.textContent = isDone ? '✓ Revisado!' : '✓ Marcar como revisado';
+      });
+      document.querySelectorAll('.toc-link').forEach(a => {
+        a.classList.toggle('done', !!reviewed[a.dataset.rev]);
+      });
+    }
+
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('.btn-review');
+      if (!btn) return;
+      const id = btn.dataset.id;
+      reviewed[id] = !reviewed[id];
+      localStorage.setItem('fg_reviewed', JSON.stringify(reviewed));
+      updateProgressUI();
+    });
+
+    /* ========================================================================
+       5. DIAGRAMAS INTERATIVOS E SIMULADORES
+       ======================================================================== */
+    // 5.1 Replicação DNA (7 Passos Sincronizados + Animação)
+    const repSteps = {
+      1: {
+        title: "① Helicase (Abre a Dupla Hélice)",
+        func: "Atua exatamente no vértice da bifurcação, rompendo as <strong>pontes de hidrogênio</strong> entre as bases nitrogenadas (A–T e G–C) e abrindo a forquilha de replicação (<span class='es-term'>horquilla</span>) da esquerda para a direita.",
+        detail: "Sem a helicase, a DNA polimerase não consegue acessar as fitas molde.",
+        tip: "Pense na helicase como o zíper que abre a dupla hélice para começar a cópia."
+      },
+      2: {
+        title: "② Topoisomerase / Girase (Alivia a Tensão)",
+        func: "Fica posicionada à frente da forquilha (sobre o DNA fechado) aliviando a <strong>força de torque / superenrolamento</strong>, impedindo que a dupla hélice volte a se enrolar e fechar.",
+        detail: "Garante estabilidade mecânica enquanto a helicase avança.",
+        tip: "Na aula, o Dr. Guilherme frisou: \"impede que o DNA gire e volte a se fechar\"."
+      },
+      3: {
+        title: "③ Proteínas RPA (Estabilizam as Fitas Simples)",
+        func: "Acoplam-se imediatamente aos trechos de fita simples recém-abertos, <strong>protegendo as extremidades</strong> contra degradação e evitando que as duas fitas se religuem antes da cópia.",
+        detail: "Atuam tanto na fita molde superior quanto na inferior perto da bifurcação.",
+        tip: "Resumo de prova: RPA = <strong>protege e estabiliza</strong> a fita aberta."
+      },
+      4: {
+        title: "④ Fita Leading + DNA Polimerase (Síntese Contínua 5' → 3')",
+        func: "A <strong>DNA Polimerase</strong> sempre sintetiza DNA novo no sentido <strong>5' → 3'</strong>. Como a fita molde superior corre em 3' → 5', a polimerase avança continuamente na mesma direção da helicase, de uma vez só.",
+        detail: "<em>Leading</em> vem do inglês <em>to lead</em> (liderar), pois ela lidera e é sintetizada mais rápido.",
+        tip: "Dica do Dr. Guilherme: <strong>não precisa decorar</strong> subtipos α, δ ou ε — basta saber <strong>DNA Polimerase</strong>!"
+      },
+      5: {
+        title: "⑤ RNA Primase & Primers (Âncoras 3'-OH)",
+        func: "Como a fita molde inferior (5' → 3') está invertida em relação à abertura, a DNA polimerase não consegue começar sozinha. A <strong>RNA Primase</strong> cria pequenos trechos de RNA chamados <strong>Primers</strong> que fornecem uma ponta 3'-OH livre.",
+        detail: "Cada novo segmento da fita atrasada precisa de um primer próprio para iniciar.",
+        tip: "Os primers funcionam como <strong>âncoras 3'-OH</strong> que depois são removidas para dar lugar ao DNA definitivo."
+      },
+      6: {
+        title: "⑥ Fita Lagging & Fragmentos de Okazaki (Síntese Descontínua)",
+        func: "Partindo dos primers, a DNA Polimerase sintetiza pequenos trechos no sentido 5' → 3' (oposto ao avanço da forquilha): os <strong>Fragmentos de Okazaki</strong>.",
+        detail: "Por exigir vários primers e trechos curtos, essa fita é descontínua e mais lenta.",
+        tip: "Mnemônico da aula: <strong>Lagging = lag de videogame</strong> (atrasada/lenta) → produz Fragmentos de Okazaki."
+      },
+      7: {
+        title: "⑦ DNA Ligase (Une os Fragmentos)",
+        func: "Depois que os primers de RNA são retirados e preenchidos com DNA, a <strong>DNA Ligase</strong> sela as junções (ligações fosfodiéster) unindo todos os Fragmentos de Okazaki em uma fita contínua.",
+        detail: "Etapa final que garante a integridade da nova fita atrasada.",
+        tip: "Impossível esquecer: <strong>Ligase = ligar</strong> (cola os fragmentos de Okazaki)."
+      }
+    };
+
+    let currentRepStep = 1;
+    let repTimer = null;
+
+    function setRepStep(step) {
+      currentRepStep = Number(step);
+      const data = repSteps[currentRepStep];
+
+      document.querySelectorAll('#rep-btns button').forEach(b => {
+        b.classList.toggle('active', Number(b.dataset.step) === currentRepStep);
+      });
+      document.querySelectorAll('#rep-fork-svg .rep-step-group').forEach(g => {
+        const isAct = Number(g.dataset.step) === currentRepStep;
+        g.classList.toggle('active', isAct);
+        g.classList.toggle('dimmed', !isAct);
+      });
+
+      document.getElementById('rep-counter').textContent = `Passo ${currentRepStep} de 7`;
+      document.getElementById('rep-desc').innerHTML = `
+        <div style="font-size:0.96rem; font-weight:800; color:var(--text-primary); margin-bottom:0.35rem;">${data.title}</div>
+        <p style="margin-bottom:0.4rem;">${data.func}</p>
+        <p style="margin-bottom:0; font-size:0.84rem; color:var(--text-muted);">${data.detail}</p>
+        <div class="rep-tip-box">💡 <strong>Dica do Dr. Guilherme:</strong> ${data.tip}</div>
+      `;
+    }
+
+    function stopRepPlay() {
+      if (repTimer) {
+        clearInterval(repTimer);
+        repTimer = null;
+      }
+      const playBtn = document.getElementById('rep-play');
+      if (playBtn) playBtn.textContent = '▶ Animar Passo a Passo';
+    }
+
+    document.getElementById('rep-btns').addEventListener('click', (e) => {
+      const b = e.target.closest('button'); if (!b) return;
+      stopRepPlay();
+      setRepStep(b.dataset.step);
+    });
+
+    document.getElementById('rep-fork-svg').addEventListener('click', (e) => {
+      const g = e.target.closest('.rep-step-group'); if (!g) return;
+      stopRepPlay();
+      setRepStep(g.dataset.step);
+    });
+
+    document.getElementById('rep-prev').onclick = () => {
+      stopRepPlay();
+      setRepStep(currentRepStep > 1 ? currentRepStep - 1 : 7);
+    };
+
+    document.getElementById('rep-next').onclick = () => {
+      stopRepPlay();
+      setRepStep(currentRepStep < 7 ? currentRepStep + 1 : 1);
+    };
+
+    document.getElementById('rep-play').onclick = function() {
+      if (repTimer) {
+        stopRepPlay();
+      } else {
+        this.textContent = '⏸ Pausar';
+        repTimer = setInterval(() => {
+          setRepStep(currentRepStep < 7 ? currentRepStep + 1 : 1);
+        }, 3500);
+      }
+    };
+
+    setRepStep(1);
+
+    // 5.2 Splicing Animado
+    let spliced = false;
+    document.getElementById('btn-run-splicing').onclick = function() {
+      spliced = !spliced;
+      this.textContent = spliced ? '↩️ Restaurar Pré-RNAm' : '✂️ Executar Splicing';
+      document.getElementById('int1').style.opacity = spliced ? '0' : '1';
+      document.getElementById('int2').style.opacity = spliced ? '0' : '1';
+      document.getElementById('ex2').setAttribute('x', spliced ? '204' : '311');
+      document.getElementById('ex2-t').setAttribute('x', spliced ? '259' : '366');
+      document.getElementById('ex3').setAttribute('x', spliced ? '318' : '532');
+      document.getElementById('ex3-t').setAttribute('x', spliced ? '373' : '587');
+      document.getElementById('polya').setAttribute('x', spliced ? '434' : '652');
+      document.getElementById('polya-t').setAttribute('x', spliced ? '478' : '696');
+      document.getElementById('splice-status-lbl').textContent = spliced
+        ? 'RNAm Maduro (Íntrons removidos pelo Spliceossomo! Pronto para sair do núcleo → Ribossomo):'
+        : 'Pré-RNAm (ainda dentro do núcleo — contém Íntrons "intrusos"):';
+    };
+
+    // 5.3 Simulador Punnett
+    const punnettData = {
+      comp: { h: ['A','a'], c: [['AA','Aa'],['Aa','aa']], info: "<strong>Dominância Completa:</strong> Genótipo <strong>1:2:1</strong> | Fenótipo <strong>3:1</strong> (75% dominante, 25% recessivo). Com sexo (ex: menino <code>aa</code>): <code>1/2 × 1/4 = 1/8 (12,5%)</code>." },
+      incomp: { h: ['A','a'], c: [['AA (Verm.)','Aa (Rosa)'],['Aa (Rosa)','aa (Branc.)']], info: "<strong>Dominância Incompleta:</strong> Heterozigoto cria fenótipo intermediário! Genótipo <strong>1:2:1</strong> | Fenótipo <strong>1:2:1</strong>." },
+      abo: { h: ['Iᴬ','i'], h2: ['Iᴮ','i'], c: [['IᴬIᴮ (AB)','Iᴬi (A)'],['Iᴮi (B)','ii (O)']], info: "<strong>Codominância ABO (Ai × Bi):</strong> 25% AB (codominante), 25% A, 25% B, 25% O." },
+      rh: { h: ['R','r'], c: [['RR (Rh+)','Rr (Rh+)'],['Rr (Rh+)','rr (Rh-)']], info: "<strong>Fator Rh (Rr × Rr):</strong> Pais Rh+ heterozigotos têm <strong>25% de chance</strong> de gerar filho <strong>Rh negativo (rr)</strong>!" }
+    };
+    function renderPunnett(key) {
+      const d = punnettData[key];
+      const rH = d.h2 || d.h;
+      document.getElementById('punnett-render').innerHTML = `
+        <table class="punnett-table">
+          <tr><th>×</th><th>${d.h[0]}</th><th>${d.h[1]}</th></tr>
+          <tr><th>${rH[0]}</th><td>${d.c[0][0]}</td><td>${d.c[0][1]}</td></tr>
+          <tr><th>${rH[1]}</th><td>${d.c[1][0]}</td><td>${d.c[1][1]}</td></tr>
+        </table>
+        <div>${d.info}</div>`;
+    }
+    renderPunnett('comp');
+    document.getElementById('punnett-mode-btns').addEventListener('click', (e) => {
+      const b = e.target.closest('button'); if (!b) return;
+      document.querySelectorAll('#punnett-mode-btns button').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      renderPunnett(b.dataset.pmode);
+    });
+
+    // 5.4 Simulador Talassemia Alfa & Beta
+    const alfaDeleted = [false, false, false, false];
+    const alfaMsgs = [
+      "<strong>100% de produção Alfa:</strong> Indivíduo Normal (0 deleções).",
+      "<strong>75% de produção Alfa (1 deleção):</strong> Portador silencioso (assintomático).",
+      "<strong>50% de produção Alfa (2 deleções):</strong> Traço Alfa-Talassêmico (anemia leve, ferritina normal).",
+      "<strong>25% de produção Alfa (3 deleções):</strong> Doença da <strong>Hemoglobina H (β₄)</strong> — esplenomegalia e icterícia.",
+      "<strong>0% de produção Alfa (4 deleções):</strong> <strong>Hidropsia Fetal / Hemoglobina de Bart (γ₄)</strong> — incompatível com a vida."
+    ];
+    document.getElementById('alfa-slots').addEventListener('click', (e) => {
+      const slot = e.target.closest('.gene-slot'); if (!slot) return;
+      const i = parseInt(slot.dataset.idx, 10);
+      alfaDeleted[i] = !alfaDeleted[i];
+      slot.classList.toggle('deleted', alfaDeleted[i]);
+      slot.querySelector('span').textContent = alfaDeleted[i] ? 'Deletado' : 'Ativo';
+      const cnt = alfaDeleted.filter(Boolean).length;
+      document.getElementById('alfa-out').innerHTML = alfaMsgs[cnt];
+    });
+
+    const betaMsgs = {
+      n: "<strong>β / β (Normal):</strong> Produção normal de cadeias beta-globina.",
+      min: "<strong>β / β+ ou β / β0 (Talassemia Beta Menor / Traço):</strong> Assintomática ou anemia leve microcítica com <strong>ferritina normal/alta</strong> e <strong>HbA2 &gt; 3,5%</strong>.",
+      int: "<strong>β+ / β+ (Talassemia Beta Intermédia):</strong> Anemia moderada (alelo β+ = <em>missense conservativa</em>).",
+      maj: "<strong>β0 / β0 (Talassemia Beta Maior / Anemia de Cooley):</strong> Ausência de produção beta → anemia grave dependente de transfusões."
+    };
+    document.getElementById('beta-presets').addEventListener('click', (e) => {
+      const b = e.target.closest('button'); if (!b) return;
+      document.querySelectorAll('#beta-presets button').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      document.getElementById('beta-out').innerHTML = betaMsgs[b.dataset.b];
+    });
+
+    // 5.5 Simulador Mitocondrial (SVG)
+    const mitoCoords = [[120,55],[175,45],[225,52],[375,48],[435,55],[480,85],[435,122],[375,128],[225,125],[145,115]];
+    function renderMito(pct) {
+      const mutCount = Math.round(pct / 10);
+      const g = document.getElementById('mito-organelles');
+      g.innerHTML = mitoCoords.map((pt, i) => {
+        const isMut = i < mutCount;
+        const col = isMut ? 'var(--accent-rose)' : 'var(--accent-emerald)';
+        return `<ellipse cx="${pt[0]}" cy="${pt[1]}" rx="16" ry="9" fill="${col}" opacity="0.85" transform="rotate(${(i*23)%60 - 30} ${pt[0]} ${pt[1]})"/>`;
+      }).join('');
+
+      const badge = document.getElementById('mito-pct-badge');
+      badge.textContent = `${pct}% Mutadas`;
+      badge.className = 'pill ' + (pct >= 60 ? 'pill-rose' : pct === 0 ? 'pill-emerald' : 'pill-amber');
+
+      let msg = '';
+      if (pct === 0) msg = '<strong>Homoplasmia Normal (0%):</strong> Todas as mitocôndrias são normais. Fenótipo saudável.';
+      else if (pct < 60) msg = `<strong>Heteroplasmia Assintomática (${pct}%):</strong> Mistura de mitocôndrias normais e mutadas, ainda <strong>abaixo do limiar (umbral)</strong>.`;
+      else if (pct < 100) msg = `<strong>⚠️ LIMIAR (UMBRAL) ULTRAPASSADO (${pct}%):</strong> Carga mutada suficiente para causar <strong>manifestação clínica neuromuscular</strong>!`;
+      else msg = '<strong>Homoplasmia Mutada (100%):</strong> Todas as mitocôndrias mutadas — quadro neuromuscular grave.';
+      document.getElementById('mito-out').innerHTML = msg;
+    }
+    renderMito(20);
+    document.getElementById('mito-slider').addEventListener('input', (e) => renderMito(parseInt(e.target.value, 10)));
+
+    // 5.6 Mutações Gênicas (SVG Interativo + Explicação Sincronizada)
+    const mutData = {
+      norm: {
+        badge: "Sequência Saudável — Códon alvo #2: TTC → AAG → Lisina",
+        badgeColor: "var(--accent-emerald)",
+        badgeSoft: "var(--accent-emerald-soft)",
+        dna: [
+          { b:"TAC", st:"ok" },
+          { b:"TTC", st:"focus" },
+          { b:"GGA", st:"ok" },
+          { b:"CTT", st:"ok" }
+        ],
+        rna: [
+          { b:"AUG", st:"ok" },
+          { b:"AAG", st:"focus" },
+          { b:"CCU", st:"ok" },
+          { b:"GAA", st:"ok" }
+        ],
+        aa: [
+          { label:"Met (Start)", st:"ok" },
+          { label:"Lisina (Lys)", st:"focus" },
+          { label:"Prolina (Pro)", st:"ok" },
+          { label:"Ác. Glutâmico (Glu)", st:"ok" }
+        ],
+        text: "<strong>Referência (Normal):</strong> DNA <code>TTC</code> → RNAm <code>AAG</code> → Aminoácido: <strong>Lisina (Lys)</strong>. Os 4 códons são lidos normalmente, gerando uma proteína íntegra."
+      },
+      silent: {
+        badge: "Base mudou (C→T), mas Aminoácido IGUAL! Proteína 100% normal",
+        badgeColor: "var(--accent-amber)",
+        badgeSoft: "var(--accent-amber-soft)",
+        dna: [
+          { b:"TAC", st:"ok" },
+          { b:"TTT", st:"warn", mutIdx:2 },
+          { b:"GGA", st:"ok" },
+          { b:"CTT", st:"ok" }
+        ],
+        rna: [
+          { b:"AUG", st:"ok" },
+          { b:"AAA", st:"warn", mutIdx:2 },
+          { b:"CCU", st:"ok" },
+          { b:"GAA", st:"ok" }
+        ],
+        aa: [
+          { label:"Met (Start)", st:"ok" },
+          { label:"Lisina (Lys) ✓", st:"ok" },
+          { label:"Prolina (Pro)", st:"ok" },
+          { label:"Ác. Glutâmico (Glu)", st:"ok" }
+        ],
+        text: "<strong>1. Silenciosa (Silent):</strong> DNA <code>TTT</code> → RNAm <code>AAA</code> → Continua codificando <strong>Lisina (Lys)</strong>! Muda a 3ª base, mas o código genético é degenerado e <strong>NÃO altera o aminoácido</strong>."
+      },
+      miss: {
+        badge: "Troca 1 aminoácido (ex: conservativa β+ ou não-conservativa)",
+        badgeColor: "var(--accent-amber)",
+        badgeSoft: "var(--accent-amber-soft)",
+        dna: [
+          { b:"TAC", st:"ok" },
+          { b:"TCC", st:"warn", mutIdx:1 },
+          { b:"GGA", st:"ok" },
+          { b:"CTT", st:"ok" }
+        ],
+        rna: [
+          { b:"AUG", st:"ok" },
+          { b:"AGG", st:"warn", mutIdx:1 },
+          { b:"CCU", st:"ok" },
+          { b:"GAA", st:"ok" }
+        ],
+        aa: [
+          { label:"Met (Start)", st:"ok" },
+          { label:"Arginina (Arg) !", st:"warn" },
+          { label:"Prolina (Pro)", st:"ok" },
+          { label:"Ác. Glutâmico (Glu)", st:"ok" }
+        ],
+        text: "<strong>2. Missense (Sentido alterado):</strong> DNA <code>TCC</code> → RNAm <code>AGG</code> → Troca Lisina por <strong>Arginina (Arg)</strong>, mantendo os demais aminoácidos intactos. Pode ser <em>conservativa</em> (ex: alelo β+ na Talassemia) ou <em>não-conservativa</em> (perde função)."
+      },
+      non: {
+        badge: "✕ Códon STOP Prematuro — Proteína Truncada / Interrompida!",
+        badgeColor: "var(--accent-rose)",
+        badgeSoft: "var(--accent-rose-soft)",
+        dna: [
+          { b:"TAC", st:"ok" },
+          { b:"ATC", st:"err", mutIdx:0 },
+          { b:"GGA", st:"dim" },
+          { b:"CTT", st:"dim" }
+        ],
+        rna: [
+          { b:"AUG", st:"ok" },
+          { b:"UAG", st:"err", mutIdx:0 },
+          { b:"CCU", st:"dim" },
+          { b:"GAA", st:"dim" }
+        ],
+        aa: [
+          { label:"Met (Start)", st:"ok" },
+          { label:"STOP (Parada)", st:"stop" },
+          { label:"✕ Não traduzido", st:"dim" },
+          { label:"✕ Truncada", st:"dim" }
+        ],
+        text: "<strong>3. Nonsense (Sem sentido):</strong> DNA <code>ATC</code> → RNAm <code>UAG</code> → Cria um <strong>códon de parada (STOP)</strong> prematuro! A tradução é interrompida no 2º códon e os aminoácidos seguintes não são produzidos."
+      },
+      frame: {
+        badge: "→→ Inserção (+C) — Marco de leitura deslocado! Efeito cascata",
+        badgeColor: "var(--accent-rose)",
+        badgeSoft: "var(--accent-rose-soft)",
+        insertTag: true,
+        dna: [
+          { b:"TAC", st:"ok" },
+          { b:"CTT", st:"err", mutIdx:0 },
+          { b:"CGG", st:"err" },
+          { b:"ACT", st:"err" }
+        ],
+        rna: [
+          { b:"AUG", st:"ok" },
+          { b:"GAA", st:"err" },
+          { b:"GCC", st:"err" },
+          { b:"UGA", st:"err" }
+        ],
+        aa: [
+          { label:"Met (Start)", st:"ok" },
+          { label:"Glu (alterado!)", st:"err" },
+          { label:"Ala (alterado!)", st:"err" },
+          { label:"STOP precoce!", st:"stop" }
+        ],
+        text: "<strong>4. Frameshift (Marco de leitura):</strong> A inserção de 1 base <code>+C</code> antes do 2º códon desloca TODOS os tripletos dali para frente (<code>CTT | CGG | ACT</code> → <code>GAA | GCC | UGA</code>), alterando todos os aminoácidos seguintes até um STOP precoce!"
+      }
+    };
+
+    function renderMutSvg(key) {
+      const d = mutData[key];
+      const svg = document.getElementById('mut-svg');
+      const cols = [235, 395, 555, 715];
+      const colW = 132;
+
+      const styleFor = (st) => {
+        if (st === 'focus') return { fill: 'var(--accent-cyan-soft)', stroke: 'var(--accent-cyan)', txt: 'var(--accent-cyan)' };
+        if (st === 'warn')  return { fill: 'var(--accent-amber-soft)', stroke: 'var(--accent-amber)', txt: 'var(--accent-amber)' };
+        if (st === 'err')   return { fill: 'var(--accent-rose-soft)', stroke: 'var(--accent-rose)', txt: 'var(--accent-rose)' };
+        if (st === 'stop')  return { fill: 'var(--accent-rose)', stroke: 'var(--accent-rose)', txt: '#ffffff' };
+        if (st === 'dim')   return { fill: 'transparent', stroke: 'var(--border-strong)', txt: 'var(--svg-muted)', dash: '5 4' };
+        return { fill: 'var(--accent-emerald-soft)', stroke: 'var(--accent-emerald)', txt: 'var(--accent-emerald)' };
+      };
+
+      let out = `
+        <defs>
+          <marker id="mut-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-muted)"/>
+          </marker>
+        </defs>
+        <!-- Badge Superior de Status -->
+        <rect x="168" y="10" width="615" height="28" rx="14" fill="${d.badgeSoft}" stroke="${d.badgeColor}" stroke-width="1.4"/>
+        <text x="475" y="28" text-anchor="middle" fill="${d.badgeColor}" font-size="12" font-weight="800">${d.badge}</text>
+
+        <!-- Rótulos das 3 Fileiras à esquerda -->
+        <text x="16" y="70" fill="var(--svg-dna-top)" font-size="12" font-weight="800">DNA Molde</text>
+        <text x="16" y="85" fill="var(--svg-muted)" font-size="10.5" font-weight="700">(3' → 5')</text>
+
+        <text x="16" y="148" fill="var(--accent-cyan)" font-size="12" font-weight="800">RNAm</text>
+        <text x="16" y="163" fill="var(--svg-muted)" font-size="10.5" font-weight="700">(5' → 3')</text>
+
+        <text x="16" y="226" fill="var(--accent-emerald)" font-size="12" font-weight="800">Proteína</text>
+        <text x="16" y="241" fill="var(--svg-muted)" font-size="10.5" font-weight="700">(Aminoácidos)</text>
+      `;
+
+      // Tag de inserção +C no Frameshift
+      if (d.insertTag) {
+        out += `
+          <rect x="307" y="42" width="32" height="18" rx="9" fill="var(--accent-rose)"/>
+          <text x="323" y="54" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="900">+C</text>
+        `;
+      }
+
+      // Ligações peptídicas entre cápsulas de aminoácidos (Fileira 3)
+      for (let i = 0; i < 3; i++) {
+        const isCut = (d.aa[i].st === 'stop' || d.aa[i + 1].st === 'dim');
+        out += `<line x1="${cols[i] + colW/2}" y1="228" x2="${cols[i+1] - colW/2}" y2="228" stroke="${isCut ? 'var(--accent-rose)' : 'var(--svg-muted)'}" stroke-width="2.5" ${isCut ? 'stroke-dasharray="4 3"' : ''}/>`;
+      }
+
+      // Renderiza os 4 códons em 3 fileiras
+      for (let i = 0; i < 4; i++) {
+        const cx = cols[i];
+        const x0 = cx - colW / 2;
+        const dnaS = styleFor(d.dna[i].st);
+        const rnaS = styleFor(d.rna[i].st);
+        const aaS  = styleFor(d.aa[i].st);
+
+        // Número do códon
+        out += `<text x="${cx}" y="53" text-anchor="middle" fill="var(--svg-muted)" font-size="10" font-weight="700">Códon #${i + 1}</text>`;
+
+        // Fileira 1: DNA
+        out += `<rect x="${x0}" y="58" width="${colW}" height="34" rx="8" fill="${dnaS.fill}" stroke="${dnaS.stroke}" stroke-width="2" ${dnaS.dash ? `stroke-dasharray="${dnaS.dash}"` : ''}/>`;
+        out += `<text x="${cx}" y="80" text-anchor="middle" fill="${dnaS.txt}" font-size="14" font-weight="900" letter-spacing="3">${d.dna[i].b}</text>`;
+
+        // Seta Transcrição
+        out += `<line x1="${cx}" y1="95" x2="${cx}" y2="128" stroke="var(--svg-muted)" stroke-width="1.8" marker-end="url(#mut-arr)"/>`;
+
+        // Fileira 2: RNAm
+        out += `<rect x="${x0}" y="134" width="${colW}" height="34" rx="8" fill="${rnaS.fill}" stroke="${rnaS.stroke}" stroke-width="2" ${rnaS.dash ? `stroke-dasharray="${rnaS.dash}"` : ''}/>`;
+        out += `<text x="${cx}" y="156" text-anchor="middle" fill="${rnaS.txt}" font-size="14" font-weight="900" letter-spacing="3">${d.rna[i].b}</text>`;
+
+        // Seta Tradução
+        out += `<line x1="${cx}" y1="171" x2="${cx}" y2="204" stroke="var(--svg-muted)" stroke-width="1.8" marker-end="url(#mut-arr)"/>`;
+
+        // Fileira 3: Proteína (Cápsula AA)
+        out += `<rect x="${x0}" y="210" width="${colW}" height="36" rx="18" fill="${aaS.fill}" stroke="${aaS.stroke}" stroke-width="2.2" ${aaS.dash ? `stroke-dasharray="${aaS.dash}"` : ''}/>`;
+        out += `<text x="${cx}" y="232" text-anchor="middle" fill="${aaS.txt}" font-size="11.2" font-weight="800">${d.aa[i].label}</text>`;
+      }
+
+      svg.innerHTML = out;
+      document.getElementById('mut-out').innerHTML = d.text;
+    }
+
+    renderMutSvg('norm');
+    document.getElementById('mut-btns').addEventListener('click', (e) => {
+      const b = e.target.closest('button'); if (!b) return;
+      document.querySelectorAll('#mut-btns button').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      renderMutSvg(b.dataset.mut);
+    });
+
+    // 5.7 Painel Epigenético
+    const epiState = { metil: false, acet: true, mirna: false };
+    function updateEpi() {
+      const active = !epiState.metil && epiState.acet && !epiState.mirna;
+      const pill = document.getElementById('epi-status-pill');
+      pill.textContent = active ? 'GENE ATIVO (Produzindo Proteína)' : 'GENE SILENCIADO / BLOQUEADO';
+      pill.className = 'pill ' + (active ? 'pill-emerald' : 'pill-rose');
+
+      let reasons = [];
+      if (epiState.metil) reasons.push('Metilação nas ilhas CpG travou o promotor');
+      if (!epiState.acet) reasons.push('Sem acetilação, a cromatina permanece fechada/enrolada');
+      if (epiState.mirna) reasons.push('miRNA bloqueou a tradução do RNAm no citoplasma');
+      document.getElementById('epi-out').innerHTML = active
+        ? '<strong>Status:</strong> Cromatina aberta (acetilada), promotor desmetilado e sem bloqueio por miRNA → <strong>Proteína sendo produzida normalmente</strong>.'
+        : '<strong>Motivo do silenciamento:</strong> ' + reasons.join(' • ') + '.';
+    }
+    updateEpi();
+    document.getElementById('sw-metil').onclick = function() {
+      epiState.metil = !epiState.metil;
+      this.textContent = epiState.metil ? 'Metilado (-CH₃)' : 'Desligado';
+      this.className = 'toggle-btn ' + (epiState.metil ? 'on-red' : '');
+      updateEpi();
+    };
+    document.getElementById('sw-acet').onclick = function() {
+      epiState.acet = !epiState.acet;
+      this.textContent = epiState.acet ? 'Ativada' : 'Desativada';
+      this.className = 'toggle-btn ' + (epiState.acet ? 'on-green' : '');
+      updateEpi();
+    };
+    document.getElementById('sw-mirna').onclick = function() {
+      epiState.mirna = !epiState.mirna;
+      this.textContent = epiState.mirna ? 'Bloqueando' : 'Desligado';
+      this.className = 'toggle-btn ' + (epiState.mirna ? 'on-red' : '');
+      updateEpi();
+    };
+
+    // 5.8 Simulador SRY (Fluxograma Interativo em 4 Colunas SVG + Clique por Etapa)
+    const sryScenarios = {
+      xy: {
+        title: "46,XY Normal (Via Ativa — SRY+)",
+        summary: "<strong>46,XY Normal (Via Ativa — SRY+):</strong> Gônada → <strong>Testículos</strong>. <strong>AMH</strong> regride ductos de Müller; <strong>Testosterona</strong> desenvolve ductos de Wolff (genitália interna masculina); <strong>DHT</strong> forma genitália externa masculina.",
+        c1: { karyo:"46,XY", sry:"SRY+ (Yp11.32)", via:"Via Ativa (abaixo PAR1)", st:"ok" },
+        c2: { gonad:"Testículos", sub:"Medula desenvolve", st:"ok" },
+        c3: [
+          { name:"AMH (Antimülleriano)", val:"Ativo ✓", st:"ok" },
+          { name:"Testosterona", val:"Ativa ✓", st:"ok" },
+          { name:"DHT", val:"Ativa ✓", st:"ok" }
+        ],
+        c4: [
+          { name:"Ductos de Müller", val:"✕ Regredidos (por AMH)", st:"dim" },
+          { name:"Ductos de Wolff", val:"Desenvolvidos ✓", sub:"Epidídimo, Deferente, Ves. Seminal", st:"ok" },
+          { name:"Genitália Externa", val:"Masculina ✓", sub:"Ação da DHT", st:"ok" }
+        ]
+      },
+      xx: {
+        title: "46,XX Normal (Via Passiva — SRY-)",
+        summary: "<strong>46,XX Normal (Via Passiva — SRY-):</strong> Gônada → <strong>Ovários</strong>. Sem AMH/Testosterona/DHT: ductos de <strong>Müller</strong> formam trompas, útero e 1/3 superior da vagina; Wolff regride; genitália externa feminina.",
+        c1: { karyo:"46,XX", sry:"SRY− (Ausente)", via:"Via Passiva (Padrão)", st:"cyan" },
+        c2: { gonad:"Ovários", sub:"Córtex desenvolve", st:"cyan" },
+        c3: [
+          { name:"AMH (Antimülleriano)", val:"Ausente", st:"dim" },
+          { name:"Testosterona", val:"Ausente", st:"dim" },
+          { name:"DHT", val:"Ausente", st:"dim" }
+        ],
+        c4: [
+          { name:"Ductos de Müller", val:"Desenvolvidos ✓", sub:"Trompas, Útero e 1/3 sup. vagina", st:"cyan" },
+          { name:"Ductos de Wolff", val:"✕ Regredidos (sem Testo)", st:"dim" },
+          { name:"Genitália Externa", val:"Feminina ✓", sub:"Via passiva (sem DHT)", st:"cyan" }
+        ]
+      },
+      morris: {
+        title: "Síndrome de Morris (46,XY Insensível aos Andrógenos)",
+        summary: "<strong>Síndrome de Morris (46,XY Insensível aos Andrógenos):</strong> SRY+ forma <strong>testículos internos</strong> que produzem AMH (regride Müller → <strong>SEM útero/trompas</strong>) e Testosterona, MAS receptores não respondem → <strong>fenótipo externo feminino</strong> e vagina em fundo cego.",
+        c1: { karyo:"46,XY", sry:"SRY+ (Yp11.32)", via:"Genética Masculina", st:"warn" },
+        c2: { gonad:"Testículos Internos", sub:"Intra-abdominais / inguinais", st:"warn" },
+        c3: [
+          { name:"AMH (Antimülleriano)", val:"Ativo ✓ (funciona!)", st:"ok" },
+          { name:"Testosterona", val:"✕ Receptor Insensível", st:"err" },
+          { name:"DHT", val:"✕ Receptor Insensível", st:"err" }
+        ],
+        c4: [
+          { name:"Ductos de Müller", val:"✕ Regredidos (SEM útero/trompas!)", st:"err" },
+          { name:"Ductos de Wolff", val:"✕ Regredidos (sem ação Testo)", st:"dim" },
+          { name:"Genitália Externa", val:"Feminina + Fundo Cego !", sub:"Sem ação da DHT", st:"warn" }
+        ]
+      }
+    };
+
+    const sryColTips = {
+      1: "<strong>Etapa 1 — Genética (Gene SRY):</strong> O gene <strong>SRY</strong> fica no braço curto do cromossomo Y (<code>Yp11.32</code>), logo abaixo da região pseudoautossômica <strong>PAR1</strong>. Com SRY = Via Ativa; Sem SRY = Via Passiva.",
+      2: "<strong>Etapa 2 — Estágio Indiferenciado (#PerguntaDeProva):</strong> Antes da diferenciação existem <strong>3 estruturas</strong>: 1) Gônadas indiferenciadas (córtex + medula); 2) Ductos de Müller (<em>Müller = Mulher</em>); 3) Ductos de Wolff (masculino).",
+      3: "<strong>Etapa 3 — Hormônios & Receptores:</strong> <strong>AMH</strong> regride Müller; <strong>Testosterona</strong> desenvolve Wolff; <strong>DHT</strong> forma genitália externa masculina. Na <strong>Síndrome de Morris</strong>, o AMH funciona normalmente, mas os receptores de Testosterona e DHT são insensíveis!",
+      4: "<strong>Etapa 4 — Estruturas Finais:</strong> Por que a paciente com <strong>Síndrome de Morris</strong> não tem útero nem trompas? Porque seus testículos internos produzem <strong>AMH ativo</strong>, que regride os ductos de Müller!"
+    };
+
+    let currentSryKey = 'xy';
+    let selectedSryCol = null;
+
+    function renderSrySvg(key) {
+      currentSryKey = key;
+      const d = sryScenarios[key];
+      const svg = document.getElementById('sry-svg');
+
+      const stStyle = (st) => {
+        if (st === 'ok')   return { fill:'var(--accent-emerald-soft)', stroke:'var(--accent-emerald)', txt:'var(--accent-emerald)' };
+        if (st === 'cyan') return { fill:'var(--accent-cyan-soft)', stroke:'var(--accent-cyan)', txt:'var(--accent-cyan)' };
+        if (st === 'warn') return { fill:'var(--accent-amber-soft)', stroke:'var(--accent-amber)', txt:'var(--accent-amber)' };
+        if (st === 'err')  return { fill:'var(--accent-rose-soft)', stroke:'var(--accent-rose)', txt:'var(--accent-rose)' };
+        return { fill:'transparent', stroke:'var(--border-strong)', txt:'var(--svg-muted)', dash:'5 4' };
+      };
+
+      const s1 = stStyle(d.c1.st);
+      const s2 = stStyle(d.c2.st);
+
+      let out = `
+        <defs>
+          <marker id="sry-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-cyan)"/>
+          </marker>
+        </defs>
+
+        <!-- Setas conectando as 4 colunas -->
+        <line x1="186" y1="162" x2="216" y2="162" stroke="var(--accent-cyan)" stroke-width="2.4" marker-end="url(#sry-arr)"/>
+        <line x1="398" y1="162" x2="428" y2="162" stroke="var(--accent-cyan)" stroke-width="2.4" marker-end="url(#sry-arr)"/>
+        <line x1="628" y1="102" x2="656" y2="102" stroke="var(--accent-cyan)" stroke-width="2" marker-end="url(#sry-arr)"/>
+        <line x1="628" y1="172" x2="656" y2="172" stroke="var(--accent-cyan)" stroke-width="2" marker-end="url(#sry-arr)"/>
+        <line x1="628" y1="242" x2="656" y2="242" stroke="var(--accent-cyan)" stroke-width="2" marker-end="url(#sry-arr)"/>
+
+        <!-- COLUNA 1: GENÉTICA / SRY -->
+        <g class="sry-col ${selectedSryCol===1?'active':''}" data-scol="1">
+          <rect class="sry-col-frame" x="14" y="14" width="170" height="288" rx="12" fill="var(--bg-card)" stroke="var(--border-subtle)" stroke-width="1.5"/>
+          <text x="99" y="36" text-anchor="middle" fill="var(--svg-muted)" font-size="10.5" font-weight="800">1. GENÉTICA / SRY</text>
+          <rect x="28" y="100" width="142" height="122" rx="10" fill="${s1.fill}" stroke="${s1.stroke}" stroke-width="2.2"/>
+          <text x="99" y="136" text-anchor="middle" fill="${s1.txt}" font-size="20" font-weight="900">${d.c1.karyo}</text>
+          <text x="99" y="164" text-anchor="middle" fill="var(--svg-text)" font-size="12" font-weight="800">${d.c1.sry}</text>
+          <text x="99" y="186" text-anchor="middle" fill="var(--svg-muted)" font-size="10.5" font-weight="600">${d.c1.via}</text>
+        </g>
+
+        <!-- COLUNA 2: GÔNADA INDIFERENCIADA -> DIFERENCIADA -->
+        <g class="sry-col ${selectedSryCol===2?'active':''}" data-scol="2">
+          <rect class="sry-col-frame" x="224" y="14" width="172" height="288" rx="12" fill="var(--bg-card)" stroke="var(--border-subtle)" stroke-width="1.5"/>
+          <text x="310" y="36" text-anchor="middle" fill="var(--svg-muted)" font-size="10.5" font-weight="800">2. GÔNADA</text>
+          <rect x="238" y="54" width="144" height="58" rx="9" fill="var(--bg-elevated)" stroke="var(--border-strong)" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <text x="310" y="78" text-anchor="middle" fill="var(--svg-text)" font-size="11" font-weight="800">Gônada Indiferenciada</text>
+          <text x="310" y="96" text-anchor="middle" fill="var(--svg-muted)" font-size="10" font-weight="600">(Córtex + Medula)</text>
+          <line x1="310" y1="115" x2="310" y2="148" stroke="var(--accent-cyan)" stroke-width="2" marker-end="url(#sry-arr)"/>
+          <rect x="238" y="156" width="144" height="92" rx="10" fill="${s2.fill}" stroke="${s2.stroke}" stroke-width="2.2"/>
+          <text x="310" y="196" text-anchor="middle" fill="${s2.txt}" font-size="13.5" font-weight="900">${d.c2.gonad}</text>
+          <text x="310" y="218" text-anchor="middle" fill="var(--svg-muted)" font-size="10.5" font-weight="600">${d.c2.sub}</text>
+        </g>
+
+        <!-- COLUNA 3: HORMÔNIOS & RECEPTORES -->
+        <g class="sry-col ${selectedSryCol===3?'active':''}" data-scol="3">
+          <rect class="sry-col-frame" x="436" y="14" width="190" height="288" rx="12" fill="var(--bg-card)" stroke="var(--border-subtle)" stroke-width="1.5"/>
+          <text x="531" y="36" text-anchor="middle" fill="var(--svg-muted)" font-size="10.5" font-weight="800">3. HORMÔNIOS / RECEPT.</text>
+          ${d.c3.map((h, i) => {
+            const st = stStyle(h.st);
+            const y = 72 + i * 70;
+            return `
+              <rect x="448" y="${y}" width="166" height="58" rx="10" fill="${st.fill}" stroke="${st.stroke}" stroke-width="2" ${st.dash ? `stroke-dasharray="${st.dash}"` : ''}/>
+              <text x="531" y="${y + 23}" text-anchor="middle" fill="var(--svg-text)" font-size="11.2" font-weight="800">${h.name}</text>
+              <text x="531" y="${y + 42}" text-anchor="middle" fill="${st.txt}" font-size="11" font-weight="800">${h.val}</text>
+            `;
+          }).join('')}
+        </g>
+
+        <!-- COLUNA 4: ESTRUTURAS FINAIS -->
+        <g class="sry-col ${selectedSryCol===4?'active':''}" data-scol="4">
+          <rect class="sry-col-frame" x="664" y="14" width="202" height="288" rx="12" fill="var(--bg-card)" stroke="var(--border-subtle)" stroke-width="1.5"/>
+          <text x="765" y="36" text-anchor="middle" fill="var(--svg-muted)" font-size="10.5" font-weight="800">4. ESTRUTURAS FINAIS</text>
+          ${d.c4.map((f, i) => {
+            const st = stStyle(f.st);
+            const y = 72 + i * 70;
+            return `
+              <rect x="676" y="${y}" width="178" height="58" rx="10" fill="${st.fill}" stroke="${st.stroke}" stroke-width="2" ${st.dash ? `stroke-dasharray="${st.dash}"` : ''}/>
+              <text x="765" y="${y + 20}" text-anchor="middle" fill="var(--svg-text)" font-size="11" font-weight="800">${f.name}</text>
+              <text x="765" y="${y + 37}" text-anchor="middle" fill="${st.txt}" font-size="10.5" font-weight="800">${f.val}</text>
+              ${f.sub ? `<text x="765" y="${y + 51}" text-anchor="middle" fill="var(--svg-muted)" font-size="9.2" font-weight="600">${f.sub}</text>` : ''}
+            `;
+          }).join('')}
+        </g>
+      `;
+
+      svg.innerHTML = out;
+      const tipHtml = selectedSryCol
+        ? `<div class="rep-tip-box">💡 ${sryColTips[selectedSryCol]}</div>`
+        : `<div class="rep-tip-box">👆 <strong>Dica interativa:</strong> Clique em qualquer uma das 4 colunas do fluxograma acima para revisar os detalhes que caem na prova.</div>`;
+      document.getElementById('sry-out').innerHTML = `<div>${d.summary}</div>${tipHtml}`;
+    }
+
+    renderSrySvg('xy');
+    document.getElementById('sry-btns').addEventListener('click', (e) => {
+      const b = e.target.closest('button'); if (!b) return;
+      document.querySelectorAll('#sry-btns button').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      renderSrySvg(b.dataset.sry);
+    });
+    document.getElementById('sry-svg').addEventListener('click', (e) => {
+      const col = e.target.closest('.sry-col'); if (!col) return;
+      const n = Number(col.dataset.scol);
+      selectedSryCol = (selectedSryCol === n) ? null : n;
+      renderSrySvg(currentSryKey);
+    });
+
+    // 5.9 Heredograma Interativo (6 Padrões em SVG + Inspeção + Modo Desafio) & SPIKES
+    const HER_DATA = {
+      ar: {
+        name: "Autossômica Recessiva",
+        summary: "Pula gerações (<strong>padrão horizontal</strong>); pais sãos (portadores heterozigotos) geram filhos afetados de <strong>ambos os sexos</strong>; união consanguínea (linha dupla <code>=</code>) aumenta muito o risco.",
+        examples: "Fenilcetonúria (PKU), Fibrose Cística, Anemia Falciforme, Síndrome de Hurler (MPS I), Deficiência de Biotinidase.",
+        killerTip: "Pais fenotipicamente sãos tendo filho(a) afetado(a) + linha dupla de consanguinidade = grita Autossômica Recessiva!",
+        nodes: [
+          { id:"I-1", x:310, y:52, sex:"M", aff:false, geno:"Aa", pheno:"Não afetado (portador)", note:"Transmitiu o alelo recessivo 'a' para a geração II mesmo sendo clinicamente são." },
+          { id:"I-2", x:450, y:52, sex:"F", aff:false, geno:"Aa", pheno:"Não afetada (portadora)", note:"Portadora silenciosa; a doença 'pula' a geração I e II." },
+          { id:"II-1", x:180, y:152, sex:"F", aff:false, geno:"A_", pheno:"Não afetada", note:"Pode ser AA ou Aa, pois não manifesta o fenótipo recessivo." },
+          { id:"II-2", x:330, y:152, sex:"M", aff:false, geno:"Aa", pheno:"Não afetado (portador)", note:"Obrigatório ser Aa: é são, mas teve filhos afetados (aa) na geração III." },
+          { id:"II-3", x:450, y:152, sex:"F", aff:false, geno:"Aa", pheno:"Não afetada (portadora)", note:"União consanguínea (linha dupla =) com II-2 aumenta a chance de ambos carregarem o mesmo alelo 'a'." },
+          { id:"III-1", x:280, y:255, sex:"F", aff:true, proband:true, geno:"aa", pheno:"Afetada (Caso Índice ↗)", note:"Pista de ouro: mulher afetada filha de pais sãos descarta herança dominante e ligada ao X recessiva!" },
+          { id:"III-2", x:390, y:255, sex:"M", aff:false, geno:"A_", pheno:"Não afetado", note:"Herdou pelo menos um alelo dominante 'A' (chance de 2/3 de ser portador Aa)." },
+          { id:"III-3", x:500, y:255, sex:"M", aff:true, geno:"aa", pheno:"Afetado", note:"Afeta ambos os sexos (III-1 mulher e III-3 homem) em padrão horizontal." }
+        ],
+        marriages: [
+          { a:"I-1", b:"I-2", consang:false },
+          { a:"II-2", b:"II-3", consang:true }
+        ],
+        sibships: [
+          { a:"I-1", b:"I-2", kids:["II-1","II-2"] },
+          { a:"II-2", b:"II-3", kids:["III-1","III-2","III-3"] }
+        ]
+      },
+      ad: {
+        name: "Autossômica Dominante",
+        summary: "Aparece em <strong>todas as gerações (padrão vertical)</strong>; afeta homens e mulheres igualmente (~50% dos filhos de um afetado); todo afetado tem pelo menos um genitor afetado.",
+        examples: "Síndrome de Marfan, Alzheimer Precoce (APP), Doença de Huntington.",
+        killerTip: "Transmissão direta <strong>pai afetado → filho homem afetado</strong> (II-3 → III-3) descarta imediatamente herança ligada ao X!",
+        nodes: [
+          { id:"I-1", x:310, y:52, sex:"M", aff:true, geno:"Aa", pheno:"Afetado", note:"Geração I afetada inicia o padrão vertical contínuo." },
+          { id:"I-2", x:450, y:52, sex:"F", aff:false, geno:"aa", pheno:"Não afetada", note:"Homozigota recessiva (aa), não transmite a doença." },
+          { id:"II-1", x:180, y:152, sex:"F", aff:true, geno:"Aa", pheno:"Afetada", note:"Herdou o alelo dominante 'A' do pai I-1." },
+          { id:"II-2", x:310, y:152, sex:"M", aff:false, geno:"aa", pheno:"Não afetado", note:"Indivíduo não afetado em herança AD é sempre aa e não passa a doença adiante." },
+          { id:"II-3", x:440, y:152, sex:"M", aff:true, geno:"Aa", pheno:"Afetado", note:"Transmite o alelo dominante para ~50% de seus filhos, independentemente do sexo." },
+          { id:"II-4", x:560, y:152, sex:"F", aff:false, geno:"aa", pheno:"Não afetada", note:"Parceira sã (aa)." },
+          { id:"III-1", x:390, y:255, sex:"F", aff:true, proband:true, geno:"Aa", pheno:"Afetada (Caso Índice ↗)", note:"3ª geração consecutiva afetada (padrão vertical clássico)." },
+          { id:"III-2", x:500, y:255, sex:"M", aff:false, geno:"aa", pheno:"Não afetado", note:"Recebeu o alelo 'a' de ambos os pais." },
+          { id:"III-3", x:610, y:255, sex:"M", aff:true, geno:"Aa", pheno:"Afetado", note:"PISTA MATADORA: homem afetado filho de homem afetado (II-3 → III-3) exclui herança ligada ao X!" }
+        ],
+        marriages: [
+          { a:"I-1", b:"I-2", consang:false },
+          { a:"II-3", b:"II-4", consang:false }
+        ],
+        sibships: [
+          { a:"I-1", b:"I-2", kids:["II-1","II-2","II-3"] },
+          { a:"II-3", b:"II-4", kids:["III-1","III-2","III-3"] }
+        ]
+      },
+      xr: {
+        name: "Recessiva Ligada ao X",
+        summary: "<strong>Predomínio masculino</strong> (homens são <strong>hemizigotos</strong>: 1 único X mutado já causa doença); mulheres são portadoras (círculo com ponto); <strong>NUNCA há transmissão pai → filho homem</strong>.",
+        examples: "Distrofia Muscular de Duchenne, Síndrome de Hunter (MPS II), Hemofilia A, Doença de Fabry, Deficiência de OTC.",
+        killerTip: "Homens afetados em gerações alternadas conectados por mães portadoras + 0% de transmissão pai → filho homem!",
+        nodes: [
+          { id:"I-1", x:300, y:52, sex:"M", aff:false, geno:"XᴬY", pheno:"Não afetado", note:"Homem são: transmite Xᴬ para todas as filhas e Y para todos os filhos." },
+          { id:"I-2", x:440, y:52, sex:"F", aff:false, carrier:true, geno:"XᴬXᵃ", pheno:"Portadora (sã)", note:"Mãe portadora (ponto central) transmite Xᵃ para 50% dos filhos homens (afetados) e 50% das filhas (portadoras)." },
+          { id:"II-0", x:120, y:152, sex:"F", aff:false, geno:"XᴬXᴬ", pheno:"Não afetada", note:"Parceira sã (XᴬXᴬ)." },
+          { id:"II-1", x:220, y:152, sex:"M", aff:true, geno:"XᵃY", pheno:"Afetado (hemizigoto)", note:"Herdou Xᵃ da mãe I-2. Como homem (hemizigoto), manifesta a doença; passará Xᵃ para 100% das filhas e 0% dos filhos!" },
+          { id:"II-2", x:440, y:152, sex:"F", aff:false, carrier:true, geno:"XᴬXᵃ", pheno:"Portadora (sã)", note:"Herdou Xᵃ da mãe I-2 e transmitiu ao filho III-3." },
+          { id:"II-3", x:340, y:152, sex:"M", aff:false, geno:"XᴬY", pheno:"Não afetado", note:"Herdou o cromossomo Xᴬ saudável da mãe." },
+          { id:"II-4", x:560, y:152, sex:"M", aff:false, geno:"XᴬY", pheno:"Não afetado", note:"Parceiro são (XᴬY)." },
+          { id:"III-1", x:120, y:255, sex:"F", aff:false, carrier:true, geno:"XᴬXᵃ", pheno:"Portadora obrigatória", note:"100% das filhas de um homem afetado (II-1) são portadoras obrigatórias!" },
+          { id:"III-2", x:220, y:255, sex:"M", aff:false, geno:"XᴬY", pheno:"Não afetado", note:"PISTA MATADORA: 0% de transmissão pai afetado (II-1) → filho homem (III-2)!" },
+          { id:"III-3", x:440, y:255, sex:"M", aff:true, proband:true, geno:"XᵃY", pheno:"Afetado (Caso Índice ↗)", note:"Menino afetado filho de mãe portadora (II-2) — clássico da Duchenne e Hunter." },
+          { id:"III-4", x:560, y:255, sex:"F", aff:false, geno:"XᴬX_", pheno:"Não afetada", note:"50% de chance de ser portadora (XᴬXᵃ), 50% XᴬXᴬ." }
+        ],
+        marriages: [
+          { a:"I-1", b:"I-2", consang:false },
+          { a:"II-0", b:"II-1", consang:false },
+          { a:"II-2", b:"II-4", consang:false }
+        ],
+        sibships: [
+          { a:"I-1", b:"I-2", kids:["II-1","II-3","II-2"] },
+          { a:"II-0", b:"II-1", kids:["III-1","III-2"] },
+          { a:"II-2", b:"II-4", kids:["III-3","III-4"] }
+        ]
+      },
+      xd: {
+        name: "Dominante Ligada ao X",
+        summary: "Não pula gerações; <strong>pai afetado transmite para 100% das filhas e 0% dos filhos homens</strong>; mãe afetada transmite para 50% dos filhos e 50% das filhas.",
+        examples: "Raquitismo Hipofosfatêmico ligado ao X, Síndrome de Rett (letal em meninos).",
+        killerTip: "Olhe para o pai afetado (I-1): TODAS as filhas afetadas (II-1, II-3) e NENHUM filho homem afetado (II-2)!",
+        nodes: [
+          { id:"I-1", x:310, y:52, sex:"M", aff:true, geno:"XᴬY", pheno:"Afetado", note:"PISTA MATADORA: passa Xᴬ para 100% das filhas e Y para 100% dos filhos (0% homens afetados)." },
+          { id:"I-2", x:450, y:52, sex:"F", aff:false, geno:"XᵃXᵃ", pheno:"Não afetada", note:"Não possui o alelo dominante mutado." },
+          { id:"II-4", x:140, y:152, sex:"M", aff:false, geno:"XᵃY", pheno:"Não afetado", note:"Parceiro são (XᵃY)." },
+          { id:"II-1", x:250, y:152, sex:"F", aff:true, geno:"XᴬXᵃ", pheno:"Afetada", note:"Filha afetada de pai afetado (100% das filhas de I-1 são afetadas)." },
+          { id:"II-2", x:390, y:152, sex:"M", aff:false, geno:"XᵃY", pheno:"Não afetado", note:"Filho homem de pai afetado é SEMPRE são (recebeu o Y do pai)!" },
+          { id:"II-3", x:520, y:152, sex:"F", aff:true, geno:"XᴬXᵃ", pheno:"Afetada", note:"Segunda filha de I-1 também afetada (100% das filhas)." },
+          { id:"III-1", x:110, y:255, sex:"M", aff:true, proband:true, geno:"XᴬY", pheno:"Afetado (Caso Índice ↗)", note:"Mãe afetada (II-1) transmite para 50% dos filhos homens e 50% das filhas." },
+          { id:"III-2", x:205, y:255, sex:"F", aff:false, geno:"XᵃXᵃ", pheno:"Não afetada", note:"Recebeu Xᵃ da mãe e Xᵃ do pai." },
+          { id:"III-3", x:300, y:255, sex:"F", aff:true, geno:"XᴬXᵃ", pheno:"Afetada", note:"Recebeu o alelo dominante Xᴬ da mãe II-1." }
+        ],
+        marriages: [
+          { a:"I-1", b:"I-2", consang:false },
+          { a:"II-4", b:"II-1", consang:false }
+        ],
+        sibships: [
+          { a:"I-1", b:"I-2", kids:["II-1","II-2","II-3"] },
+          { a:"II-4", b:"II-1", kids:["III-1","III-2","III-3"] }
+        ]
+      },
+      mt: {
+        name: "Mitocondrial (ADNmt)",
+        summary: "<strong>100% matrilinear:</strong> mãe afetada transmite para <strong>100% dos filhos</strong> (homens e mulheres); <strong>pai afetado transmite para 0%</strong>. Gravidade varia pela heteroplasmia e limiar (umbral).",
+        examples: "Neuropatia Óptica de Leber (LHON), Síndrome de Leigh, MELAS (doenças neuromusculares).",
+        killerTip: "Mãe afetada → TODOS os filhos afetados; Homem afetado (II-1) → NENHUM filho afetado!",
+        nodes: [
+          { id:"I-1", x:300, y:52, sex:"M", aff:false, geno:"ADNmt norm", pheno:"Não afetado", note:"O DNA mitocondrial do espermatozoide não é transmitido ao zigoto." },
+          { id:"I-2", x:440, y:52, sex:"F", aff:true, geno:"ADNmt mut", pheno:"Afetada", note:"Mãe afetada transmite mitocôndrias mutadas para 100% dos filhos (II-1, II-2, II-3)." },
+          { id:"II-0", x:115, y:152, sex:"F", aff:false, geno:"ADNmt norm", pheno:"Não afetada", note:"Parceira com mitocôndrias normais → todos os filhos serão sãos." },
+          { id:"II-1", x:215, y:152, sex:"M", aff:true, geno:"ADNmt mut", pheno:"Afetado", note:"PISTA MATADORA: homem afetado não transmite ADNmt — 0% de seus filhos (III-1, III-2) são afetados!" },
+          { id:"II-2", x:350, y:152, sex:"F", aff:true, geno:"ADNmt mut", pheno:"Afetada", note:"100% da prole da mãe I-2 recebeu ADNmt mutado." },
+          { id:"II-3", x:470, y:152, sex:"F", aff:true, geno:"ADNmt mut", pheno:"Afetada", note:"Mulher afetada transmite para 100% da geração III (III-3 e III-4)." },
+          { id:"II-4", x:585, y:152, sex:"M", aff:false, geno:"ADNmt norm", pheno:"Não afetado", note:"Parceiro são." },
+          { id:"III-1", x:120, y:255, sex:"F", aff:false, geno:"ADNmt norm", pheno:"Não afetada", note:"Filha de pai afetado (II-1) = totalmente sã!" },
+          { id:"III-2", x:215, y:255, sex:"M", aff:false, geno:"ADNmt norm", pheno:"Não afetado", note:"Filho de pai afetado (II-1) = totalmente são!" },
+          { id:"III-3", x:475, y:255, sex:"F", aff:true, geno:"ADNmt mut", pheno:"Afetada", note:"Filha de mãe afetada (II-3) = afetada (100% matrilinear)." },
+          { id:"III-4", x:580, y:255, sex:"M", aff:true, proband:true, geno:"ADNmt mut", pheno:"Afetado (Caso Índice ↗)", note:"Filho de mãe afetada (II-3) = afetado; gravidade depende da carga mutada (umbral)." }
+        ],
+        marriages: [
+          { a:"I-1", b:"I-2", consang:false },
+          { a:"II-0", b:"II-1", consang:false },
+          { a:"II-3", b:"II-4", consang:false }
+        ],
+        sibships: [
+          { a:"I-1", b:"I-2", kids:["II-1","II-2","II-3"] },
+          { a:"II-0", b:"II-1", kids:["III-1","III-2"] },
+          { a:"II-3", b:"II-4", kids:["III-3","III-4"] }
+        ]
+      },
+      yl: {
+        name: "Holândrica (Restrita ao Y)",
+        summary: "<strong>Exclusivamente masculina:</strong> pai afetado transmite para <strong>100% dos filhos homens</strong> e <strong>0% das filhas</strong>. Nunca afeta mulheres.",
+        examples: "Genes exclusivos do cromossomo Y ligados à fertilidade masculina (fator AZF) e gene SRY.",
+        killerTip: "Apenas quadrados preenchidos, passando de pai para 100% dos filhos homens em todas as gerações!",
+        nodes: [
+          { id:"I-1", x:310, y:52, sex:"M", aff:true, geno:"XY*", pheno:"Afetado", note:"Passa o cromossomo Y* para 100% dos filhos homens." },
+          { id:"I-2", x:450, y:52, sex:"F", aff:false, geno:"XX", pheno:"Não afetada", note:"Mulheres não possuem cromossomo Y (0% afetadas)." },
+          { id:"II-1", x:190, y:152, sex:"M", aff:true, geno:"XY*", pheno:"Afetado", note:"Herdou o cromossomo Y* do pai I-1." },
+          { id:"II-2", x:315, y:152, sex:"F", aff:false, geno:"XX", pheno:"Não afetada", note:"Filha mulher nunca herda característica holândrica." },
+          { id:"II-3", x:440, y:152, sex:"M", aff:true, geno:"XY*", pheno:"Afetado", note:"Herdou o Y* do pai I-1 e o transmite para 100% dos seus filhos homens." },
+          { id:"II-4", x:560, y:152, sex:"F", aff:false, geno:"XX", pheno:"Não afetada", note:"Parceira XX." },
+          { id:"III-1", x:390, y:255, sex:"M", aff:true, proband:true, geno:"XY*", pheno:"Afetado (Caso Índice ↗)", note:"100% dos filhos homens de II-3 são afetados." },
+          { id:"III-2", x:500, y:255, sex:"F", aff:false, geno:"XX", pheno:"Não afetada", note:"0% das filhas mulheres são afetadas." },
+          { id:"III-3", x:610, y:255, sex:"M", aff:true, geno:"XY*", pheno:"Afetado", note:"Confirma transmissão exclusiva pai → 100% dos filhos homens." }
+        ],
+        marriages: [
+          { a:"I-1", b:"I-2", consang:false },
+          { a:"II-3", b:"II-4", consang:false }
+        ],
+        sibships: [
+          { a:"I-1", b:"I-2", kids:["II-1","II-2","II-3"] },
+          { a:"II-3", b:"II-4", kids:["III-1","III-2","III-3"] }
+        ]
+      }
+    };
+
+    const HER_KEYS = ['ar', 'ad', 'xr', 'xd', 'mt', 'yl'];
+    let currentHerKey = 'ar';
+    let showHerGeno = true;
+    let selectedHerNodeId = null;
+    let herQuizMode = false;
+    let herQuizTarget = null;
+    let herQuizAnswered = false;
+
+    function getHerNode(data, id) {
+      return data.nodes.find(n => n.id === id);
+    }
+
+    function renderHeredogram(key) {
+      currentHerKey = key;
+      const data = HER_DATA[key];
+      const svg = document.getElementById('her-svg');
+      const r = 16;
+
+      let out = '';
+      // Rótulos das 3 gerações à esquerda
+      out += `<text x="26" y="57" fill="var(--svg-muted)" font-size="14" font-weight="800">I</text>`;
+      out += `<text x="26" y="157" fill="var(--svg-muted)" font-size="14" font-weight="800">II</text>`;
+      out += `<text x="26" y="260" fill="var(--svg-muted)" font-size="14" font-weight="800">III</text>`;
+
+      // Linhas de casamento / união conjugal
+      data.marriages.forEach(m => {
+        const a = getHerNode(data, m.a);
+        const b = getHerNode(data, m.b);
+        const x1 = Math.min(a.x, b.x) + r;
+        const x2 = Math.max(a.x, b.x) - r;
+        if (m.consang) {
+          out += `<line x1="${x1}" y1="${a.y - 3}" x2="${x2}" y2="${b.y - 3}" stroke="var(--accent-amber)" stroke-width="2.2"/>`;
+          out += `<line x1="${x1}" y1="${a.y + 3}" x2="${x2}" y2="${b.y + 3}" stroke="var(--accent-amber)" stroke-width="2.2"/>`;
+        } else {
+          out += `<line x1="${x1}" y1="${a.y}" x2="${x2}" y2="${b.y}" stroke="var(--border-strong)" stroke-width="2.2"/>`;
+        }
+      });
+
+      // Linhas de descendência (irmandade)
+      data.sibships.forEach(s => {
+        const a = getHerNode(data, s.a);
+        const b = getHerNode(data, s.b);
+        const midX = (a.x + b.x) / 2;
+        const kids = s.kids.map(id => getHerNode(data, id));
+        const kidY = kids[0].y;
+        const barY = a.y + (kidY - a.y) * 0.52;
+        const minKX = Math.min(...kids.map(k => k.x));
+        const maxKX = Math.max(...kids.map(k => k.x));
+
+        out += `<line x1="${midX}" y1="${a.y}" x2="${midX}" y2="${barY}" stroke="var(--border-strong)" stroke-width="2.2"/>`;
+        out += `<line x1="${minKX}" y1="${barY}" x2="${maxKX}" y2="${barY}" stroke="var(--border-strong)" stroke-width="2.2"/>`;
+        kids.forEach(k => {
+          out += `<line x1="${k.x}" y1="${barY}" x2="${k.x}" y2="${k.y - r}" stroke="var(--border-strong)" stroke-width="2.2"/>`;
+        });
+      });
+
+      // Indivíduos clicáveis
+      data.nodes.forEach(n => {
+        const isSel = selectedHerNodeId === n.id;
+        const fill = n.aff ? 'var(--accent-rose)' : 'var(--bg-card)';
+        const stroke = n.aff ? 'var(--accent-rose)' : 'var(--svg-text)';
+        out += `<g class="her-node ${isSel ? 'selected' : ''}" data-nid="${n.id}">`;
+        // Anel de seleção
+        if (n.sex === 'M') {
+          out += `<rect class="her-ring" x="${n.x - r - 5}" y="${n.y - r - 5}" width="${(r + 5) * 2}" height="${(r + 5) * 2}" rx="6" fill="none" stroke="var(--accent-cyan)" stroke-width="2.5" stroke-dasharray="4 3"/>`;
+          out += `<rect x="${n.x - r}" y="${n.y - r}" width="${r * 2}" height="${r * 2}" rx="3" fill="${fill}" stroke="${stroke}" stroke-width="2.4"/>`;
+        } else {
+          out += `<circle class="her-ring" cx="${n.x}" cy="${n.y}" r="${r + 5}" fill="none" stroke="var(--accent-cyan)" stroke-width="2.5" stroke-dasharray="4 3"/>`;
+          out += `<circle cx="${n.x}" cy="${n.y}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2.4"/>`;
+          if (n.carrier) {
+            out += `<circle cx="${n.x}" cy="${n.y}" r="5.5" fill="var(--accent-amber)"/>`;
+          }
+        }
+        // Seta de Caso Índice / Propósito
+        if (n.proband) {
+          out += `<line x1="${n.x - r - 18}" y1="${n.y + r + 14}" x2="${n.x - r - 3}" y2="${n.y + r - 1}" stroke="var(--accent-cyan)" stroke-width="2.4"/>`;
+          out += `<polyline points="${n.x - r - 11},${n.y + r - 1} ${n.x - r - 3},${n.y + r - 1} ${n.x - r - 3},${n.y + r + 7}" fill="none" stroke="var(--accent-cyan)" stroke-width="2.4"/>`;
+        }
+        // Identificador (I-1, II-2...)
+        out += `<text x="${n.x}" y="${n.y + r + 15}" text-anchor="middle" fill="var(--svg-text)" font-size="11" font-weight="700">${n.id}</text>`;
+        // Genótipo (ocultável)
+        if (showHerGeno) {
+          out += `<text x="${n.x}" y="${n.y + r + 29}" text-anchor="middle" fill="var(--accent-cyan)" font-size="10.5" font-weight="800">${n.geno}</text>`;
+        }
+        out += `</g>`;
+      });
+
+      svg.innerHTML = out;
+
+      // Atualiza caixa explicativa (oculta durante desafio não respondido)
+      const herOut = document.getElementById('her-out');
+      if (herQuizMode && !herQuizAnswered) {
+        herOut.innerHTML = `<strong>Modo Desafio ativo:</strong> Analise as 3 gerações acima (você pode clicar em qualquer indivíduo para ver sexo e fenótipo) e escolha o padrão correto nos botões do desafio!`;
+      } else {
+        herOut.innerHTML = `
+          <div style="margin-bottom:0.4rem;"><strong>${data.name}:</strong> ${data.summary}</div>
+          <div style="font-size:0.84rem; margin-bottom:0.45rem;"><strong>Exemplos cobrados:</strong> ${data.examples}</div>
+          <div class="rep-tip-box" style="margin-top:0;">🎯 <strong>Pista Matadora para a Prova:</strong> ${data.killerTip}</div>
+        `;
+      }
+    }
+
+    function inspectHerNode(nid) {
+      const data = HER_DATA[currentHerKey];
+      const n = getHerNode(data, nid);
+      if (!n) return;
+      selectedHerNodeId = nid;
+      renderHeredogram(currentHerKey);
+      const genoTxt = (herQuizMode && !herQuizAnswered)
+        ? '<span style="color:var(--accent-amber);">Oculto no Modo Desafio</span>'
+        : `<code>${n.geno}</code>`;
+      const noteTxt = (herQuizMode && !herQuizAnswered)
+        ? 'Responda ao desafio acima para revelar a explicação completa deste indivíduo.'
+        : n.note;
+      document.getElementById('her-inspect').innerHTML = `
+        <strong>Indivíduo ${n.id}</strong> • <strong>Sexo:</strong> ${n.sex === 'M' ? 'Masculino (□)' : 'Feminino (○)'} •
+        <strong>Fenótipo:</strong> ${n.pheno} • <strong>Genótipo:</strong> ${genoTxt}
+        <div style="margin-top:0.35rem; color:var(--text-primary);">💡 <strong>Para a prova:</strong> ${noteTxt}</div>
+      `;
+    }
+
+    // Eventos dos 6 botões de padrão
+    document.getElementById('her-btns').addEventListener('click', (e) => {
+      const b = e.target.closest('button'); if (!b) return;
+      if (herQuizMode) toggleHerQuiz(false);
+      document.querySelectorAll('#her-btns button').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      selectedHerNodeId = null;
+      document.getElementById('her-inspect').innerHTML = '👆 <strong>Clique em qualquer indivíduo da árvore acima</strong> para inspecionar seu genótipo, fenótipo e a pista que ele entrega na prova.';
+      renderHeredogram(b.dataset.her);
+    });
+
+    // Clique em indivíduo no SVG
+    document.getElementById('her-svg').addEventListener('click', (e) => {
+      const g = e.target.closest('.her-node'); if (!g) return;
+      inspectHerNode(g.dataset.nid);
+    });
+
+    // Botão Ocultar/Mostrar Genótipos
+    document.getElementById('btn-her-geno').onclick = function() {
+      showHerGeno = !showHerGeno;
+      this.textContent = showHerGeno ? '👁️ Ocultar Genótipos' : '👁️ Mostrar Genótipos';
+      this.classList.toggle('active', !showHerGeno);
+      renderHeredogram(currentHerKey);
+    };
+
+    // Modo Desafio
+    function startHerQuizRound() {
+      herQuizAnswered = false;
+      selectedHerNodeId = null;
+      const pool = HER_KEYS.filter(k => k !== herQuizTarget);
+      herQuizTarget = pool[Math.floor(Math.random() * pool.length)];
+      showHerGeno = false;
+      document.getElementById('btn-her-geno').textContent = '👁️ Mostrar Genótipos';
+      document.getElementById('btn-her-geno').classList.add('active');
+      document.getElementById('her-quiz-fb').innerHTML = '';
+      document.getElementById('her-inspect').innerHTML = '👆 <strong>Modo Desafio:</strong> Clique em qualquer indivíduo para conferir sexo/fenótipo e tente acertar o padrão acima!';
+      document.getElementById('her-quiz-opts').innerHTML = HER_KEYS.map(k =>
+        `<button class="sim-btn" data-qopt="${k}">${HER_DATA[k].name}</button>`
+      ).join('');
+      renderHeredogram(herQuizTarget);
+    }
+
+    function toggleHerQuiz(forceState) {
+      herQuizMode = typeof forceState === 'boolean' ? forceState : !herQuizMode;
+      const btn = document.getElementById('btn-her-quiz');
+      const box = document.getElementById('her-quiz-box');
+      const btnsBar = document.getElementById('her-btns');
+      btn.classList.toggle('active', herQuizMode);
+      btn.textContent = herQuizMode ? '✕ Sair do Desafio' : '🎯 Modo Desafio';
+      box.classList.toggle('open', herQuizMode);
+      btnsBar.style.display = herQuizMode ? 'none' : 'flex';
+
+      if (herQuizMode) {
+        startHerQuizRound();
+      } else {
+        showHerGeno = true;
+        document.getElementById('btn-her-geno').textContent = '👁️ Ocultar Genótipos';
+        document.getElementById('btn-her-geno').classList.remove('active');
+        document.querySelectorAll('#her-btns button').forEach(x => x.classList.toggle('active', x.dataset.her === currentHerKey));
+        renderHeredogram(currentHerKey);
+      }
+    }
+
+    document.getElementById('btn-her-quiz').onclick = () => toggleHerQuiz();
+    document.getElementById('btn-her-next-quiz').onclick = startHerQuizRound;
+    document.getElementById('her-quiz-opts').addEventListener('click', (e) => {
+      const b = e.target.closest('button');
+      if (!b || herQuizAnswered) return;
+      herQuizAnswered = true;
+      const chosen = b.dataset.qopt;
+      const ok = chosen === herQuizTarget;
+      document.querySelectorAll('#her-quiz-opts button').forEach(x => {
+        if (x.dataset.qopt === herQuizTarget) x.classList.add('quiz-ok');
+        else if (x.dataset.qopt === chosen && !ok) x.classList.add('quiz-err');
+      });
+      showHerGeno = true;
+      document.getElementById('btn-her-geno').textContent = '👁️ Ocultar Genótipos';
+      document.getElementById('btn-her-geno').classList.remove('active');
+      document.getElementById('her-quiz-fb').innerHTML = ok
+        ? `<span style="color:var(--accent-emerald); font-weight:800;">✅ Acertou!</span> É <strong>${HER_DATA[herQuizTarget].name}</strong> — genótipos e pistas revelados abaixo.`
+        : `<span style="color:var(--accent-rose); font-weight:800;">❌ Quase!</span> O padrão correto é <strong>${HER_DATA[herQuizTarget].name}</strong>. Veja a pista matadora abaixo!`;
+      renderHeredogram(herQuizTarget);
+    });
+
+    // Inicializa Heredograma padrão (AR)
+    renderHeredogram('ar');
+
+    let spikesHidden = false;
+    document.getElementById('btn-toggle-spikes').onclick = function() {
+      spikesHidden = !spikesHidden;
+      this.textContent = spikesHidden ? '👁️ Mostrar Todos' : '👁️ Ocultar Significados';
+      document.querySelectorAll('.spike-body').forEach(el => el.classList.toggle('hidden-text', spikesHidden));
+    };
+    document.getElementById('spikes-cards').addEventListener('click', (e) => {
+      const card = e.target.closest('.spike-card');
+      if (card) card.querySelector('.spike-body').classList.toggle('hidden-text');
+    });
+
+    /* ========================================================================
+       6. RENDERIZAÇÃO DO ATLAS DAS 10 SÍNDROMES
+       ======================================================================== */
+    let atlasCat = 'all';
+    function renderAtlas() {
+      const q = document.getElementById('atlas-search').value.toLowerCase().trim();
+      const grid = document.getElementById('syndrome-grid');
+      const list = SYNDROMES.filter(s => {
+        const matchCat = atlasCat === 'all' || s.cat === atlasCat;
+        const matchQ = !q || JSON.stringify(s).toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+      grid.innerHTML = list.map(s => `
+        <article class="syndrome-card">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.5rem;">
+            <div>
+              <span class="pill pill-cyan" style="margin-bottom:0.35rem;">${s.badge}</span>
+              <h3>${s.name}</h3>
+            </div>
+            <button class="btn-review" data-id="${s.id}" style="min-height:34px; padding:0.3rem 0.65rem;">✓ Marcar</button>
+          </div>
+          <div class="syn-row"><strong>Gene / Cariótipo:</strong> ${s.gene}</div>
+          <div class="syn-row"><strong>Mecanismo:</strong> ${s.mech}</div>
+          <div class="syn-row"><strong>Clínica-chave:</strong> <span class="hl">${s.clin}</span></div>
+          <div class="syn-row"><strong>Diagnóstico:</strong> ${s.dx}</div>
+          <div class="syn-row"><strong>Manejo:</strong> ${s.man}</div>
+        </article>
+      `).join('');
+      updateProgressUI();
+    }
+
+    document.getElementById('atlas-filters').addEventListener('click', (e) => {
+      const b = e.target.closest('button'); if (!b) return;
+      document.querySelectorAll('#atlas-filters button').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      atlasCat = b.dataset.cat;
+      renderAtlas();
+    });
+    document.getElementById('atlas-search').addEventListener('input', renderAtlas);
+
+    // Inicialização final
+    renderAtlas();
+    updateProgressUI();
+  </script>
+</body>
+</html>
